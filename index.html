@@ -1,182 +1,452 @@
+
+
+
+
+Satish Sutar
+Pro
+
+
+index
+
+Export
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Satish Sutar | Customer Success Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satish Sutar | B2B SaaS Customer Success Portfolio</title>
+<meta name="description" content="9+ years across Fintech, Cloud, Telecom, and Digital Commerce. Turning risk insights, technical fluency, and customer advocacy into B2B SaaS retention and outcomes.">
+
+<!-- Open Graph / LinkedIn & WhatsApp Share Preview -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Satish Sutar | B2B SaaS Customer Success Portfolio">
+<meta property="og:description" content="Different industries. One constant: the customer. Explore case studies, interactive Customer Success Lab tools, and 9+ years of customer outcome experience.">
+<meta property="og:image" content="./portrait.jpeg">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
 
 <style>
 :root{
   --paper:#f6f3ec;
   --ink:#24231f;
-  --muted:#77736b;
+  --muted:#6d6961;
   --accent:#bd5943;
+  --gold:#d4b36a;
+  --gold-soft:#e8d29b;
+  --plum:#382a46;
+  --plum-card:#473657;
+  --plum-border:#6c597d;
   --line:#ded9cf;
   --card:#fffdf8;
   --soft:#eee9df;
   --green:#54745f;
-  --sage-dark:#303a35;
-  --ochre-dark:#42382d;
+  --sage-dark:#26322c;
+  --ochre-dark:#3b3126;
   --ivory:#f6f3ec;
 }
-*{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 'DM Sans',sans-serif}
-a{color:inherit;text-decoration:none}
-.container{width:min(1120px,90%);margin:auto}
 
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:16px/1.7 'DM Sans',system-ui,-apple-system,sans-serif;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+
+/* Fixed Uniform Moving Background Canvas */
+#ambient-bg{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  pointer-events:none;
+  z-index:1;
+}
+
+/* Keep all page content cleanly above the moving background canvas */
+.container{
+  width:min(1120px,90%);
+  margin:0 auto;
+  position:relative;
+  z-index:2;
+}
+
+/* Sticky Navigation */
 nav{
-  position:sticky;top:0;z-index:10;
-  background:#f6f3ecef;backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line)
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(246,243,236,0.93);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
 }
-.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.nav{
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
 .brand{
-  font-weight:700;font-size:19px;letter-spacing:.5px;
-  display:inline-block;position:relative;
-  animation:brandEnter 1s cubic-bezier(.2,.7,.2,1) both;
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:21px;
+  font-weight:700;
+  letter-spacing:.2px;
+  color:var(--ink);
+  display:inline-flex;
+  align-items:baseline;
+  position:relative;
+  flex-shrink:0;
 }
-.brand span{
-  color:var(--accent);display:inline-block;
-  animation:dotPulse 2.5s ease-in-out infinite
+.brand .brand-letter{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(12px);
+  animation:brandLetterIn .65s cubic-bezier(.2,.7,.2,1) forwards;
+  transition:transform .28s ease,color .28s ease;
+}
+.brand .brand-letter:nth-child(3n){color:var(--accent)}
+.brand .brand-space{width:0.28em;display:inline-block}
+.brand:hover .brand-letter{transform:translateY(-2px);color:var(--accent)}
+.brand .brand-dot{
+  color:var(--accent);
+  display:inline-block;
+  animation:dotPulse 2.5s ease-in-out infinite;
 }
 .brand:after{
-  content:'';position:absolute;left:0;bottom:-5px;
-  height:2px;width:0;background:var(--accent);
-  transition:width .35s ease
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-4px;
+  height:2px;
+  width:0;
+  background:var(--accent);
+  transition:width .35s ease;
 }
 .brand:hover:after{width:100%}
-@keyframes brandEnter{
-  from{opacity:0;transform:translateY(12px);letter-spacing:3px}
-  to{opacity:1;transform:translateY(0);letter-spacing:.5px}
-}
+@keyframes brandLetterIn{to{opacity:1;transform:translateY(0)}}
 @keyframes dotPulse{
   0%,100%{transform:scale(1);opacity:1}
   50%{transform:scale(1.35);opacity:.65}
 }
-.links{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
-.links a:hover{color:var(--accent)}
 
-h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.17;font-weight:600}
-h1{font-size:clamp(43px,6vw,74px);letter-spacing:-2px;margin:20px 0}
-h2{font-size:clamp(32px,4vw,47px);margin:12px 0}
-h3{font-size:23px;margin:0 0 8px}
+.links{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  font-size:13px;
+  font-weight:500;
+  color:var(--muted);
+}
+.links a{transition:color .2s ease}
+.links a:hover{color:var(--accent)}
+.nav-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 14px;
+  border-radius:999px;
+  border:1px solid var(--ink);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:600;
+  transition:all .2s ease;
+}
+.nav-cta:hover{
+  background:var(--ink);
+  color:var(--ivory)!important;
+}
+
+.menu-toggle{
+  display:none;
+  background:transparent;
+  border:1px solid var(--line);
+  border-radius:8px;
+  width:40px;
+  height:40px;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  color:var(--ink);
+  padding:0;
+}
+
+/* Typography */
+h1,h2,h3{
+  font-family:'Playfair Display',Georgia,serif;
+  line-height:1.17;
+  font-weight:600;
+}
+h1{font-size:clamp(38px,5.4vw,66px);letter-spacing:-1.5px;margin:18px 0 20px}
+h2{font-size:clamp(30px,3.8vw,44px);margin:10px 0 14px}
+h3{font-size:21px;margin:0 0 8px}
 h1 em,h2 em{color:var(--green);font-style:italic}
 .eyebrow{
-  font-size:11px;font-weight:700;letter-spacing:2px;
-  text-transform:uppercase;color:var(--accent)
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--accent);
 }
-.hero{
-  min-height:620px;display:grid;grid-template-columns:1.25fr .75fr;
-  gap:55px;align-items:center;padding:70px 0
+.muted{color:var(--muted)}
+
+/* Inline SVG Icon Utilities */
+.ico{
+  width:16px;
+  height:16px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex-shrink:0;
 }
-.hero p,.muted{color:var(--muted)}
-.hero p{font-size:17px}
+.card-icon{
+  display:inline-grid;
+  place-items:center;
+  flex:0 0 32px;
+  width:32px;
+  height:32px;
+  border-radius:8px;
+  background:var(--soft);
+  color:var(--accent);
+}
+
+/* Hero Section */
+header#home{
+  background:var(--plum);
+  color:var(--ivory);
+  padding:68px 0 76px;
+  scroll-margin-top:72px;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.25fr 0.75fr;
+  gap:48px;
+  align-items:center;
+}
+.status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 14px;
+  border-radius:999px;
+  border:1px solid rgba(212,179,106,0.45);
+  background:rgba(212,179,106,0.12);
+  color:var(--gold-soft);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+.status-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 0 3px rgba(212,179,106,0.22);
+}
+header#home h1{color:var(--ivory)}
+header#home h1 em{color:var(--gold-soft)}
+.hero-lead{
+  color:#e6dfe9;
+  font-size:16.5px;
+  max-width:600px;
+  margin:0 0 22px;
+}
 .hero-domains{
-  margin-top:18px;font-size:11px!important;font-weight:700;
-  letter-spacing:1.25px;text-transform:uppercase;
-  color:var(--muted)!important
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--gold-soft);
+  margin-bottom:10px;
 }
-.domain-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.domain-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
 .domain-chip{
-  display:inline-flex;align-items:center;gap:7px;
-  border:1px solid var(--line);background:rgba(255,255,255,.42);
-  padding:7px 11px;border-radius:30px;
-  font-size:11px;font-weight:600;color:var(--ink)
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  border:1px solid var(--plum-border);
+  background:var(--plum-card);
+  padding:7px 13px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:500;
+  color:var(--ivory);
 }
-.domain-chip span{font-size:15px}
-.portrait{
-  width:100%;max-height:490px;object-fit:cover;
-  object-position:center 25%;border-radius:180px 180px 12px 12px;
-  box-shadow:0 18px 45px #24231f18
+.domain-chip .ico{color:var(--gold-soft);width:14px;height:14px}
+
+.actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:26px;
 }
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .btn{
-  display:inline-block;border:1px solid var(--ink);
-  padding:11px 18px;font-size:13px;font-weight:600;
-  transition:all .25s ease
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid var(--ink);
+  border-radius:8px;
+  padding:11px 18px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .22s ease;
+  background:transparent;
 }
 .btn:hover{transform:translateY(-2px)}
-.btn.primary{background:var(--ink);color:white}
-
-.metrics{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:18px;border-block:1px solid var(--line);padding:24px 0
+header#home .btn{
+  border-color:rgba(232,210,155,0.65);
+  color:var(--ivory);
 }
-.metric strong{display:block;font:600 32px 'Playfair Display';color:var(--accent)}
-.metric span,.note{font-size:12px;color:var(--muted)}
+header#home .btn:hover{background:rgba(255,255,255,0.08)}
+header#home .btn.primary{
+  background:var(--gold);
+  color:var(--plum);
+  border-color:var(--gold);
+}
+header#home .btn.primary:hover{background:#dfbe74}
 
-section{padding:78px 0;scroll-margin-top:82px}
-.soft{background:var(--soft)}
-.heading{max-width:760px;margin-bottom:34px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+/* Portrait Frame — STRICTLY UNCROPPED & UNEDITED */
+.portrait-frame{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(212,179,106,0.45);
+  border-radius:12px;
+  padding:8px;
+  box-shadow:0 20px 48px rgba(15,10,20,0.32);
+  max-width:380px;
+  margin:0 auto;
+}
+.portrait{
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:6px;
+}
+.portrait-fallback{
+  display:none;
+  padding:42px 24px;
+  text-align:center;
+  color:var(--gold-soft);
+  font-size:13px;
+  border:1px dashed rgba(212,179,106,0.4);
+  border-radius:6px;
+}
 
+/* Metrics Strip */
+.metrics-wrap{
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+  padding:28px 0 22px;
+}
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+.metric{
+  padding-right:18px;
+  border-right:1px solid var(--line);
+}
+.metric:last-child{border-right:none;padding-right:0}
+.metric strong{
+  display:block;
+  font:600 34px/1.1 'Playfair Display',Georgia,serif;
+  color:var(--accent);
+  margin-bottom:4px;
+}
+.metric span{font-size:13px;color:var(--muted);display:block}
+.metric-footnote{
+  margin:14px 0 0;
+  font-size:11.5px;
+  color:var(--muted);
+}
+
+/* General Sections & Grids */
+section{
+  padding:78px 0;
+  scroll-margin-top:76px;
+}
+.heading{
+  max-width:760px;
+  margin-bottom:36px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
 .card{
-  background:var(--card);border:1px solid var(--line);
+  background:var(--card);
+  border:1px solid var(--line);
   border-top:3px solid var(--accent);
-  border-radius:12px;padding:24px;
-  box-shadow:0 10px 30px #24231f08;
-  transition:transform .25s ease,box-shadow .25s ease
+  border-radius:12px;
+  padding:24px;
+  box-shadow:0 10px 28px rgba(36,35,31,0.05);
+  transition:transform .25s ease,box-shadow .25s ease;
 }
 .card:hover{
   transform:translateY(-3px);
-  box-shadow:0 14px 34px #24231f12
+  box-shadow:0 14px 34px rgba(36,35,31,0.09);
 }
 .grid .card:nth-child(4n+2){border-top-color:#687c8b}
 .grid .card:nth-child(4n+3){border-top-color:#647b69}
 .grid .card:nth-child(4n+4){border-top-color:#a17b45}
 .card p,.card li{font-size:14px;color:var(--muted)}
-.card h3{display:flex;align-items:center;gap:9px}
-.card-icon{
-  display:inline-grid;place-items:center;flex:0 0 30px;
-  width:30px;height:30px;border-radius:8px;
-  background:var(--soft);font-family:'DM Sans',sans-serif;
-  font-size:16px
+.card h3{
+  display:flex;
+  align-items:center;
+  gap:10px;
 }
 
-.timeline{border-left:2px solid var(--line);padding-left:25px;margin-left:8px}
-.item{position:relative;padding-bottom:27px}
-.item:before{
-  content:'';position:absolute;left:-32px;top:7px;
-  width:11px;height:11px;border-radius:50%;background:var(--accent)
+/* About Section */
+#about{background:var(--paper)}
+.about-grid{
+  display:grid;
+  grid-template-columns:0.95fr 1.05fr;
+  gap:40px;
+  align-items:start;
 }
-.date{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:1px}
-.tag{
-  display:inline-block;background:var(--soft);
-  padding:4px 9px;border-radius:4px;font-size:11px
+.about-pillars{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top:26px;
 }
-.pills{display:flex;gap:9px;flex-wrap:wrap}
-.pill{
-  border:1px solid var(--line);background:var(--card);
-  border-radius:30px;padding:7px 11px;font-size:12px
+.about-pillar{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:16px;
 }
-.award{
-  width:100%;height:280px;object-fit:contain;
-  background:#eee9df;border-radius:8px;cursor:zoom-in
+.about-pillar strong{
+  display:block;
+  font-size:13px;
+  color:var(--ink);
+  margin-bottom:4px;
 }
-.tool label{display:block;font-size:12px;font-weight:600;margin:13px 0 4px}
-.tool input[type=range]{width:100%;accent-color:var(--accent)}
-.tool input[type=number]{
-  width:100%;padding:9px;border:1px solid var(--line);border-radius:6px
+.about-pillar span{
+  font-size:12.5px;
+  color:var(--muted);
+  line-height:1.5;
+  display:block;
 }
-.val{float:right;color:var(--accent)}
-.result{margin-top:17px;padding:15px;background:var(--soft);border-radius:8px}
-.result strong{display:block;font:600 27px 'Playfair Display'}
-.bar{height:8px;background:#d8d2c8;border-radius:10px;overflow:hidden;margin-top:10px}
-.fill{height:100%;background:var(--green);width:0;transition:width .2s}
 
-.contact{background:var(--ink);color:var(--paper);text-align:center}
-.contact p{color:#c3bfb5}
-.contact .btn{border-color:#aaa;color:white}
-.contact h2 em{color:#d49a85}
-footer{background:var(--ink);color:#aaa;text-align:center;padding:22px;font-size:11px}
-
-.reveal{opacity:0;transform:translateY(16px);transition:.6s}
-.reveal.visible{opacity:1;transform:none}
-
-/* Dark section themes: Career Journey and Customer Success Lab */
+/* Dark Sections: Experience & Lab */
 .dark-section{color:var(--ivory)}
 .journey-dark{background:var(--sage-dark)}
 .lab-dark{background:var(--ochre-dark)}
@@ -184,884 +454,1597 @@ footer{background:var(--ink);color:#aaa;text-align:center;padding:22px;font-size
 .dark-section .eyebrow{color:#e0a58f}
 .dark-section h2,.dark-section h3{color:var(--ivory)}
 .dark-section h2 em{color:#c6d2c3}
-.lab-dark h2 em{color:#e0bd85}
-.dark-section p,.dark-section .muted,.dark-section .note{color:#d2d0c8}
-.dark-section .date{color:#e2aa91}
-.dark-section .timeline{border-color:#68766d}
-.dark-section .item:before{background:#d9a18d}
-.dark-section .tag{background:rgba(255,255,255,.10);color:#f0d6c9}
+.lab-dark h2 em{color:var(--gold-soft)}
+.dark-section p,.dark-section .muted{color:#d2d0c8}
 
-.dark-section .card{
-  background:rgba(255,255,255,.065);
-  border-color:rgba(246,243,236,.16);
-  box-shadow:0 10px 30px rgba(0,0,0,.10)
+/* Reverse-Chronological Experience Cards */
+.exp-stack{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
 }
-.dark-section .card:hover{background:rgba(255,255,255,.09)}
-.dark-section .card h3{color:#f6f3ec}
-.dark-section .card p,.dark-section .card li{color:#d1cec5}
-.dark-section .card-icon{background:rgba(255,255,255,.12)}
-.dark-section .pill{
-  background:rgba(255,255,255,.07);
-  border-color:rgba(246,243,236,.22);
-  color:#f6f3ec
+.exp-card{
+  background:rgba(255,255,255,0.055);
+  border:1px solid rgba(246,243,236,0.16);
+  border-left:4px solid var(--gold);
+  border-radius:12px;
+  padding:24px 26px;
+  transition:background .25s ease,transform .25s ease;
 }
-.dark-section .result{background:rgba(255,255,255,.09);color:#f6f3ec}
-.dark-section .result strong{color:#f6f3ec}
-.dark-section .bar{background:rgba(255,255,255,.18)}
-.dark-section .fill{background:#c3d0b8}
-.dark-section .val{color:#e9a28d}
-.dark-section .tool input[type=number]{
-  background:#f6f3ec;color:#24231f;border-color:#b8b1a5
+.exp-card:hover{
+  background:rgba(255,255,255,0.085);
+  transform:translateY(-2px);
 }
-.dark-section .tool input[type=range]{accent-color:#d49a85}
-
-/* Awards stay on the original light background */
-#awards{background:var(--paper);color:var(--ink)}
-#awards .eyebrow{color:var(--accent)}
-#awards h2,#awards h3{color:var(--ink)}
-#awards h2 em{color:var(--green)}
-#awards p{color:var(--muted)}
-#awards .card{background:var(--card);color:var(--ink)}
-#awards .card p{color:var(--muted)}
-
-
-/* Scoped additions: capability framework, philosophy, case studies and credentials */
-.brand{font-family:'Playfair Display',Georgia,serif;font-size:21px;font-weight:700;letter-spacing:.2px;color:var(--ink)}
-.brand .brand-letter{display:inline-block;opacity:0;transform:translateY(13px);animation:brandLetterIn .65s cubic-bezier(.2,.7,.2,1) forwards;transition:transform .28s ease,color .28s ease}
-.brand .brand-letter:nth-child(3n){color:var(--accent)}
-.brand .brand-letter:nth-child(8){
-  margin-left:0.28em;
+.exp-top{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+  margin-bottom:8px;
 }
-.brand:hover .brand-letter{transform:translateY(-3px);color:var(--accent)}
-.brand .brand-dot{color:var(--accent);display:inline-block;animation:dotPulse 2.5s ease-in-out infinite}
-@keyframes brandLetterIn{to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.brand .brand-letter{opacity:1;transform:none;animation:none}}
-#approach .capability-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-#approach .capability-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:23px;transition:transform .25s ease,box-shadow .25s ease}
-#approach .capability-card:nth-child(2){border-top-color:#647b69}#approach .capability-card:nth-child(3){border-top-color:#a17b45}
-#approach .capability-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px #24231f12}
-#approach .capability-card h3{font-size:21px}#approach .capability-sub{font-size:13px;color:var(--muted);margin:0 0 15px}
-#approach .capability-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 13px;margin:0;padding:0;list-style:none}
-#approach .capability-list li{font-size:12px;line-height:1.5;border-bottom:1px solid var(--line);padding:0 0 8px}
-#approach .philosophy{margin-top:28px;padding:19px 0;border-block:1px solid var(--line)}
-#approach .philosophy h3{font-size:14px;letter-spacing:1.3px;color:var(--accent);margin-bottom:7px}
-#approach .philosophy-lead{font:600 23px/1.3 'Playfair Display',Georgia,serif;margin:0 0 15px}
-#approach .philosophy-steps{display:flex;align-items:center;justify-content:space-between;gap:8px;overflow-x:auto;padding:4px 0 10px}
-#approach .philosophy-step{flex:1 0 auto;text-align:center;font-size:12px;font-weight:600;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.45)}
-#approach .philosophy-arrow{color:var(--accent);font-weight:700;flex:0 0 auto}
-#approach .philosophy-note{font-size:13px;color:var(--muted);margin:10px 0 0}
-#approach .credibility-note,#cases .credibility-note{font-size:12px;color:var(--muted);margin-top:20px}
-/* CASE STUDIES — CREDIBILITY STATEMENT */
-#cases .credibility-note {
-  background: #EEE8F2;
-  color: #382A46;
-  border: 1px solid #D4B36A;
-  border-left: 5px solid #B89550;
-  border-radius: 12px;
-  padding: 24px 28px;
-  margin-top: 28px;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.9;
-  letter-spacing: 0.01em;
-  box-shadow: 0 8px 22px rgba(56, 42, 70, 0.07);
+.exp-date{
+  display:inline-block;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  color:var(--gold-soft);
 }
-
-#cases .credibility-note::before {
-  content: "A NOTE ON EXPERIENCE & CONTEXT";
-  display: block;
-  color: #8B6B32;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  margin-bottom: 10px;
+.exp-domain{
+  font-size:11px;
+  font-weight:600;
+  color:#c6d2c3;
+  background:rgba(255,255,255,0.08);
+  padding:4px 10px;
+  border-radius:999px;
 }
-#cases .case-card{border-top-width:4px}#cases .case-card h3{font-size:21px}#cases .case-card h4{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin:17px 0 4px}
-#cases .case-card p,#cases .case-card li{font-size:13px}#cases .case-card ul{padding-left:18px;margin:5px 0}
-#credentials .credential-card h3{font-size:21px}#credentials .credential-card p{font-size:13px}
-#credentials .credential-card .pills{margin-top:10px}
-@media(max-width:900px){#approach .capability-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){#approach .capability-grid{grid-template-columns:1fr}#approach .philosophy-lead{font-size:20px}#approach .philosophy-steps{justify-content:flex-start}}
-
-@media(max-width:760px){
-  .hero{grid-template-columns:1fr;padding:50px 0;gap:28px}
-  .portrait{max-width:330px;margin:auto}
-  .nav{align-items:flex-start;flex-direction:column;padding:12px 0}
-  .links{gap:10px}
-  .metrics{grid-template-columns:1fr}
-  .grid{grid-template-columns:1fr}
-  section{padding:58px 0}
+.exp-card h3{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:22px;
+  margin-bottom:10px;
 }
-@media(prefers-reduced-motion:reduce){
-  *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
-  .reveal{opacity:1;transform:none}
+.exp-card .card-icon{
+  background:rgba(255,255,255,0.10);
+  color:var(--gold-soft);
+}
+.sub-roles{
+  display:grid;
+  gap:12px;
+  margin:14px 0 16px;
+  padding-left:14px;
+  border-left:2px solid rgba(212,179,106,0.38);
+}
+.sub-role strong{
+  display:block;
+  color:var(--ivory);
+  font-size:13.5px;
+  margin-bottom:2px;
+}
+.sub-role p{margin:0;font-size:13.5px}
+.skill-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:14px;
+}
+.skill-tag{
+  font-size:11.5px;
+  font-weight:500;
+  color:#e8ece6;
+  background:rgba(255,255,255,0.09);
+  border:1px solid rgba(246,243,236,0.18);
+  padding:4px 11px;
+  border-radius:999px;
 }
 
-/* PURPLE & GOLD THEME — HERO SECTION */
-
-/* Hero background */
-header#home.hero {
-  width: 100%;
-  max-width: none;
-  padding: 70px max(5%, calc((100% - 1120px)/2));
-  background: #382A46;
-  color: #F6F3EC;
+/* Collapsible Early Career Foundation */
+.foundation-details{
+  margin-top:22px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(246,243,236,0.18);
+  border-radius:12px;
+  overflow:hidden;
 }
-
-header#home .eyebrow {
-  color: #D4B36A;
+.foundation-details summary{
+  list-style:none;
+  cursor:pointer;
+  padding:16px 22px;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--gold-soft);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
 }
-
-header#home h1 {
-  color: #F6F3EC;
+.foundation-details summary::-webkit-details-marker{display:none}
+.foundation-details summary .chev{transition:transform .25s ease}
+.foundation-details[open] summary .chev{transform:rotate(180deg)}
+.foundation-list{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  padding:0 22px 22px;
 }
-
-header#home h1 em {
-  color: #E8D29B;
+.foundation-item{
+  background:rgba(255,255,255,0.045);
+  border:1px solid rgba(246,243,236,0.12);
+  border-radius:10px;
+  padding:16px;
 }
-
-header#home p {
-  color: #E6DFE9;
+.foundation-item .exp-date{font-size:10.5px;margin-bottom:4px}
+.foundation-item h4{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:17px;
+  margin:0 0 6px;
+  color:var(--ivory);
 }
+.foundation-item p{margin:0;font-size:13px;color:#d2d0c8}
 
-header#home .hero-domains {
-  color: #E8D29B !important;
+/* Approach Section (Plum & Gold Theme) */
+#approach{
+  background:var(--plum);
+  color:var(--ivory);
 }
-
-header#home .domain-chip {
-  background: #4B3A59;
-  border-color: #766482;
-  color: #F6F3EC;
+#approach .eyebrow{color:var(--gold)}
+#approach .heading h2{color:var(--ivory)}
+#approach .heading h2 em{color:var(--gold-soft)}
+#approach .heading p{color:#e6dfe9}
+#approach .capability-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
 }
-
-header#home .btn {
-  border-color: #E8D29B;
-  color: #F6F3EC;
+#approach .capability-card{
+  background:var(--plum-card);
+  border:1px solid var(--plum-border);
+  border-top:4px solid var(--gold);
+  border-radius:12px;
+  padding:23px;
+  color:var(--ivory);
+  transition:transform .25s ease,box-shadow .25s ease;
 }
-
-header#home .btn.primary {
-  background: #D4B36A;
-  color: #382A46;
-  border-color: #D4B36A;
-}
-
-/* CUSTOMER SUCCESS APPROACH */
-#approach {
-  background: #382A46;
-  color: #F6F3EC;
-}
-
-#approach .eyebrow {
-  color: #D4B36A;
-}
-
-#approach .heading h2 {
-  color: #F6F3EC;
-}
-
-#approach .heading h2 em {
-  color: #E8D29B;
-}
-
-#approach .heading p {
-  color: #E6DFE9;
-}
-
-#approach .capability-card {
-  background: #4B3A59;
-  border: 1px solid #766482;
-  border-top: 4px solid #D4B36A;
-  color: #F6F3EC;
-}
-
 #approach .capability-card:nth-child(2),
-#approach .capability-card:nth-child(3) {
-  border-top-color: #E8D29B;
+#approach .capability-card:nth-child(3){border-top-color:var(--gold-soft)}
+#approach .capability-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 34px rgba(15,10,20,0.28);
+}
+#approach .capability-card h3{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:20px;
+  color:var(--ivory);
+}
+#approach .capability-card .card-icon{
+  background:rgba(255,255,255,0.12);
+  color:var(--gold-soft);
+}
+#approach .capability-sub{
+  font-size:13px;
+  color:#e6dfe9;
+  margin:0 0 15px;
+}
+#approach .capability-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px 13px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+#approach .capability-list li{
+  font-size:12px;
+  line-height:1.5;
+  color:#e6dfe9;
+  border-bottom:1px solid var(--plum-border);
+  padding:0 0 8px;
+}
+#approach .credibility-note{
+  font-size:12.5px;
+  color:#dfd7e5;
+  margin-top:22px;
+}
+#approach .philosophy{
+  margin-top:26px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:26px;
+}
+#approach .philosophy h3{
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.4px;
+  color:var(--accent);
+  margin:0 0 8px;
+}
+#approach .philosophy-lead{
+  font:600 24px/1.3 'Playfair Display',Georgia,serif;
+  color:var(--ink);
+  margin:0 0 16px;
+}
+#approach .philosophy-steps{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  overflow-x:auto;
+  padding:4px 0 10px;
+}
+#approach .philosophy-step{
+  flex:1 0 auto;
+  text-align:center;
+  font-size:12.5px;
+  font-weight:600;
+  padding:10px 14px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--card);
+  color:var(--ink);
+}
+#approach .philosophy-arrow{color:var(--accent);font-weight:700;flex:0 0 auto}
+#approach .philosophy-note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+
+/* Case Studies Section */
+#cases{background:var(--paper)}
+.tag{
+  display:inline-block;
+  background:var(--soft);
+  color:var(--ink);
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:600;
+  margin-top:4px;
+}
+#cases .case-card{border-top-width:4px}
+#cases .case-card h4{
+  font-size:11.5px;
+  text-transform:uppercase;
+  letter-spacing:1.1px;
+  color:var(--accent);
+  margin:16px 0 5px;
+}
+#cases .case-card p,#cases .case-card li{font-size:13.5px}
+#cases .case-card ul{padding-left:18px;margin:5px 0}
+#cases .credibility-note{
+  background:#eee8f2;
+  color:var(--plum);
+  border:1px solid var(--gold);
+  border-left:5px solid #b89550;
+  border-radius:12px;
+  padding:22px 26px;
+  margin-top:28px;
+  font-size:13.5px;
+  font-weight:500;
+  line-height:1.8;
+  box-shadow:0 8px 22px rgba(56,42,70,0.06);
+}
+#cases .credibility-note::before{
+  content:"A NOTE ON EXPERIENCE & CONTEXT";
+  display:block;
+  color:#8b6b32;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.12em;
+  margin-bottom:8px;
 }
 
-#approach .capability-card h3 {
-  color: #F6F3EC;
+/* Interactive Customer Success Lab */
+.lab-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:26px;
+}
+.lab-tab{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(246,243,236,0.22);
+  color:var(--ivory);
+  padding:8px 16px;
+  border-radius:999px;
+  font:600 12.5px 'DM Sans',sans-serif;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.lab-tab:hover{background:rgba(255,255,255,0.15)}
+.lab-tab.active{
+  background:var(--gold);
+  color:var(--ochre-dark);
+  border-color:var(--gold);
+}
+.dark-section .card{
+  background:rgba(255,255,255,0.065);
+  border-color:rgba(246,243,236,0.16);
+  border-top-color:var(--gold);
+  box-shadow:0 10px 30px rgba(0,0,0,0.12);
+}
+.dark-section .card:hover{background:rgba(255,255,255,0.095)}
+.dark-section .card h3{color:var(--ivory)}
+.dark-section .card p,.dark-section .card li{color:#d7d3c9}
+.dark-section .card-icon{
+  background:rgba(255,255,255,0.12);
+  color:var(--gold-soft);
+}
+.tool.hidden-tool{display:none}
+.tool label{
+  display:block;
+  font-size:12.5px;
+  font-weight:600;
+  margin:12px 0 5px;
+  color:var(--ivory);
+}
+.tool input[type=checkbox]{
+  margin-right:8px;
+  accent-color:var(--gold);
+  transform:scale(1.1);
+}
+.tool input[type=range]{
+  width:100%;
+  accent-color:var(--gold);
+  cursor:pointer;
+}
+.tool input[type=number]{
+  width:100%;
+  padding:9px 11px;
+  border:1px solid #b8b1a5;
+  border-radius:6px;
+  background:var(--paper);
+  color:var(--ink);
+  font:500 14px 'DM Sans',sans-serif;
+}
+.val{float:right;color:var(--gold-soft)}
+.result{
+  margin-top:16px;
+  padding:14px 16px;
+  background:rgba(255,255,255,0.09);
+  border-radius:8px;
+  color:var(--ivory);
+}
+.result small{
+  text-transform:uppercase;
+  letter-spacing:1px;
+  font-size:10.5px;
+  color:#d7d3c9;
+}
+.result strong{
+  display:block;
+  font:600 26px/1.2 'Playfair Display',Georgia,serif;
+  color:var(--ivory);
+  margin:2px 0;
+}
+.result span{font-size:12.5px;color:#e4dfd5}
+.bar{
+  height:8px;
+  background:rgba(255,255,255,0.18);
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:10px;
+}
+.fill{
+  height:100%;
+  background:#c3d0b8;
+  width:0;
+  transition:width .2s ease;
 }
 
-#approach .capability-card p,
-#approach .capability-card li {
-  color: #E6DFE9;
+/* Credentials Section */
+#credentials{background:var(--paper)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  border:1px solid var(--line);
+  background:var(--soft);
+  border-radius:999px;
+  padding:6px 12px;
+  font-size:12px;
+  font-weight:500;
+  color:var(--ink);
+}
+#credentials .credential-card p{font-size:13.5px}
+
+/* Awards Section */
+#awards{background:var(--soft)}
+.award-wrap{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px;
+  margin-bottom:16px;
+}
+.award{
+  width:100%;
+  max-height:290px;
+  object-fit:contain;
+  display:block;
+  border-radius:6px;
+  cursor:zoom-in;
+}
+.award-fallback{
+  display:none;
+  padding:28px 16px;
+  text-align:center;
+  font-size:12.5px;
+  color:var(--muted);
 }
 
-#approach .capability-list li {
-  border-color: #766482;
+/* Lightbox Modal for Award Certificate */
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(20,18,16,0.85);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.modal.open{display:flex}
+.modal img{
+  max-width:min(920px,95vw);
+  max-height:88vh;
+  border-radius:10px;
+  box-shadow:0 24px 60px rgba(0,0,0,0.45);
+}
+.modal-close{
+  position:absolute;
+  top:18px;
+  right:22px;
+  background:rgba(255,255,255,0.14);
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.3);
+  border-radius:999px;
+  width:40px;
+  height:40px;
+  font-size:20px;
+  cursor:pointer;
 }
 
-#approach .capability-card .card-icon {
-  background: rgba(255,255,255,.12);
+/* Contact & Footer */
+.contact{
+  background:var(--ink);
+  color:var(--paper);
+  text-align:center;
+}
+.contact .eyebrow{color:var(--gold)}
+.contact h2{color:var(--paper)}
+.contact h2 em{color:#e0a58f}
+.contact p{color:#c9c4ba;max-width:560px;margin:0 auto}
+.contact .btn{
+  border-color:rgba(246,243,236,0.45);
+  color:var(--paper);
+}
+.contact .btn:hover{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:var(--ink);
+}
+footer{
+  background:var(--ink);
+  color:#9f9a90;
+  text-align:center;
+  padding:22px 0 28px;
+  font-size:12px;
+  border-top:1px solid rgba(255,255,255,0.08);
 }
 
-#approach .credibility-note {
-  color: #E6DFE9;
+/* Scroll Reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* Responsive Breakpoints */
+@media(max-width:960px){
+  #approach .capability-grid{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr}
+  .foundation-list{grid-template-columns:1fr}
 }
 
-/* KEEP CUSTOMER SUCCESS PHILOSOPHY LIGHT */
-#approach .philosophy {
-  background: #F6F3EC;
-  border: 1px solid #DED9CF;
-  border-radius: 12px;
-  padding: 24px;
-}
-
-#approach .philosophy h3 {
-  color: #BD5943;
-}
-
-#approach .philosophy-lead {
-  color: #24231F;
-}
-
-#approach .philosophy-step {
-  background: #FFFDF8;
-  border-color: #DED9CF;
-  color: #24231F;
-}
-
-#approach .philosophy-arrow {
-  color: #BD5943;
-}
-
-#approach .philosophy-note {
-  color: #77736B;
-}
-
-/* MOBILE SPACING */
-@media(max-width:760px) {
-  header#home.hero {
-    padding: 50px 5%;
+@media(max-width:820px){
+  .menu-toggle{display:inline-flex}
+  .links{
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    right:0;
+    background:rgba(246,243,236,0.98);
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+    align-items:flex-start;
+    padding:16px 5% 22px;
+    gap:14px;
+    box-shadow:0 16px 30px rgba(36,35,31,0.10);
   }
+  .links.open{display:flex}
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .portrait-frame{max-width:340px}
+  .metrics{grid-template-columns:1fr;gap:16px}
+  .metric{border-right:none;border-bottom:1px solid var(--line);padding:0 0 14px}
+  .metric:last-child{border-bottom:none;padding-bottom:0}
+  .grid{grid-template-columns:1fr}
+  .about-pillars{grid-template-columns:1fr}
+  #approach .capability-grid{grid-template-columns:1fr}
+  section{padding:58px 0}
+  header#home{padding:46px 0 54px}
 }
 
-/* CAREER JOURNEY — CLOSING TAKEAWAY CARD */
-#career-context > .container > .card {
-  background: #382A46;
-  border: 1px solid #D4B36A;
-  border-top: 4px solid #D4B36A;
-  border-radius: 14px;
-  box-shadow: 0 10px 28px rgba(56, 42, 70, 0.12);
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *{transition:none!important;animation:none!important}
+  .brand .brand-letter,.reveal{opacity:1;transform:none}
 }
-
-#career-context > .container > .card p {
-  color: #F6F3EC;
-  font-size: 1.08rem;
-  line-height: 1.9;
-}
-
 </style>
 </head>
 
 <body>
 
+<!-- Uniform Fixed Moving Background Canvas (stays active across all sections while scrolling) -->
+<canvas id="ambient-bg" aria-hidden="true"></canvas>
+
 <nav>
-<div class="container nav">
-<a class="brand" href="#home" aria-label="Satish Sutar"><span class="brand-letter" style="animation-delay:0.000s">S</span><span class="brand-letter" style="animation-delay:0.055s">A</span><span class="brand-letter" style="animation-delay:0.110s">T</span><span class="brand-letter" style="animation-delay:0.165s">I</span><span class="brand-letter" style="animation-delay:0.220s">S</span><span class="brand-letter" style="animation-delay:0.275s">H</span><span class="brand-letter" style="animation-delay:0.330s"> </span><span class="brand-letter" style="animation-delay:0.385s">S</span><span class="brand-letter" style="animation-delay:0.440s">U</span><span class="brand-letter" style="animation-delay:0.495s">T</span><span class="brand-letter" style="animation-delay:0.550s">A</span><span class="brand-letter" style="animation-delay:0.605s">R</span><span class="brand-dot">.</span></a>
-<div class="links">
-<a href="#about">About</a>
-<a href="#journey">Journey</a>
-<a href="#experience">Experience</a>
-<a href="#approach">Approach</a>
-<a href="#lab">CS Lab</a>
-<a href="#credentials">Credentials</a>
-<a href="#awards">Awards</a>
-<a href="#contact">Contact</a>
-</div>
-</div>
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="Satish Sutar">
+      <span class="brand-letter" style="animation-delay:0.00s">S</span><span class="brand-letter" style="animation-delay:0.05s">A</span><span class="brand-letter" style="animation-delay:0.10s">T</span><span class="brand-letter" style="animation-delay:0.15s">I</span><span class="brand-letter" style="animation-delay:0.20s">S</span><span class="brand-letter" style="animation-delay:0.25s">H</span><span class="brand-space"></span><span class="brand-letter" style="animation-delay:0.32s">S</span><span class="brand-letter" style="animation-delay:0.37s">U</span><span class="brand-letter" style="animation-delay:0.42s">T</span><span class="brand-letter" style="animation-delay:0.47s">A</span><span class="brand-letter" style="animation-delay:0.52s">R</span><span class="brand-dot">.</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <svg class="ico" viewBox="0 0 24 24"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+    </button>
+
+    <div class="links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#approach">Approach</a>
+      <a href="#cases">Case Studies</a>
+      <a href="#lab">CS Lab</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#awards">Awards</a>
+      <a class="nav-cta" href="#contact">Let's Connect</a>
+    </div>
+  </div>
 </nav>
 
-<header class="container hero" id="home" style="scroll-margin-top:82px">
-<div class="reveal">
-<div class="eyebrow">Customer Success</div>
-<h1>Different industries.<br>One constant:<br><em>the customer.</em></h1>
-<p>My career has taken me across different industries, but the central responsibility has remained remarkably consistent: understand the customer's business problem, help solve it and create an outcome that matters. I bring together customer relationship experience, technology fluency and commercial awareness to help customers move from problems to meaningful outcomes.</p>
+<header id="home">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <div class="status-pill"><span class="status-dot"></span>B2B SaaS Customer Success &middot; Bengaluru</div>
+      <h1>Different industries.<br>One constant:<br><em>the customer.</em></h1>
+      <p class="hero-lead">Combining 9+ years of customer-facing operations, payments risk investigation, and AWS cloud fluency to help B2B teams reduce friction, safeguard trust, and realise measurable business outcomes.</p>
 
-<div class="hero-domains">INDUSTRIES & DOMAINS</div>
-<div class="domain-list">
-<span class="domain-chip"><span>💳</span> Fintech</span>
-<span class="domain-chip"><span>☁️</span> Cloud</span>
-<span class="domain-chip"><span>📡</span> Telecom</span>
-<span class="domain-chip"><span>🛍️</span> Digital Commerce</span>
-</div>
+      <div class="hero-domains">Industries &amp; Domains</div>
+      <div class="domain-list">
+        <span class="domain-chip">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+          Fintech &amp; Payments
+        </span>
+        <span class="domain-chip">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M17.5 19H7a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17.3 9.5 3.5 3.5 0 0 1 17.5 19z"></path></svg>
+          Cloud (AWS)
+        </span>
+        <span class="domain-chip">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"></path></svg>
+          Telecom
+        </span>
+        <span class="domain-chip">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          Digital Commerce
+        </span>
+      </div>
 
-<div class="actions">
-<a class="btn primary" href="#journey">Explore my journey</a>
-<a class="btn" href="#lab">Explore Customer Success Lab</a>
-</div>
-</div>
-<div class="reveal">
-<img class="portrait" src="<?!= portraitImage ?>" alt="Satish Sutar — professional portrait">
-</div>
+      <div class="actions">
+        <a class="btn primary" href="#lab">
+          Explore Customer Success Lab
+          <svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+        <a class="btn" href="#experience">View Experience &amp; Impact</a>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="portrait-frame">
+        <!-- Upload your exact original photo as portrait.jpeg in the same GitHub folder as index.html -->
+        <img class="portrait" src="./portrait.jpeg" alt="Satish Sutar — professional portrait" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+        <div class="portrait-fallback">Upload your original photo as <strong>portrait.jpeg</strong> in the same folder as <code>index.html</code> to display it here uncropped.</div>
+      </div>
+    </div>
+  </div>
 </header>
 
-<div class="container">
-<div class="metrics reveal">
-<div class="metric"><strong>9+</strong><span>Years of professional experience</span></div>
-<div class="metric"><strong>US$10M+</strong><span>Monthly transaction volume supported through HVS customer protection</span></div>
-<div class="metric"><strong>91–93%</strong><span>Reported retention metric*</span></div>
-</div>
-
+<div class="metrics-wrap">
+  <div class="container">
+    <div class="metrics reveal">
+      <div class="metric">
+        <strong>9+ Years</strong>
+        <span>Cross-industry customer, operations &amp; cloud experience</span>
+      </div>
+      <div class="metric">
+        <strong>US$10M+</strong>
+        <span>Monthly transaction volume supported through High-Value Send (HVS) customer protection</span>
+      </div>
+      <div class="metric">
+        <strong>91–93%</strong>
+        <span>Reported portfolio retention metric*</span>
+      </div>
+    </div>
+    <p class="metric-footnote">*Reported retention range supported within a high-value, compliance-sensitive fintech payments environment.</p>
+  </div>
 </div>
 
 <section id="about">
-<div class="container grid">
-<div class="heading reveal">
-<div class="eyebrow">About me</div>
-<h2>My career crossed industries. <em>My focus stayed with customers.</em></h2>
-</div>
-<div class="reveal">
-<p>My professional journey spans telecom, digital commerce, cloud technology and fintech. The industries changed, the products changed and the business environments changed. Yet the heart of my work remained consistent: understanding what customers were trying to achieve, identifying what was getting in their way and helping move the situation towards a better business outcome.</p>
-<p>My cloud experience gives me an understanding of the technology behind business solutions. My customer-facing experience helps me translate that understanding into clear conversations, practical decisions and customer value.</p>
-<p>I am focused on bringing these capabilities into product-based B2B SaaS Customer Success.</p>
-</div>
-</div>
+  <div class="container">
+    <div class="about-grid">
+      <div class="heading reveal" style="margin-bottom:0">
+        <div class="eyebrow">About Me</div>
+        <h2>Bridging risk, technology, and <em>customer outcomes.</em></h2>
+      </div>
+      <div class="reveal">
+        <p style="margin-top:0">Working across international payments, AWS cloud solutions, B2B telecom migrations, and digital commerce taught me how to read both sides of a customer relationship: the operational signals beneath the surface and the commercial goal the buyer actually cares about.</p>
+        <p>My cloud background lets me speak comfortably with product and technical teams; my customer-facing and risk investigation experience lets me de-escalate high-stakes moments, coordinate cross-functionally, and keep accounts moving forward. I am focused on bringing this blend into product-based B2B SaaS Customer Success roles in Bengaluru.</p>
+
+        <div class="about-pillars">
+          <div class="about-pillar">
+            <strong>Risk-to-Retention Lens</strong>
+            <span>Spotting account friction early and resolving root causes before trust erodes.</span>
+          </div>
+          <div class="about-pillar">
+            <strong>Technical Fluency</strong>
+            <span>AWS SAA-C02 cleared; translating cloud &amp; workflow concepts into clear business value.</span>
+          </div>
+          <div class="about-pillar">
+            <strong>B2B Scale &amp; Clarity</strong>
+            <span>From 1,300+ annual SMB transitions to 20–30 daily high-value account conversations.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="dark-section journey-dark" id="journey">
-<div class="container">
-<div class="heading reveal">
-<div class="eyebrow">The career journey</div>
-<h2>Different chapters. <em>Connected capabilities.</em></h2>
-<p class="muted">My path wasn't linear. My commitment to learning and customer outcomes was.</p>
-</div>
+<section class="dark-section journey-dark" id="experience">
+  <div class="container">
+    <div class="heading reveal">
+      <div class="eyebrow">Experience &amp; Impact</div>
+      <h2>Proven execution across <em>high-trust environments.</em></h2>
+      <p class="muted">Reverse-chronological record of customer protection, cloud advisory, technical validation, and B2B service transitions.</p>
+    </div>
 
-<div class="timeline">
+    <div class="exp-stack">
 
-<div class="item reveal">
-  <div class="date">JANUARY 2011 – DECEMBER 2011</div>
-  <h3>EXL · Customer Care Executive</h3>
-  <p>Built an early foundation in customer communication, service delivery and handling customer interactions in a professional service environment.</p>
-  <span class="tag">Left to prepare for MBA entrance examinations and pursue full-time higher education</span>
-</div>
+      <article class="exp-card reveal">
+        <div class="exp-top">
+          <span class="exp-date">January 2024 &ndash; Present</span>
+          <span class="exp-domain">Fintech &amp; Global Payments</span>
+        </div>
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+          Full Potential Solutions (FPS) &middot; Remitly Client
+        </h3>
+        <div class="sub-roles">
+          <div class="sub-role">
+            <strong>Customer Protection Associate &mdash; High Value Send (HVS) Team (June 2026 &ndash; Present)</strong>
+            <p>Partnering with 20&ndash;30 high-value SMB customers daily in an international payments environment—protecting US$10M+ in monthly transaction volume, resolving risk-triggered escalations with Compliance and internal teams, and maintaining relationship continuity.</p>
+          </div>
+          <div class="sub-role">
+            <strong>Customer Protection Associate (February 2025 &ndash; May 2026)</strong>
+            <p>Progressed into risk investigation and customer protection workflows, balancing compliance rigour with clear, timely customer communication.</p>
+          </div>
+          <div class="sub-role">
+            <strong>Customer Experience Associate (January 2024 &ndash; January 2025)</strong>
+            <p>Supported global fintech customers on transaction journeys, resolving operational blockers and strengthening account confidence.</p>
+          </div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">High-Value Account Protection</span>
+          <span class="skill-tag">Risk &amp; Escalation Management</span>
+          <span class="skill-tag">Cross-Functional Coordination</span>
+          <span class="skill-tag">Retention Continuity</span>
+        </div>
+      </article>
 
+      <article class="exp-card reveal">
+        <div class="exp-top">
+          <span class="exp-date">June 2023 &ndash; December 2023</span>
+          <span class="exp-domain">Cloud &amp; Technology Advisory</span>
+        </div>
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></span>
+          Freelance Cloud &amp; Technology Advisor
+        </h3>
+        <p>Advised small business owners evaluating cloud adoption, translating infrastructure concepts, cost trade-offs, and deployment workflows into practical business-outcome language.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Consultative Advisory</span>
+          <span class="skill-tag">Technology-to-Business Translation</span>
+          <span class="skill-tag">Solution Scoping</span>
+        </div>
+      </article>
 
+      <article class="exp-card reveal">
+        <div class="exp-top">
+          <span class="exp-date">February 2022 &ndash; November 2022</span>
+          <span class="exp-domain">Enterprise Cloud</span>
+        </div>
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M17.5 19H7a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17.3 9.5 3.5 3.5 0 0 1 17.5 19z"></path></svg></span>
+          vTech Solution Inc. &middot; AWS Cloud Engineer
+        </h3>
+        <p>Delivered cloud demonstrations, proofs of concept (PoCs), technical validation, and business-oriented stakeholder communication—connecting customer use cases with relevant AWS capabilities.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">AWS Cloud Solutions</span>
+          <span class="skill-tag">Proof of Concept (PoC)</span>
+          <span class="skill-tag">Technical Validation</span>
+          <span class="skill-tag">Stakeholder Communication</span>
+        </div>
+      </article>
 
-<div class="item reveal">
-  <div class="date">2012 – 2014</div>
-  <h3>🎓 MBA · Information Technology</h3>
-<p>Completed a full-time MBA in Information Technology, graduating with First Class honours and ranking among the top 10 students in the class.</p>
+      <article class="exp-card reveal">
+        <div class="exp-top">
+          <span class="exp-date">September 2019 &ndash; June 2021</span>
+          <span class="exp-domain">Digital Commerce</span>
+        </div>
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg></span>
+          Capita &middot; Digital Commerce &amp; CX Operations (Next PLC)
+        </h3>
+        <p>Supported the online customer journey for Next PLC through product content audits, catalogue quality governance, and accuracy reviews—identifying inconsistencies and driving correction workflows that protected conversion and customer trust.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Digital CX Operations</span>
+          <span class="skill-tag">Content Governance</span>
+          <span class="skill-tag">Quality Assurance</span>
+        </div>
+      </article>
 
-</div>
+      <article class="exp-card reveal">
+        <div class="exp-top">
+          <span class="exp-date">June 2015 &ndash; October 2018</span>
+          <span class="exp-domain">B2B Telecom &amp; Retail</span>
+        </div>
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><circle cx="12" cy="12" r="2"></circle><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"></path></svg></span>
+          Tata Consultancy Services (TCS) &middot; Telecom &amp; Retail Operations
+        </h3>
+        <p>Guided 1,300+ SMB customers annually through complex ADSL-to-NBN service migrations—setting clear timelines, resolving transition dependencies, and maintaining customer confidence throughout technology change.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">High-Volume SMB Onboarding</span>
+          <span class="skill-tag">Change Management</span>
+          <span class="skill-tag">Expectation Management</span>
+          <span class="skill-tag">Siebel CRM</span>
+        </div>
+      </article>
 
-<div class="item reveal">
-  <div class="date">JUNE 2014 – DECEMBER 2014</div>
-  <h3>XDBS · Demand Generation Executive – Research Analyst</h3>
-  <p>Conducted prospect research and data mining, maintained an organised prospect data repository, and supported the Digital Marketing Manager with research and demand generation activities.</p>
-</div>
+    </div>
 
+    <details class="foundation-details reveal">
+      <summary>
+        <span>View Early Career, Cloud Pivot &amp; Academic Foundation (2011 &ndash; 2022)</span>
+        <svg class="ico chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </summary>
+      <div class="foundation-list">
+        <div class="foundation-item">
+          <div class="exp-date">2021 &ndash; January 2022</div>
+          <h4>AWS Solutions Architect &ndash; Associate (SAA-C02)</h4>
+          <p>Prepared for and cleared the AWS Solutions Architect Associate examination in January 2022.</p>
+        </div>
+        <div class="foundation-item">
+          <div class="exp-date">Late 2018 &ndash; 2019</div>
+          <h4>Cloud Computing Training &middot; Radical Technologies</h4>
+          <p>Deliberate technical upskilling through full-time training, building practical foundations in Linux and AWS architecture.</p>
+        </div>
+        <div class="foundation-item">
+          <div class="exp-date">June 2014 &ndash; December 2014</div>
+          <h4>XDBS Corporation &middot; Demand Generation Executive</h4>
+          <p>Conducted B2B prospect research and data mining, maintained structured prospect repositories, and supported demand generation initiatives.</p>
+        </div>
+        <div class="foundation-item">
+          <div class="exp-date">2012 &ndash; 2014</div>
+          <h4>MBA &middot; Information Technology (University of Pune)</h4>
+          <p>Completed a full-time MBA in Information Technology, graduating with First Class honours and ranking among the top 10 students in the class.</p>
+        </div>
+        <div class="foundation-item">
+          <div class="exp-date">January 2011 &ndash; December 2011</div>
+          <h4>EXL Service &middot; Customer Care Executive</h4>
+          <p>Built an early foundation in customer communication, service delivery, and structured interaction management.</p>
+        </div>
+      </div>
+    </details>
 
-<div class="item reveal">
-  <div class="date">JUNE 2015 – OCTOBER 2018</div>
-  <h3>📡 TCS · Telecom & Retail</h3>
-  <p>Supported 1,300+ SMB customers annually through ADSL-to-NBN migrations, helping maintain customer confidence during complex transitions.</p>
-</div>
-
-
-<div class="item reveal">
-<div class="date">LATE 2018 – 2019</div>
-<h3>☁️ Cloud learning · Radical Technologies</h3>
-<p>Left TCS to pursue cloud computing through full-time training, developing foundations in Linux and AWS.</p>
-</div>
-
-<div class="item reveal">
-<div class="date">SEPTEMBER 2019 – JUNE 2021</div>
-<h3>🛍️ Capita · Digital Commerce & Customer Experience Operations</h3>
-<p>Supported the digital shopping experience for Next PLC through product content audits, catalogue quality checks and accuracy reviews. Identified content inconsistencies and supported correction processes, helping maintain reliable product information across the online customer journey.</p>
-<span class="tag">Employment affected by COVID-19 disruption</span>
-</div>
-
-<div class="item reveal">
-<div class="date">2021 – JANUARY 2022</div>
-<h3>🎓 AWS certification preparation</h3>
-<p>Prepared for and cleared the AWS Solutions Architect Associate SAA-C02 exam in January 2022.</p>
-</div>
-
-<div class="item reveal">
-<div class="date">FEBRUARY – NOVEMBER 2022</div>
-<h3>☁️ vTech Solution Inc · AWS Cloud Engineer</h3>
-<p>Worked on cloud demonstrations, proofs of concept, technical validation and business-oriented stakeholder communication.</p>
-<span class="tag">Employment ended following a company layoff</span>
-</div>
-
-<div class="item reveal">
-<div class="date">DECEMBER 2022 – MAY 2023</div>
-<h3>🔎 Cloud engineering job search</h3>
-<p>Continued pursuing Cloud Engineer opportunities after the layoff. The market's expectation of around five or more years of relevant cloud experience presented a barrier to securing another role.</p>
-</div>
-
-<div class="item reveal">
-<div class="date">JUNE – DECEMBER 2023</div>
-<h3>💡 Freelance Cloud & Technology Advisory</h3>
-<p>Advised small business owners evaluating cloud adoption, translating infrastructure concepts into business-outcome language.</p>
-</div>
-
-
-<div class="item reveal">
-  <div class="date">JANUARY 2024 – PRESENT</div>
-  <h3>💳 Full Potential Solutions (FPS) · Fintech — Remitly Client</h3>
-
-  <p><strong>JANUARY 2024 – JANUARY 2025 | Customer Experience Associate</strong></p>
-  <p>Worked in a global fintech customer environment, building on previous customer-facing experience.</p>
-
-  <p><strong>FEBRUARY 2025 – MAY 2026 | Customer Protection Associate</strong></p>
-  <p>Progressed into customer protection responsibilities, supporting customer trust and working within a compliance-sensitive environment.</p>
-
-  <p><strong>JUNE 2026 – PRESENT | Customer Protection Associate — High Value Send (HVS) Team</strong></p>
-  <p>Working with high-value SMB customers, focusing on customer protection, relationship continuity and customer experience in an international payments environment.</p>
-</div>
-
-</div>
-</div>
+  </div>
 </section>
-
-
-<section id="career-context">
-<div class="container">
-
-<div class="heading reveal">
-<div class="eyebrow">The thinking behind my journey</div>
-<h2>A career shaped by circumstances. <em>A direction shaped by choice.</em></h2>
-<p>My movement across industries wasn't always a planned change of direction. Some transitions came through circumstances and opportunities; one important shift was a conscious decision to move closer to technology.</p>
-</div>
-
-<div class="grid">
-
-<article class="card reveal">
-<h3><span class="card-icon">🧭</span>Not every transition was a choice to start over.</h3>
-<p>Changes in my professional environment, employment circumstances and available opportunities influenced parts of my journey. Moving between industries was not always something I had planned or actively sought.</p>
-</article>
-
-<article class="card reveal">
-<h3><span class="card-icon">☁️</span>Cloud was the deliberate turning point.</h3>
-<p>I wanted to understand the technology behind the products and services businesses depend on. That curiosity led me to step away from my established path, invest in cloud computing education and build foundations in AWS and Linux.</p>
-</article>
-
-<article class="card reveal">
-<h3><span class="card-icon">🤝</span>The industry changed. My customer-facing foundation continued.</h3>
-<p>Across customer service, telecom, digital commerce, cloud and fintech, I continued working around customer requirements, communication, problem-solving and helping people navigate products, services and business challenges.</p>
-</article>
-
-</div>
-
-<div class="card reveal" style="margin-top:20px">
-<p>Looking back, the industries were different, but the experience gave me a broader understanding of how customers interact with services, how technology supports business and how better outcomes are created.</p>
-</div>
-
-</div>
-</section>
-
-
-<section id="experience">
-<div class="container">
-
-<div class="heading reveal">
-<div class="eyebrow">Professional experience</div>
-<h2>Where relationships, technology and <em>customer outcomes came together.</em></h2>
-<p class="muted">Different business environments gave me different perspectives on customer needs, technology and the work required to create dependable experiences.</p>
-</div>
-
-<div class="grid">
-
-<article class="card reveal">
-<h3><span class="card-icon">💳</span>Fintech · FPS / Remitly</h3>
-<p>Supported high-value SMB customer relationships in a global payments environment. Understood business requirements, addressed transaction-related concerns, maintained customer confidence and coordinated with Risk, Compliance and internal teams to support continuity of international payments.</p>
-</article>
-
-<article class="card reveal">
-<h3><span class="card-icon">☁️</span>Cloud · vTech Solution Inc</h3>
-<p>Worked across cloud demonstrations, proofs of concept and technical validation. Connected customer requirements with relevant AWS capabilities, helping make technical solutions easier to understand in the context of business needs.</p>
-</article>
-
-<article class="card reveal">
-<h3><span class="card-icon">📡</span>Telecom · TCS</h3>
-<p>Supported SMB customers through ADSL-to-NBN service migrations. Helped customers understand changes, navigate transition-related concerns and maintain confidence while moving to a new connectivity solution.</p>
-</article>
-
-<article class="card reveal">
-<h3><span class="card-icon">🛍️</span>Digital Commerce · Capita / Next PLC</h3>
-<p>Worked within a digital commerce environment where the quality and reliability of product information formed part of the customer experience. Contributed to content quality and operational processes supporting a consistent online shopping journey.</p>
-</article>
-
-</div>
-</div>
-</section>
-
 
 <section id="approach">
-<div class="container">
-<div class="heading reveal">
-<div class="eyebrow">My Customer Success approach</div>
-<h2>Different business problems. <em>One customer-first mindset.</em></h2>
-<p class="muted">Across industries, my work has consistently involved understanding customer needs, bringing the right people together and helping turn complex problems into practical outcomes.</p>
-</div>
-<div class="capability-grid">
-<article class="capability-card reveal"><h3><span class="card-icon">🎯</span>01 — Customer Outcomes</h3><p class="capability-sub">The outcomes I help customers work towards.</p><ul class="capability-list"><li>Value Realisation & ROI Storytelling</li><li>Customer Adoption & Onboarding</li><li>Retention & Churn Mitigation</li><li>Proactive Risk Identification</li><li>Account Health Monitoring</li><li>Customer Relationship Ownership</li></ul></article>
-<article class="capability-card reveal"><h3><span class="card-icon">🤝</span>02 — Influence & Commercial Thinking</h3><p class="capability-sub">How I align people, technology and business priorities.</p><ul class="capability-list"><li>Stakeholder & Executive Management</li><li>Expectation Management</li><li>Commercial Awareness (renewals, expansion, NRR/GRR)</li><li>Executive Communication & Business Reviews</li><li>Technology-to-Business Translation</li><li>Customer Advocacy (voice of customer to Product)</li></ul></article>
-<article class="capability-card reveal"><h3><span class="card-icon">🧭</span>03 — How I Operate</h3><p class="capability-sub">The behaviours and working capabilities behind consistent customer outcomes.</p><ul class="capability-list"><li>Empathy & Trust-Building</li><li>Difficult Conversations & De-escalation</li><li>Complex Problem-Solving</li><li>Cross-Functional Collaboration</li><li>Global Customer Communication</li><li>Data Literacy & Customer Insights</li></ul></article>
-</div>
-<p class="credibility-note">These capabilities have developed across different customer-facing environments. Some are demonstrated through direct professional experience; others represent transferable knowledge and capabilities I'm continuing to develop as I move towards strategic B2B SaaS Customer Success.</p>
-<div class="philosophy reveal"><h3>MY CUSTOMER SUCCESS PHILOSOPHY</h3><p class="philosophy-lead">Understand the problem. Connect the solution. Create the outcome.</p><div class="philosophy-steps"><span class="philosophy-step">Customer Need</span><span class="philosophy-arrow">→</span><span class="philosophy-step">Business Problem</span><span class="philosophy-arrow">→</span><span class="philosophy-step">Right Product & Adoption</span><span class="philosophy-arrow">→</span><span class="philosophy-step">Realised Value</span><span class="philosophy-arrow">→</span><span class="philosophy-step">Business Outcome</span></div><p class="philosophy-note">Customer Success is not simply about helping customers use a product. It's about helping them achieve what they bought the product to accomplish.</p></div>
-</div>
+  <div class="container">
+    <div class="heading reveal">
+      <div class="eyebrow">My Customer Success Approach</div>
+      <h2>Different business problems. <em>One customer-first mindset.</em></h2>
+      <p>Across industries, my work has consistently involved understanding customer needs, bringing the right teams together, and turning complex blockers into practical outcomes.</p>
+    </div>
+
+    <div class="capability-grid">
+      <article class="capability-card reveal">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>
+          01 &mdash; Customer Outcomes
+        </h3>
+        <p class="capability-sub">The outcomes I help customers work towards.</p>
+        <ul class="capability-list">
+          <li>Value Realisation &amp; ROI Storytelling</li>
+          <li>Customer Adoption &amp; Onboarding</li>
+          <li>Retention &amp; Churn Mitigation</li>
+          <li>Proactive Risk Identification</li>
+          <li>Account Health Monitoring</li>
+          <li>Customer Relationship Ownership</li>
+        </ul>
+      </article>
+
+      <article class="capability-card reveal">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
+          02 &mdash; Influence &amp; Commercial Thinking
+        </h3>
+        <p class="capability-sub">How I align people, technology, and business priorities.</p>
+        <ul class="capability-list">
+          <li>Stakeholder &amp; Executive Management</li>
+          <li>Expectation Management</li>
+          <li>Commercial Awareness (renewals, expansion, NRR/GRR)</li>
+          <li>Executive Communication &amp; Business Reviews</li>
+          <li>Technology-to-Business Translation</li>
+          <li>Customer Advocacy (Voice of Customer to Product)</li>
+        </ul>
+      </article>
+
+      <article class="capability-card reveal">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></span>
+          03 &mdash; How I Operate
+        </h3>
+        <p class="capability-sub">The behaviours and working habits behind consistent outcomes.</p>
+        <ul class="capability-list">
+          <li>Empathy &amp; Trust-Building</li>
+          <li>Difficult Conversations &amp; De-escalation</li>
+          <li>Complex Problem-Solving</li>
+          <li>Cross-Functional Collaboration</li>
+          <li>Global Customer Communication</li>
+          <li>Data Literacy &amp; Customer Insights</li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="credibility-note">These capabilities have developed across diverse customer-facing environments. Some are demonstrated through direct professional experience; others represent transferable knowledge and frameworks I continue sharpening for strategic B2B SaaS Customer Success.</p>
+
+    <div class="philosophy reveal">
+      <h3>MY CUSTOMER SUCCESS PHILOSOPHY</h3>
+      <p class="philosophy-lead">Understand the problem. Connect the solution. Create the outcome.</p>
+      <div class="philosophy-steps">
+        <span class="philosophy-step">Customer Need</span>
+        <span class="philosophy-arrow">&rarr;</span>
+        <span class="philosophy-step">Business Problem</span>
+        <span class="philosophy-arrow">&rarr;</span>
+        <span class="philosophy-step">Right Product &amp; Adoption</span>
+        <span class="philosophy-arrow">&rarr;</span>
+        <span class="philosophy-step">Realised Value</span>
+        <span class="philosophy-arrow">&rarr;</span>
+        <span class="philosophy-step">Business Outcome</span>
+      </div>
+      <p class="philosophy-note">Customer Success is not simply about helping customers use a product. It is about helping them achieve what they bought the product to accomplish.</p>
+    </div>
+  </div>
 </section>
 
 <section id="cases">
-<div class="container">
-<div class="heading reveal"><div class="eyebrow">Stories behind the outcomes</div><h2>How I approach <em>customer problems.</em></h2><p class="muted">Real-world experience, translated into customer success thinking. Some scenarios are adapted to demonstrate how these capabilities apply in B2B SaaS environments.</p></div>
-<div class="grid">
-<article class="card case-card reveal"><h3><span class="card-icon">🛡️</span>01 · Customer retention & risk prevention</h3><span class="tag">Fintech | High-value SMB customer management</span><h4>The customer problem</h4><p>High-value business customers depend on timely international transfers. Delays, transaction concerns, changing requirements or unresolved friction can weaken confidence and put the relationship at risk.</p><h4>My approach</h4><ul><li>Managed relationships with 20–30 high-value SMB customers daily.</li><li>Understood the business context behind customer concerns rather than treating each interaction as an isolated request.</li><li>Coordinated with Risk, Compliance and internal teams to move issues towards resolution.</li><li>Maintained proactive communication and clear expectations throughout the process.</li></ul><h4>Business relevance</h4><p>Contributed to customer confidence and relationship continuity in a compliance-sensitive environment, while supporting a portfolio with reported retention levels of approximately 91–93%.</p><h4>Customer Success capabilities</h4><p>Relationship management, risk identification, expectation management and retention-focused customer engagement.</p></article>
-<article class="card case-card reveal"><h3><span class="card-icon">📡</span>02 · Managing complex customer journeys</h3><span class="tag">Telecom | ADSL-to-NBN migration</span><h4>The customer problem</h4><p>SMB customers transitioning from legacy ADSL services to NBN needed to navigate a technology change without losing sight of their everyday business connectivity requirements.</p><h4>My approach</h4><ul><li>Helped customers understand the migration process and what it meant for their existing services.</li><li>Communicated requirements, timelines and next steps in accessible language.</li><li>Managed expectations when the transition involved dependencies or complications.</li><li>Helped customers navigate the change while keeping their business needs central to the conversation.</li></ul><h4>Business relevance</h4><p>Supported the migration experience for a high-volume SMB customer environment, handling more than 1,300 customers annually.</p><h4>Customer Success capabilities</h4><p>Customer communication, expectation management, change adoption and complex problem-solving.</p></article>
-<article class="card case-card reveal"><h3><span class="card-icon">☁️</span>03 · Translating technology into business value</h3><span class="tag">Cloud | AWS solution demonstrations and POCs</span><h4>The customer problem</h4><p>Customers exploring cloud solutions needed to understand how technical capabilities could address their actual business requirements. Technology alone was not enough to make the value clear.</p><h4>My approach</h4><ul><li>Engaged with business and technical requirements to understand the problem being addressed.</li><li>Connected relevant AWS capabilities to the customer's use case.</li><li>Supported proof-of-concept demonstrations to help make the proposed solution tangible.</li><li>Translated technical concepts into practical business implications.</li></ul><h4>Business relevance</h4><p>Helped bridge the gap between cloud technology and customer understanding, making solution discussions more relevant to business needs.</p><h4>Customer Success capabilities</h4><p>Technology-to-business translation, solution alignment, consultative communication and value-oriented thinking.</p></article>
-<article class="card case-card reveal"><h3><span class="card-icon">🛍️</span>04 · Protecting the customer experience through operational excellence</h3><span class="tag">Digital commerce | Content management for Next PLC</span><h4>The customer problem</h4><p>In digital commerce, inaccurate, incomplete or inconsistent product content can undermine the online shopping experience and create business risk.</p><h4>My approach</h4><ul><li>Worked within digital content management processes supporting Next PLC.</li><li>Focused on content accuracy, consistency and governance.</li><li>Recognised the importance of reliable product information in the customer's online journey.</li><li>Supported processes where content quality and operational discipline contributed to revenue protection.</li></ul><h4>Business relevance</h4><p>Contributed to the quality and reliability of the digital commerce experience by supporting content governance and accuracy.</p><h4>Customer Success capabilities</h4><p>Customer experience thinking, operational problem-solving, attention to detail and cross-functional execution.</p></article>
-</div>
-<p class="credibility-note">These examples are based on my experience in fintech, telecom, cloud and digital commerce. They demonstrate capabilities relevant to Customer Success; they are not presented as formal SaaS CSM engagements or as evidence of responsibilities I did not hold.</p>
-</div>
+  <div class="container">
+    <div class="heading reveal">
+      <div class="eyebrow">Stories Behind the Outcomes</div>
+      <h2>How I approach <em>customer problems.</em></h2>
+      <p class="muted">Real-world experience translated into Customer Success thinking—showing how risk, technical fluency, and structured communication protect account value.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card case-card reveal">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+          01 &middot; Customer Retention &amp; Risk Prevention
+        </h3>
+        <span class="tag">Fintech &middot; High-Value SMB Customer Management</span>
+        <h4>The Customer Problem</h4>
+        <p>High-value business customers depend on timely international transfers. Delays, transaction holds, changing requirements, or unresolved friction can weaken confidence and put the relationship at risk.</p>
+        <h4>My Approach</h4>
+        <ul>
+          <li>Managed relationships with 20&ndash;30 high-value SMB customers daily.</li>
+          <li>Investigated the business context behind customer concerns rather than treating each interaction as an isolated ticket.</li>
+          <li>Coordinated with Risk, Compliance, and internal teams to move flagged transactions towards timely resolution.</li>
+          <li>Maintained proactive communication and clear expectations throughout the resolution cycle.</li>
+        </ul>
+        <h4>Business Relevance</h4>
+        <p>Contributed to customer confidence and relationship continuity in a compliance-sensitive environment, supporting a portfolio with reported retention levels of approximately 91&ndash;93%.</p>
+        <h4>Customer Success Capabilities</h4>
+        <p>Relationship management, risk identification, expectation management, and retention-focused engagement.</p>
+      </article>
+
+      <article class="card case-card reveal">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></span>
+          02 &middot; Managing Complex Customer Journeys
+        </h3>
+        <span class="tag">Telecom &middot; ADSL-to-NBN Migration</span>
+        <h4>The Customer Problem</h4>
+        <p>SMB customers transitioning from legacy ADSL services to NBN needed to navigate a technical infrastructure change without disrupting everyday business connectivity.</p>
+        <h4>My Approach</h4>
+        <ul>
+          <li>Explained the migration roadmap and what each milestone meant for existing operations.</li>
+          <li>Communicated requirements, timelines, and next steps in plain, accessible language.</li>
+          <li>Managed expectations proactively when transitions involved third-party dependencies or delays.</li>
+          <li>Kept business continuity central to every customer conversation.</li>
+        </ul>
+        <h4>Business Relevance</h4>
+        <p>Supported the migration experience across a high-volume SMB portfolio, guiding more than 1,300 customers annually.</p>
+        <h4>Customer Success Capabilities</h4>
+        <p>Onboarding communication, expectation management, change adoption, and complex problem-solving.</p>
+      </article>
+
+      <article class="card case-card reveal">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M17.5 19H7a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17.3 9.5 3.5 3.5 0 0 1 17.5 19z"></path></svg></span>
+          03 &middot; Translating Technology into Business Value
+        </h3>
+        <span class="tag">Cloud &middot; AWS Demonstrations &amp; Proofs of Concept</span>
+        <h4>The Customer Problem</h4>
+        <p>Customers evaluating cloud solutions needed to see how technical capabilities mapped to their real business requirements—architecture diagrams alone did not make value clear.</p>
+        <h4>My Approach</h4>
+        <ul>
+          <li>Engaged with business and technical stakeholders to uncover the core problem being solved.</li>
+          <li>Connected relevant AWS capabilities directly to the customer's operational use case.</li>
+          <li>Supported proof-of-concept demonstrations to make the proposed solution tangible.</li>
+          <li>Translated technical trade-offs into practical business implications.</li>
+        </ul>
+        <h4>Business Relevance</h4>
+        <p>Bridged the gap between cloud engineering and buyer understanding, making solution discussions grounded in commercial outcomes.</p>
+        <h4>Customer Success Capabilities</h4>
+        <p>Technology-to-business translation, solution alignment, consultative communication, and value-oriented thinking.</p>
+      </article>
+
+      <article class="card case-card reveal">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg></span>
+          04 &middot; Protecting CX Through Operational Excellence
+        </h3>
+        <span class="tag">Digital Commerce &middot; Content Governance for Next PLC</span>
+        <h4>The Customer Problem</h4>
+        <p>In high-volume digital commerce, inaccurate or inconsistent product data undermines shopper trust, drives avoidable support friction, and creates direct revenue risk.</p>
+        <h4>My Approach</h4>
+        <ul>
+          <li>Executed digital content governance and quality audits supporting Next PLC's online catalogue.</li>
+          <li>Identified product data discrepancies before they impacted live customer journeys.</li>
+          <li>Supported structured correction workflows across operational stakeholders.</li>
+        </ul>
+        <h4>Business Relevance</h4>
+        <p>Strengthened reliability and accuracy across the online shopping journey through disciplined operational execution.</p>
+        <h4>Customer Success Capabilities</h4>
+        <p>Customer experience thinking, root-cause quality discipline, attention to detail, and cross-functional execution.</p>
+      </article>
+    </div>
+
+    <p class="credibility-note">These examples are grounded in my real experience across fintech, telecom, cloud, and digital commerce. They demonstrate transferable capabilities directly relevant to Customer Success without overstating formal SaaS CSM titles or responsibilities I did not hold.</p>
+  </div>
 </section>
 
-
 <section class="dark-section lab-dark" id="lab">
-<div class="container">
-<div class="heading reveal">
-<div class="eyebrow">Interactive Customer Success Lab</div>
-<h2>Explore the decisions <em>behind customer outcomes.</em></h2>
-<p class="muted">Illustrative learning models, not validated industry benchmarks.</p>
-</div>
+  <div class="container">
+    <div class="heading reveal">
+      <div class="eyebrow">Interactive Customer Success Lab</div>
+      <h2>Explore the decisions <em>behind customer outcomes.</em></h2>
+      <p class="muted">10 interactive prototypes built to model customer health, onboarding speed, adoption depth, renewal readiness, and ROI. Illustrative learning models, not validated industry benchmarks.</p>
+    </div>
 
-<div class="grid">
+    <div class="lab-tabs" role="tablist" aria-label="Filter Customer Success Lab tools">
+      <button class="lab-tab active" data-filter="all" role="tab" aria-selected="true">All Tools (10)</button>
+      <button class="lab-tab" data-filter="health" role="tab" aria-selected="false">Health &amp; Risk (4)</button>
+      <button class="lab-tab" data-filter="onboarding" role="tab" aria-selected="false">Onboarding &amp; Adoption (3)</button>
+      <button class="lab-tab" data-filter="renewal" role="tab" aria-selected="false">Renewal &amp; Value (3)</button>
+    </div>
 
-<article class="card tool reveal">
-<h3><span class="card-icon">💚</span>01 · Customer Health Score</h3>
-<p>Usage, engagement and sentiment.</p>
-<label>Product usage <span class="val" id="uV">70</span></label>
-<input id="u" type="range" min="0" max="100" value="70">
-<label>Engagement <span class="val" id="eV">65</span></label>
-<input id="e" type="range" min="0" max="100" value="65">
-<label>Sentiment <span class="val" id="sV">80</span></label>
-<input id="s" type="range" min="0" max="100" value="80">
-<div class="result">
-<small>Health score</small><strong id="health">71 / 100</strong>
-<span id="healthText">Needs attention</span>
-<div class="bar"><div class="fill" id="healthBar"></div></div>
-</div>
-</article>
+    <div class="grid">
 
-<article class="card tool reveal">
-<h3><span class="card-icon">⚠️</span>02 · Churn Risk Explorer</h3>
-<p>Usage decline, sentiment and renewal concern.</p>
-<label>Usage decline <span class="val" id="dV">30</span></label>
-<input id="d" type="range" min="0" max="100" value="30">
-<label>Negative sentiment <span class="val" id="nV">35</span></label>
-<input id="n" type="range" min="0" max="100" value="35">
-<label>Renewal concern <span class="val" id="rV">25</span></label>
-<input id="r" type="range" min="0" max="100" value="25">
-<div class="result">
-<small>Risk index</small><strong id="risk">30 / 100</strong>
-<span id="riskText">Low risk signals</span>
-<div class="bar"><div class="fill" id="riskBar"></div></div>
-</div>
-</article>
+      <article class="card tool reveal" data-cat="health">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></span>
+          01 &middot; Customer Health Score
+        </h3>
+        <p>Weighted model combining usage, engagement, and sentiment.</p>
+        <label>Product usage <span class="val" id="uV">70</span></label>
+        <input id="u" type="range" min="0" max="100" value="70">
+        <label>Engagement <span class="val" id="eV">65</span></label>
+        <input id="e" type="range" min="0" max="100" value="65">
+        <label>Sentiment <span class="val" id="sV">80</span></label>
+        <input id="s" type="range" min="0" max="100" value="80">
+        <div class="result">
+          <small>Health score</small><strong id="health">71 / 100</strong>
+          <span id="healthText">Needs attention</span>
+          <div class="bar"><div class="fill" id="healthBar"></div></div>
+        </div>
+      </article>
 
-<article class="card tool reveal">
-<h3><span class="card-icon">🚀</span>03 · Onboarding Progress</h3>
-<p>Tick completed milestones.</p>
-<div id="onboardChecks">
-<label><input type="checkbox"> Kick-off completed</label>
-<label><input type="checkbox"> Success criteria agreed</label>
-<label><input type="checkbox"> Technical setup completed</label>
-<label><input type="checkbox"> Key users trained</label>
-<label><input type="checkbox"> First value achieved</label>
-</div>
-<div class="result">
-<small>Completion</small><strong id="onboard">0%</strong>
-<div class="bar"><div class="fill" id="onboardBar"></div></div>
-</div>
-</article>
+      <article class="card tool reveal" data-cat="health">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
+          02 &middot; Churn Risk Explorer
+        </h3>
+        <p>Estimate risk severity from usage decline, sentiment, and renewal concern.</p>
+        <label>Usage decline <span class="val" id="dV">30</span></label>
+        <input id="d" type="range" min="0" max="100" value="30">
+        <label>Negative sentiment <span class="val" id="nV">35</span></label>
+        <input id="n" type="range" min="0" max="100" value="35">
+        <label>Renewal concern <span class="val" id="rV">25</span></label>
+        <input id="r" type="range" min="0" max="100" value="25">
+        <div class="result">
+          <small>Risk index</small><strong id="risk">30 / 100</strong>
+          <span id="riskText">Low risk signals</span>
+          <div class="bar"><div class="fill" id="riskBar"></div></div>
+        </div>
+      </article>
 
-<article class="card tool reveal">
-<h3><span class="card-icon">⏱️</span>04 · Time-to-Value Calculator</h3>
-<p>Compare target and actual days to first value.</p>
-<label>Target days</label>
-<input id="targetDays" type="number" min="1" value="30">
-<label>Actual days</label>
-<input id="actualDays" type="number" min="0" value="42">
-<div class="result">
-<small>Difference</small><strong id="ttv">12 days slower</strong>
-<span id="ttvText">Review onboarding blockers.</span>
-</div>
-</article>
+      <article class="card tool reveal" data-cat="onboarding">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>
+          03 &middot; Onboarding Progress
+        </h3>
+        <p>Track completion across core implementation milestones.</p>
+        <div id="onboardChecks">
+          <label><input type="checkbox"> Kick-off completed</label>
+          <label><input type="checkbox"> Success criteria agreed</label>
+          <label><input type="checkbox"> Technical setup completed</label>
+          <label><input type="checkbox"> Key users trained</label>
+          <label><input type="checkbox"> First value achieved</label>
+        </div>
+        <div class="result">
+          <small>Completion</small><strong id="onboard">0%</strong>
+          <div class="bar"><div class="fill" id="onboardBar"></div></div>
+        </div>
+      </article>
 
-<article class="card tool reveal">
-<h3><span class="card-icon">📊</span>05 · Product Adoption Analyzer</h3>
-<p>Estimate active feature usage.</p>
-<label>Features available</label>
-<input id="features" type="number" min="1" value="10">
-<label>Features actively used</label>
-<input id="usedFeatures" type="number" min="0" value="6">
-<div class="result">
-<small>Feature adoption</small><strong id="adoption">60%</strong>
-<span id="adoptionText">4 features not yet actively used</span>
-<div class="bar"><div class="fill" id="adoptionBar"></div></div>
-</div>
-</article>
+      <article class="card tool reveal" data-cat="onboarding">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
+          04 &middot; Time-to-Value Calculator
+        </h3>
+        <p>Compare target versus actual days to first measurable value.</p>
+        <label>Target days</label>
+        <input id="targetDays" type="number" min="1" value="30">
+        <label>Actual days</label>
+        <input id="actualDays" type="number" min="0" value="42">
+        <div class="result">
+          <small>Difference</small><strong id="ttv">12 days slower</strong>
+          <span id="ttvText">Review onboarding blockers.</span>
+        </div>
+      </article>
 
-<article class="card tool reveal">
-<h3><span class="card-icon">🤝</span>06 · Customer Engagement Analyzer</h3>
-<p>Meeting attendance, responsiveness and stakeholder participation.</p>
-<label>Meeting attendance <span class="val" id="mV">75</span></label>
-<input id="m" type="range" min="0" max="100" value="75">
-<label>Responsiveness <span class="val" id="respV">70</span></label>
-<input id="resp" type="range" min="0" max="100" value="70">
-<label>Stakeholder participation <span class="val" id="stV">50</span></label>
-<input id="st" type="range" min="0" max="100" value="50">
-<div class="result">
-<small>Engagement index</small><strong id="eng">65 / 100</strong>
-<span id="engText">Room to strengthen engagement.</span>
-<div class="bar"><div class="fill" id="engBar"></div></div>
-</div>
-</article>
+      <article class="card tool reveal" data-cat="onboarding">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span>
+          05 &middot; Product Adoption Analyzer
+        </h3>
+        <p>Estimate active feature adoption breadth across an account.</p>
+        <label>Features available</label>
+        <input id="features" type="number" min="1" value="10">
+        <label>Features actively used</label>
+        <input id="usedFeatures" type="number" min="0" value="6">
+        <div class="result">
+          <small>Feature adoption</small><strong id="adoption">60%</strong>
+          <span id="adoptionText">4 features not yet actively used</span>
+          <div class="bar"><div class="fill" id="adoptionBar"></div></div>
+        </div>
+      </article>
 
-<article class="card tool reveal">
-<h3><span class="card-icon">🔄</span>07 · Renewal Readiness</h3>
-<p>Check core renewal preparation signals.</p>
-<div id="renewChecks">
-<label><input type="checkbox"> Business outcomes documented</label>
-<label><input type="checkbox"> Product adoption reviewed</label>
-<label><input type="checkbox"> Decision-maker engaged</label>
-<label><input type="checkbox"> Open issues addressed</label>
-<label><input type="checkbox"> Renewal conversation started</label>
-</div>
-<div class="result">
-<small>Readiness checklist</small><strong id="renewScore">0 / 5</strong>
-<span id="renewText">Preparation needs to begin.</span>
-</div>
-</article>
+      <article class="card tool reveal" data-cat="health">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path></svg></span>
+          06 &middot; Customer Engagement Analyzer
+        </h3>
+        <p>Score meeting cadence, responsiveness, and stakeholder participation.</p>
+        <label>Meeting attendance <span class="val" id="mV">75</span></label>
+        <input id="m" type="range" min="0" max="100" value="75">
+        <label>Responsiveness <span class="val" id="respV">70</span></label>
+        <input id="resp" type="range" min="0" max="100" value="70">
+        <label>Stakeholder participation <span class="val" id="stV">50</span></label>
+        <input id="st" type="range" min="0" max="100" value="50">
+        <div class="result">
+          <small>Engagement index</small><strong id="eng">65 / 100</strong>
+          <span id="engText">Room to strengthen engagement.</span>
+          <div class="bar"><div class="fill" id="engBar"></div></div>
+        </div>
+      </article>
 
-<article class="card tool reveal">
-<h3><span class="card-icon">💰</span>08 · Customer ROI Calculator</h3>
-<p>Illustrative annual savings compared with product cost.</p>
-<label>Annual savings (₹)</label>
-<input id="savings" type="number" min="0" value="500000">
-<label>Annual product cost (₹)</label>
-<input id="cost" type="number" min="1" value="200000">
-<div class="result">
-<small>Net annual value</small><strong id="net">₹3,00,000</strong>
-<span id="roiText">Estimated ROI: 150%</span>
-</div>
-</article>
+      <article class="card tool reveal" data-cat="renewal">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg></span>
+          07 &middot; Renewal Readiness
+        </h3>
+        <p>Verify core commercial and value signals ahead of renewal.</p>
+        <div id="renewChecks">
+          <label><input type="checkbox"> Business outcomes documented</label>
+          <label><input type="checkbox"> Product adoption reviewed</label>
+          <label><input type="checkbox"> Decision-maker engaged</label>
+          <label><input type="checkbox"> Open issues addressed</label>
+          <label><input type="checkbox"> Renewal conversation started</label>
+        </div>
+        <div class="result">
+          <small>Readiness checklist</small><strong id="renewScore">0 / 5</strong>
+          <span id="renewText">More preparation needed.</span>
+        </div>
+      </article>
 
-<article class="card tool reveal">
-<h3><span class="card-icon">👥</span>09 · Stakeholder Coverage</h3>
-<p>Check whether account relationships extend beyond one contact.</p>
-<div id="stakeChecks">
-<label><input type="checkbox"> Executive sponsor identified</label>
-<label><input type="checkbox"> Business champion identified</label>
-<label><input type="checkbox"> Daily users engaged</label>
-<label><input type="checkbox"> Technical contact engaged</label>
-<label><input type="checkbox"> Economic buyer identified</label>
-</div>
-<div class="result">
-<small>Stakeholder coverage</small><strong id="coverage">0 / 5</strong>
-<span id="coverageText">Relationship coverage is limited.</span>
-</div>
-</article>
+      <article class="card tool reveal" data-cat="renewal">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
+          08 &middot; Customer ROI Calculator
+        </h3>
+        <p>Illustrative annual savings compared with product investment.</p>
+        <label>Annual savings (&#8377;)</label>
+        <input id="savings" type="number" min="0" value="500000">
+        <label>Annual product cost (&#8377;)</label>
+        <input id="cost" type="number" min="1" value="200000">
+        <div class="result">
+          <small>Net annual value</small><strong id="net">&#8377;3,00,000</strong>
+          <span id="roiText">Estimated ROI: 150%</span>
+        </div>
+      </article>
 
-<article class="card tool reveal">
-<h3><span class="card-icon">🎯</span>10 · Account Prioritisation</h3>
-<p>Combine account value, risk and urgency.</p>
-<label>Account value <span class="val" id="vV">70</span></label>
-<input id="v" type="range" min="0" max="100" value="70">
-<label>Risk level <span class="val" id="prV">80</span></label>
-<input id="pr" type="range" min="0" max="100" value="80">
-<label>Urgency <span class="val" id="urgV">65</span></label>
-<input id="urg" type="range" min="0" max="100" value="65">
-<div class="result">
-<small>Priority score</small><strong id="priority">73 / 100</strong>
-<span id="priorityText">Prioritise for review.</span>
-<div class="bar"><div class="fill" id="priorityBar"></div></div>
-</div>
-</article>
+      <article class="card tool reveal" data-cat="renewal">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"></circle><circle cx="5" cy="19" r="3"></circle><circle cx="19" cy="19" r="3"></circle><line x1="10.5" y1="7.6" x2="6.5" y2="16.4"></line><line x1="13.5" y1="7.6" x2="17.5" y2="16.4"></line></svg></span>
+          09 &middot; Stakeholder Coverage
+        </h3>
+        <p>Check multi-threading depth so renewals never hinge on a single contact.</p>
+        <div id="stakeChecks">
+          <label><input type="checkbox"> Executive sponsor identified</label>
+          <label><input type="checkbox"> Business champion identified</label>
+          <label><input type="checkbox"> Daily users engaged</label>
+          <label><input type="checkbox"> Technical contact engaged</label>
+          <label><input type="checkbox"> Economic buyer identified</label>
+        </div>
+        <div class="result">
+          <small>Stakeholder coverage</small><strong id="coverage">0 / 5</strong>
+          <span id="coverageText">More preparation needed.</span>
+        </div>
+      </article>
 
-</div>
-</div>
+      <article class="card tool reveal" data-cat="health">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>
+          10 &middot; Account Prioritisation
+        </h3>
+        <p>Triage your book of business by account value, risk, and urgency.</p>
+        <label>Account value <span class="val" id="vV">70</span></label>
+        <input id="v" type="range" min="0" max="100" value="70">
+        <label>Risk level <span class="val" id="prV">80</span></label>
+        <input id="pr" type="range" min="0" max="100" value="80">
+        <label>Urgency <span class="val" id="urgV">65</span></label>
+        <input id="urg" type="range" min="0" max="100" value="65">
+        <div class="result">
+          <small>Priority score</small><strong id="priority">73 / 100</strong>
+          <span id="priorityText">Schedule focused follow-up.</span>
+          <div class="bar"><div class="fill" id="priorityBar"></div></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
 </section>
 
 <section id="credentials">
-<div class="container">
-<div class="heading reveal"><div class="eyebrow">Technology, tools & credentials</div><h2>Technology I work with. <em>Knowledge I keep building.</em></h2><p class="muted">A blend of enterprise platform exposure, business technology, automation and continuous learning.</p></div>
-<div class="grid">
-<article class="card credential-card reveal"><h3><span class="card-icon">🧰</span>CRM & Customer Success Platforms</h3><p><b>Salesforce CRM</b><br>FPS | Previously used<br>Used Salesforce CRM in my previous FPS workflow for customer relationship and account-related activities.</p><p><b>Siebel CRM</b><br>TCS | Professional experience<br>Used Siebel CRM in the telecom customer-management environment at TCS.</p><p><b>Internal CRM</b><br>FPS | Currently used<br>An internally developed CRM platform used for customer-related workflows.</p><p><b>Internal Client Success Platform</b><br>FPS | Currently used | Built and deployed on AWS Cloud<br>An internally developed Client Success Platform that replaced Salesforce in our customer-management workflow.</p><p>Supports customer profiles and relationship history, interaction records, transaction visibility, risk-related workflows, customer health indicators, alerts, case management and reporting.</p><p><b>Professional exposure:</b> Using an enterprise customer-management environment to access customer context, understand account activity, monitor relevant risk indicators and support customer-related workflows.</p></article>
-<article class="card credential-card reveal"><h3><span class="card-icon">☁️</span>Cloud & Technical Exposure</h3><div class="pills">
-<span class="pill">☁️ Amazon Web Services (AWS)</span>
-<span class="pill">🐧 Linux</span>
-<span class="pill">🧪 Cloud solution demonstrations</span>
-<span class="pill">🔬 Proof-of-concept experience</span>
-</div><p>Technology exposure and professional experience focused on understanding technical capabilities and translating them into business and customer requirements.</p></article>
-<article class="card credential-card reveal"><h3><span class="card-icon">⚙️</span>Automation & Business Applications</h3><p><b>Google Apps Script</b><br>Business Automation & Workflow Development</p><p>Learning and applying Google Apps Script through practical projects, including workflow automation, customer health score dashboards, onboarding trackers, churn-risk monitoring prototypes, automated reporting and interactive business applications.</p><p>Also includes 📊 Google Sheets and 📗 Microsoft Excel for productivity and analysis. These projects are learning and prototype work, not claimed as production enterprise deployments.</p><p>The Google Apps Script portfolio itself demonstrates application development and business-oriented problem-solving.</p></article>
-<article class="card credential-card reveal"><h3><span class="card-icon">🤖</span>AI Assistants & Productivity</h3><div class="pills">
-<span class="pill">ChatGPT</span>
-<span class="pill">Google Gemini</span>
-<span class="pill">Claude</span>
-</div><p>Used for learning, research, structured problem-solving, information synthesis and productivity.</p><p>Relevant applications include customer meeting briefs, conversation and feedback summaries, customer communications, qualitative feedback analysis, organising customer insights and developing workflow ideas and business documentation.</p><p>These are personal productivity and learning applications, not claimed integrations with my employer's platform or enterprise AI implementations.</p></article>
-<article class="card credential-card reveal"><h3><span class="card-icon">🎓</span>Certifications & Continuous Learning</h3><p><b>AWS Solutions Architect – Associate</b><br>Examination: SAA-C02 · Exam cleared January 2022.<br>Historical credential; current active status not asserted.</p><p><b>Gainsight</b><br>Customer Success platform learning. Completed Gainsight Customer 360 app essentials course; foundational learning includes customer health scoring, churn-risk identification, customer lifecycle management and success workflows. Exact credential title to be verified.</p><p><b>HubSpot Academy</b><br>Service Hub Software Certification learning areas include service workflows, knowledge bases, customer feedback, customer portals and reporting. Completion status to be confirmed before presenting as completed.</p></article>
-</div>
-</div>
+  <div class="container">
+    <div class="heading reveal">
+      <div class="eyebrow">Technology, Tools &amp; Credentials</div>
+      <h2>Technology I work with. <em>Knowledge I keep building.</em></h2>
+      <p class="muted">Enterprise CRM exposure, cloud architecture literacy, workflow prototyping, and structured Customer Success learning.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card credential-card reveal">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
+          CRM &amp; Customer Success Platforms
+        </h3>
+        <p><strong>Internal Client Success Platform (AWS Cloud)</strong> &mdash; FPS (Current)<br>Internally developed platform supporting customer profiles, interaction history, transaction visibility, risk workflows, health indicators, alerts, case management, and reporting.</p>
+        <p><strong>Internal CRM &amp; Salesforce CRM</strong> &mdash; FPS<br>Hands-on experience managing customer relationships, account context, and escalation workflows across internal CRM systems and Salesforce.</p>
+        <p><strong>Siebel CRM</strong> &mdash; TCS<br>Used in a high-volume telecom B2B customer-management environment.</p>
+      </article>
+
+      <article class="card credential-card reveal">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M17.5 19H7a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17.3 9.5 3.5 3.5 0 0 1 17.5 19z"></path></svg></span>
+          Cloud &amp; Technical Exposure
+        </h3>
+        <div class="pills">
+          <span class="pill">Amazon Web Services (AWS)</span>
+          <span class="pill">Linux</span>
+          <span class="pill">Cloud Demonstrations</span>
+          <span class="pill">Proof-of-Concept Delivery</span>
+        </div>
+        <p>Practical technical exposure focused on bridging engineering architectures with customer business requirements and clear executive explanations.</p>
+      </article>
+
+      <article class="card credential-card reveal">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+          Workflow Prototyping &amp; Business Tools
+        </h3>
+        <div class="pills">
+          <span class="pill">Google Apps Script</span>
+          <span class="pill">HTML / CSS / JavaScript</span>
+          <span class="pill">Google Sheets</span>
+          <span class="pill">Microsoft Excel</span>
+        </div>
+        <p>Building practical CS learning prototypes—including this portfolio's interactive Customer Success Lab, health score models, onboarding trackers, and automated reporting workflows.</p>
+      </article>
+
+      <article class="card credential-card reveal">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></span>
+          AI Productivity &amp; Insights
+        </h3>
+        <div class="pills">
+          <span class="pill">Google Gemini</span>
+          <span class="pill">ChatGPT</span>
+          <span class="pill">Claude</span>
+        </div>
+        <p>Applied for personal research, structured meeting prep, qualitative feedback synthesis, customer communication drafting, and workflow ideation (personal productivity workflows, not claimed as employer platform integrations).</p>
+      </article>
+
+      <article class="card credential-card reveal" style="grid-column:1 / -1">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span>
+          Certifications &amp; Continuous Learning
+        </h3>
+        <p><strong>AWS Solutions Architect &ndash; Associate (SAA-C02)</strong> &mdash; Cleared January 2022 (historical credential; strong cloud architecture fluency retained).</p>
+        <p><strong>Gainsight Customer Success Learning</strong> &mdash; Completed Gainsight Customer 360 foundational coursework covering health scoring, churn-risk identification, lifecycle management, and CS workflows.</p>
+        <p><strong>HubSpot Academy (Ongoing Learning)</strong> &mdash; Studying Service Hub workflows, knowledge bases, customer feedback loops, portals, and reporting.</p>
+      </article>
+    </div>
+  </div>
 </section>
 
 <section id="awards">
-<div class="container">
-<div class="heading reveal">
-<div class="eyebrow">Awards & recognition</div>
-<h2>Recognition <em>along the way.</em></h2>
-</div>
+  <div class="container">
+    <div class="heading reveal">
+      <div class="eyebrow">Awards &amp; Recognition</div>
+      <h2>Recognition <em>along the way.</em></h2>
+    </div>
 
-<div class="grid">
-<article class="card reveal">
-<img class="award" src="<?!= awardImage ?>" alt="Original XDBS Best Initiative Displayed certificate and trophy photograph" onclick="window.open(this.src,'_blank')">
-<h3 style="margin-top:16px"><span class="card-icon">🏆</span>Best Initiative Displayed Award</h3>
-<p>XDBS Corporation · Certificate of Appreciation.</p>
-</article>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="award-wrap">
+          <!-- Upload your original certificate image as award.jpg in the same GitHub folder as index.html -->
+          <img class="award" id="awardImg" src="./award.jpg" alt="XDBS Best Initiative Displayed certificate and trophy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+          <div class="award-fallback">Upload your award photo as <strong>award.jpg</strong> in the same folder as <code>index.html</code> to display it here.</div>
+        </div>
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg></span>
+          Best Initiative Displayed Award
+        </h3>
+        <p>XDBS Corporation &middot; Certificate of Appreciation.</p>
+      </article>
 
-<article class="card reveal">
-<h3><span class="card-icon">⭐</span>Service & Commitment Award</h3>
-<p>TCS · Recognition for safeguarding enterprise relationships on a Tier-1 Telecom account.</p>
-</article>
-</div>
-</div>
+      <article class="card reveal">
+        <h3>
+          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span>
+          Service &amp; Commitment Award
+        </h3>
+        <p>Tata Consultancy Services (TCS) &middot; Recognition for safeguarding enterprise customer relationships on a Tier-1 Telecom account.</p>
+      </article>
+    </div>
+  </div>
 </section>
 
 <section class="contact" id="contact">
-<div class="container">
-<div class="eyebrow">Let's connect</div>
-<h2>Good customer outcomes begin <em>with good conversations.</em></h2>
-<p>Interested in Customer Success and the intersection of product, technology and business.</p>
-<div class="actions" style="justify-content:center">
-<a class="btn" href="mailto:satishsutar@zohomail.in">✉️ satishsutar@zohomail.in</a>
-<a class="btn" href="https://www.linkedin.com/in/satish-sutar/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
-</div>
-</div>
+  <div class="container">
+    <div class="eyebrow">Let's Connect</div>
+    <h2>Good customer outcomes begin <em>with good conversations.</em></h2>
+    <p>Targeting Customer Success Manager, Technical CSM, and Onboarding roles in product-based B2B SaaS companies in Bengaluru.</p>
+    <div class="actions" style="justify-content:center">
+      <a class="btn" href="mailto:satishsutar@zohomail.in">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        satishsutar@zohomail.in
+      </a>
+      <a class="btn" href="https://www.linkedin.com/in/satish-sutar/" target="_blank" rel="noopener">
+        Connect on LinkedIn
+        <svg class="ico" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+      </a>
+    </div>
+  </div>
 </section>
 
-<footer>© <span id="year"></span> Satish Sutar · Thoughtfully crafted with ❤️</footer>
+<footer>
+  <div class="container">&copy; <span id="year"></span> Satish Sutar &middot; Built for B2B SaaS Customer Success</div>
+</footer>
+
+<!-- Award Lightbox Modal -->
+<div class="modal" id="awardModal" role="dialog" aria-modal="true" aria-label="Award certificate preview">
+  <button class="modal-close" id="modalClose" aria-label="Close preview">&times;</button>
+  <img id="modalImg" src="" alt="Award certificate enlarged view">
+</div>
 
 <script>
-const $=id=>document.getElementById(id);
-const num=id=>Math.max(0,Number($(id).value)||0);
-const bar=(id,v)=>$(id).style.width=Math.max(0,Math.min(100,v))+'%';
-$('year').textContent=new Date().getFullYear();
+/* ============================================================================
+   UNIFORM MOVING BACKGROUND EFFECT — SWITCH IN ONE LINE
+   Options:
+     'radar'      -> Subtle pulsing Customer Health Radar Ripples (no connecting lines)
+     'words'      -> Faint drifting CS words ONLY (Adoption, Renewal, Enablement...)
+     'currencies' -> Faint drifting global currency symbols ONLY (₹, $, £, €, ¥)
+     'off'        -> Static clean background
+   ============================================================================ */
+const BG_EFFECT = 'radar';
 
-function ranges(ids,fn){
-  ids.forEach(([id,vid])=>$(id).addEventListener('input',()=>{
-    $(vid).textContent=$(id).value;fn();
+(function initAmbientBackground(){
+  const canvas = document.getElementById('ambient-bg');
+  if(!canvas || BG_EFFECT === 'off') return;
+  const ctx = canvas.getContext('2d');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function resize(){
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const particles = [];
+  const wordsList = ['ADOPTION','RENEWAL','ENABLEMENT','RETENTION','EXPANSION','VALUE','ONBOARDING','OUTCOMES','CSAT','TRUST'];
+  const currencyList = ['\u20B9','$','\u00A3','\u20AC','\u00A5'];
+
+  if(BG_EFFECT === 'words' || BG_EFFECT === 'currencies'){
+    const count = BG_EFFECT === 'words' ? 14 : 18;
+    const source = BG_EFFECT === 'words' ? wordsList : currencyList;
+    for(let i = 0; i < count; i++){
+      particles.push({
+        label: source[i % source.length],
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: -0.15 - Math.random() * 0.25,
+        size: BG_EFFECT === 'words' ? (11 + Math.random() * 4) : (20 + Math.random() * 18),
+        alpha: 0.08 + Math.random() * 0.08
+      });
+    }
+  }
+
+  const ripples = [
+    { xRatio: 0.78, yRatio: 0.34, maxR: 340, phase: 0 },
+    { xRatio: 0.78, yRatio: 0.34, maxR: 340, phase: 0.33 },
+    { xRatio: 0.78, yRatio: 0.34, maxR: 340, phase: 0.66 },
+    { xRatio: 0.16, yRatio: 0.76, maxR: 260, phase: 0.15 },
+    { xRatio: 0.16, yRatio: 0.76, maxR: 260, phase: 0.65 }
+  ];
+  const signalDots = Array.from({length: 14}, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 1.5 + Math.random() * 1.8,
+    dx: (Math.random() - 0.5) * 0.00018,
+    dy: (Math.random() - 0.5) * 0.00018,
+    a: 0.14 + Math.random() * 0.14
+  }));
+
+  function render(){
+    ctx.clearRect(0, 0, w, h);
+
+    if(BG_EFFECT === 'radar'){
+      ripples.forEach(rp => {
+        if(!reducedMotion){
+          rp.phase = (rp.phase + 0.0014) % 1;
+        }
+        const radius = 24 + rp.phase * rp.maxR;
+        const opacity = (1 - rp.phase) * 0.14;
+        ctx.beginPath();
+        ctx.arc(w * rp.xRatio, h * rp.yRatio, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(189, 149, 80, ${opacity.toFixed(3)})`;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+      });
+
+      signalDots.forEach(dot => {
+        if(!reducedMotion){
+          dot.x = (dot.x + dot.dx + 1) % 1;
+          dot.y = (dot.y + dot.dy + 1) % 1;
+        }
+        ctx.beginPath();
+        ctx.arc(dot.x * w, dot.y * h, dot.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(189, 149, 80, ${dot.a.toFixed(3)})`;
+        ctx.fill();
+      });
+    } else {
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      particles.forEach(p => {
+        if(!reducedMotion){
+          p.x += p.vx;
+          p.y += p.vy;
+          if(p.y < -40) { p.y = h + 40; p.x = Math.random() * w; }
+          if(p.x < -80) p.x = w + 80;
+          if(p.x > w + 80) p.x = -80;
+        }
+        ctx.font = BG_EFFECT === 'words'
+          ? `600 ${Math.round(p.size)}px 'DM Sans', sans-serif`
+          : `600 ${Math.round(p.size)}px 'Playfair Display', Georgia, serif`;
+        ctx.fillStyle = `rgba(189, 149, 80, ${p.alpha.toFixed(3)})`;
+        ctx.fillText(p.label, p.x, p.y);
+      });
+    }
+
+    if(!reducedMotion){
+      requestAnimationFrame(render);
+    }
+  }
+  render();
+})();
+
+/* ============================================================================
+   NAVIGATION, MOBILE MENU & MODAL
+   ============================================================================ */
+const $ = id => document.getElementById(id);
+const num = id => Math.max(0, Number($(id).value) || 0);
+const bar = (id, v) => $(id).style.width = Math.max(0, Math.min(100, v)) + '%';
+
+$('year').textContent = new Date().getFullYear();
+
+const menuToggle = $('menuToggle');
+const navLinks = $('navLinks');
+menuToggle.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', String(open));
+});
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+// Award Lightbox
+const awardImg = $('awardImg');
+const awardModal = $('awardModal');
+const modalImg = $('modalImg');
+const modalClose = $('modalClose');
+if(awardImg){
+  awardImg.addEventListener('click', () => {
+    if(awardImg.style.display === 'none') return;
+    modalImg.src = awardImg.src;
+    awardModal.classList.add('open');
+  });
+}
+modalClose.addEventListener('click', () => awardModal.classList.remove('open'));
+awardModal.addEventListener('click', e => { if(e.target === awardModal) awardModal.classList.remove('open'); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') awardModal.classList.remove('open'); });
+
+/* ============================================================================
+   INTERACTIVE CS LAB FILTER TABS & 10 CALCULATORS
+   ============================================================================ */
+document.querySelectorAll('.lab-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.lab-tab').forEach(t => {
+      t.classList.remove('active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    tab.classList.add('active');
+    tab.setAttribute('aria-selected', 'true');
+    const filter = tab.dataset.filter;
+    document.querySelectorAll('.tool').forEach(card => {
+      const show = filter === 'all' || card.dataset.cat === filter;
+      card.classList.toggle('hidden-tool', !show);
+    });
+  });
+});
+
+function ranges(ids, fn){
+  ids.forEach(([id, vid]) => $(id).addEventListener('input', () => {
+    $(vid).textContent = $(id).value;
+    fn();
   }));
 }
 
 function health(){
-  let x=Math.round(num('u')*.4+num('e')*.35+num('s')*.25);
-  $('health').textContent=x+' / 100';
-  $('healthText').textContent=x>=75?'Healthy signals':x>=50?'Needs attention':'At-risk signals';
-  bar('healthBar',x);
+  const x = Math.round(num('u') * .4 + num('e') * .35 + num('s') * .25);
+  $('health').textContent = x + ' / 100';
+  $('healthText').textContent = x >= 75 ? 'Healthy signals' : x >= 50 ? 'Needs attention' : 'At-risk signals';
+  bar('healthBar', x);
 }
-ranges([['u','uV'],['e','eV'],['s','sV']],health);
+ranges([['u','uV'],['e','eV'],['s','sV']], health);
 
 function risk(){
-  let x=Math.round(num('d')*.4+num('n')*.35+num('r')*.25);
-  $('risk').textContent=x+' / 100';
-  $('riskText').textContent=x>=70?'High risk signals':x>=40?'Moderate risk signals':'Low risk signals';
-  bar('riskBar',x);
+  const x = Math.round(num('d') * .4 + num('n') * .35 + num('r') * .25);
+  $('risk').textContent = x + ' / 100';
+  $('riskText').textContent = x >= 70 ? 'High risk signals' : x >= 40 ? 'Moderate risk signals' : 'Low risk signals';
+  bar('riskBar', x);
 }
-ranges([['d','dV'],['n','nV'],['r','rV']],risk);
+ranges([['d','dV'],['n','nV'],['r','rV']], risk);
 
-function checks(boxId,outId,textId,barId){
-  let a=[...$(boxId).querySelectorAll('input')];
-  let n=a.filter(x=>x.checked).length;
+function checks(boxId, outId, textId, barId){
+  const inputs = [...$(boxId).querySelectorAll('input')];
+  const n = inputs.filter(x => x.checked).length;
   if(barId){
-    let x=Math.round(n/a.length*100);
-    $(outId).textContent=x+'%';
-    bar(barId,x);
-  }else{
-    $(outId).textContent=n+' / '+a.length;
+    const pct = Math.round((n / inputs.length) * 100);
+    $(outId).textContent = pct + '%';
+    bar(barId, pct);
+  } else {
+    $(outId).textContent = n + ' / ' + inputs.length;
     if(textId){
-      $(textId).textContent=n===a.length?'All listed signals checked':n>=2?'Some preparation completed':'More preparation needed';
+      $(textId).textContent = n === inputs.length
+        ? 'All listed signals checked'
+        : n >= 2
+          ? 'Some preparation completed'
+          : 'More preparation needed';
     }
   }
 }
 
-$('onboardChecks').addEventListener('change',()=>checks('onboardChecks','onboard',null,'onboardBar'));
-$('renewChecks').addEventListener('change',()=>checks('renewChecks','renewScore','renewText'));
-$('stakeChecks').addEventListener('change',()=>checks('stakeChecks','coverage','coverageText'));
+$('onboardChecks').addEventListener('change', () => checks('onboardChecks', 'onboard', null, 'onboardBar'));
+$('renewChecks').addEventListener('change', () => checks('renewChecks', 'renewScore', 'renewText'));
+$('stakeChecks').addEventListener('change', () => checks('stakeChecks', 'coverage', 'coverageText'));
 
 function ttv(){
-  let d=num('actualDays')-Math.max(1,num('targetDays'));
-  $('ttv').textContent=d===0?'On target':Math.abs(d)+' days '+(d>0?'slower':'ahead');
-  $('ttvText').textContent=d>0?'Review onboarding blockers.':d<0?'Value achieved ahead of target.':'Value achieved on target.';
+  const diff = num('actualDays') - Math.max(1, num('targetDays'));
+  $('ttv').textContent = diff === 0 ? 'On target' : Math.abs(diff) + ' days ' + (diff > 0 ? 'slower' : 'ahead');
+  $('ttvText').textContent = diff > 0 ? 'Review onboarding blockers.' : diff < 0 ? 'Value achieved ahead of target.' : 'Value achieved on target.';
 }
-['targetDays','actualDays'].forEach(x=>$(x).addEventListener('input',ttv));
+['targetDays','actualDays'].forEach(x => $(x).addEventListener('input', ttv));
 
 function adoption(){
-  let total=Math.max(1,num('features'));
-  let used=Math.min(total,num('usedFeatures'));
-  let x=Math.round(used/total*100);
-  $('adoption').textContent=x+'%';
-  $('adoptionText').textContent=(total-used)+' features not yet actively used';
-  bar('adoptionBar',x);
+  const total = Math.max(1, num('features'));
+  const used = Math.min(total, num('usedFeatures'));
+  const pct = Math.round((used / total) * 100);
+  $('adoption').textContent = pct + '%';
+  $('adoptionText').textContent = (total - used) + ' features not yet actively used';
+  bar('adoptionBar', pct);
 }
-['features','usedFeatures'].forEach(x=>$(x).addEventListener('input',adoption));
+['features','usedFeatures'].forEach(x => $(x).addEventListener('input', adoption));
 
 function engagement(){
-  let x=Math.round(num('m')*.3+num('resp')*.3+num('st')*.4);
-  $('eng').textContent=x+' / 100';
-  $('engText').textContent=x>=75?'Strong engagement signals':x>=50?'Room to strengthen engagement':'Engagement needs attention';
-  bar('engBar',x);
+  const x = Math.round(num('m') * .3 + num('resp') * .3 + num('st') * .4);
+  $('eng').textContent = x + ' / 100';
+  $('engText').textContent = x >= 75 ? 'Strong engagement signals' : x >= 50 ? 'Room to strengthen engagement' : 'Engagement needs attention';
+  bar('engBar', x);
 }
-ranges([['m','mV'],['resp','respV'],['st','stV']],engagement);
+ranges([['m','mV'],['resp','respV'],['st','stV']], engagement);
 
 function roi(){
-  let cost=Math.max(1,num('cost'));
-  let net=num('savings')-cost;
-  $('net').textContent='₹'+Math.round(net).toLocaleString('en-IN');
-  $('roiText').textContent='Estimated ROI: '+Math.round(net/cost*100)+'%';
+  const cost = Math.max(1, num('cost'));
+  const net = num('savings') - cost;
+  $('net').textContent = '\u20B9' + Math.round(net).toLocaleString('en-IN');
+  $('roiText').textContent = 'Estimated ROI: ' + Math.round((net / cost) * 100) + '%';
 }
-['savings','cost'].forEach(x=>$(x).addEventListener('input',roi));
+['savings','cost'].forEach(x => $(x).addEventListener('input', roi));
 
 function priority(){
-  let x=Math.round(num('v')*.3+num('pr')*.4+num('urg')*.3);
-  $('priority').textContent=x+' / 100';
-  $('priorityText').textContent=x>=75?'High priority for CSM review':x>=50?'Schedule focused follow-up':'Monitor against other account priorities';
-  bar('priorityBar',x);
+  const x = Math.round(num('v') * .3 + num('pr') * .4 + num('urg') * .3);
+  $('priority').textContent = x + ' / 100';
+  $('priorityText').textContent = x >= 75 ? 'High priority for CSM review' : x >= 50 ? 'Schedule focused follow-up' : 'Monitor against other account priorities';
+  bar('priorityBar', x);
 }
-ranges([['v','vV'],['pr','prV'],['urg','urgV']],priority);
+ranges([['v','vV'],['pr','prV'],['urg','urgV']], priority);
 
-[health,risk,ttv,adoption,engagement,roi,priority].forEach(f=>f());
+[health, risk, ttv, adoption, engagement, roi, priority].forEach(fn => fn());
 
-if('IntersectionObserver'in window){
-  let ob=new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.classList.add('visible');
-      ob.unobserve(e.target);
+/* Scroll Reveal */
+if('IntersectionObserver' in window){
+  const ob = new IntersectionObserver(entries => entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      ob.unobserve(entry.target);
     }
-  }),{threshold:.1});
-  document.querySelectorAll('.reveal').forEach(x=>ob.observe(x));
-}else{
-  document.querySelectorAll('.reveal').forEach(x=>x.classList.add('visible'));
+  }), { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => ob.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
 }
-
-// Keep in-page navigation inside the Apps Script web app iframe.
-document.querySelectorAll('a[href^="#"]').forEach(link=>{
-  link.addEventListener('click',event=>{
-    const targetId=link.getAttribute('href').slice(1);
-    const target=document.getElementById(targetId);
-    if(!target)return;
-    event.preventDefault();
-    target.scrollIntoView({
-      behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',
-      block:'start'
-    });
-    try{history.replaceState(null,'','#'+targetId)}catch(error){}
-  });
-});
 </script>
 </body>
 </html>
-
