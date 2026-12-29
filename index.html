@@ -1,15 +1,27 @@
+
+
+
+
+Satish Sutar
+Pro
+
+
+index
+
+Export
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Satish Sutar | B2B SaaS Customer Success Portfolio</title>
-<meta name="description" content="9+ years across Fintech Payments, AWS Cloud, Telecom, and Digital Commerce. Protecting high-value revenue, resolving complex friction, and translating technical reality into B2B SaaS customer outcomes.">
+<title>Satish Sutar | AI-Focused B2B SaaS Customer Success Portfolio</title>
+<meta name="description" content="AI-Focused B2B SaaS Customer Success Professional with 9+ years across Fintech Payments, AWS Cloud, B2B Telecom, and Digital Commerce. Protecting high-value revenue and turning customer friction into retention.">
 
 <!-- Open Graph / LinkedIn & WhatsApp Share Preview -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Satish Sutar | B2B SaaS Customer Success Portfolio">
-<meta property="og:description" content="Different industries. One constant: the customer. Explore CSM work samples, interactive calculators, and 9+ years across Fintech Risk, AWS Cloud, and B2B Operations.">
+<meta property="og:title" content="Satish Sutar | AI-Focused B2B SaaS Customer Success Portfolio">
+<meta property="og:description" content="AI-Focused B2B SaaS Customer Success Professional. Explore CSM playbooks, interactive health models, and 9+ years driving retention across Fintech, Cloud, and B2B Operations.">
 <meta property="og:image" content="./portrait.jpeg">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -35,6 +47,9 @@
   --sage-dark:#26322c;
   --ochre-dark:#3b3126;
   --ivory:#f6f3ec;
+  --status-good:#6dbb8b;
+  --status-warn:#e0b25c;
+  --status-risk:#e07a68;
 }
 
 *{box-sizing:border-box}
@@ -66,15 +81,24 @@ a{color:inherit;text-decoration:none}
   z-index:2;
 }
 
-/* Sticky Navigation */
+/* Sticky Navigation + Scroll Progress Bar */
 nav{
   position:sticky;
   top:0;
   z-index:50;
-  background:rgba(246,243,236,0.93);
+  background:rgba(246,243,236,0.94);
   backdrop-filter:blur(12px);
   -webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
+}
+.scroll-progress{
+  position:absolute;
+  left:0;
+  bottom:-1px;
+  height:2px;
+  width:0;
+  background:linear-gradient(90deg,var(--accent),var(--gold));
+  transition:width .08s linear;
 }
 .nav{
   min-height:68px;
@@ -134,13 +158,26 @@ nav{
   font-weight:500;
   color:var(--muted);
 }
-.links a{transition:color .2s ease}
-.links a:hover{color:var(--accent)}
+.links a{
+  position:relative;
+  transition:color .2s ease;
+}
+.links a:hover,.links a.active{color:var(--accent)}
+.links a.active:not(.nav-cta)::after{
+  content:'';
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-6px;
+  height:2px;
+  border-radius:2px;
+  background:var(--accent);
+}
 .nav-cta{
   display:inline-flex;
   align-items:center;
   gap:6px;
-  padding:8px 14px;
+  padding:8px 15px;
   border-radius:999px;
   border:1px solid var(--ink);
   color:var(--ink);
@@ -173,7 +210,7 @@ h1,h2,h3{
   line-height:1.17;
   font-weight:600;
 }
-h1{font-size:clamp(38px,5.4vw,66px);letter-spacing:-1.5px;margin:18px 0 20px}
+h1{font-size:clamp(38px,5.4vw,64px);letter-spacing:-1.5px;margin:16px 0 18px}
 h2{font-size:clamp(30px,3.8vw,44px);margin:10px 0 14px}
 h3{font-size:21px;margin:0 0 8px}
 h1 em,h2 em{color:var(--green);font-style:italic}
@@ -212,7 +249,7 @@ h1 em,h2 em{color:var(--green);font-style:italic}
 header#home{
   background:var(--plum);
   color:var(--ivory);
-  padding:68px 0 76px;
+  padding:66px 0 74px;
   scroll-margin-top:72px;
 }
 .hero-grid{
@@ -232,7 +269,7 @@ header#home{
   color:var(--gold-soft);
   font-size:11px;
   font-weight:700;
-  letter-spacing:1.4px;
+  letter-spacing:1.3px;
   text-transform:uppercase;
 }
 .status-dot{
@@ -244,9 +281,16 @@ header#home{
 }
 header#home h1{color:var(--ivory)}
 header#home h1 em{color:var(--gold-soft)}
+.hero-role{
+  font-size:15px;
+  font-weight:600;
+  color:var(--gold-soft);
+  margin:0 0 10px;
+  letter-spacing:0.2px;
+}
 .hero-lead{
   color:#e6dfe9;
-  font-size:16.5px;
+  font-size:16px;
   max-width:610px;
   margin:0 0 22px;
 }
@@ -295,6 +339,7 @@ header#home h1 em{color:var(--gold-soft)}
   cursor:pointer;
   transition:all .22s ease;
   background:transparent;
+  font-family:'DM Sans',sans-serif;
 }
 .btn:hover{transform:translateY(-2px)}
 header#home .btn{
@@ -677,6 +722,12 @@ section{
 
 /* Case Studies Section */
 #cases{background:var(--paper)}
+.case-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:8px;
+}
 .tag{
   display:inline-block;
   background:var(--soft);
@@ -685,7 +736,10 @@ section{
   border-radius:999px;
   font-size:11.5px;
   font-weight:600;
-  margin-top:4px;
+}
+.tag.impact{
+  background:rgba(189,89,67,0.11);
+  color:var(--accent);
 }
 #cases .case-card{border-top-width:4px}
 #cases .case-card h4{
@@ -703,7 +757,7 @@ section{
   display:flex;
   flex-wrap:wrap;
   gap:10px;
-  margin-bottom:28px;
+  margin-bottom:26px;
 }
 .lab-tab{
   background:rgba(255,255,255,0.08);
@@ -723,6 +777,39 @@ section{
 }
 .lab-panel{display:none}
 .lab-panel.active{display:block}
+
+.preset-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  margin-bottom:20px;
+  padding:12px 16px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(246,243,236,0.14);
+}
+.preset-label{
+  font-size:12px;
+  font-weight:600;
+  color:var(--gold-soft);
+  letter-spacing:0.4px;
+}
+.preset-btn{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(246,243,236,0.22);
+  color:var(--ivory);
+  padding:6px 12px;
+  border-radius:999px;
+  font:600 12px 'DM Sans',sans-serif;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.preset-btn:hover{
+  background:var(--gold);
+  color:var(--ochre-dark);
+  border-color:var(--gold);
+}
 
 .dark-section .card{
   background:rgba(255,255,255,0.065);
@@ -905,9 +992,9 @@ section{
 }
 .fill{
   height:100%;
-  background:#c3d0b8;
+  background:var(--status-good);
   width:0;
-  transition:width .2s ease;
+  transition:width .25s ease,background-color .25s ease;
 }
 
 /* Credentials Section (Symmetrical 2x2 Grid) */
@@ -993,7 +1080,7 @@ section{
 .contact .eyebrow{color:var(--gold)}
 .contact h2{color:var(--paper)}
 .contact h2 em{color:#e0a58f}
-.contact p{color:#c9c4ba;max-width:580px;margin:0 auto}
+.contact p{color:#c9c4ba;max-width:600px;margin:0 auto}
 .contact .btn{
   border-color:rgba(246,243,236,0.45);
   color:var(--paper);
@@ -1007,6 +1094,13 @@ section{
   background:var(--gold);
   border-color:var(--gold);
   color:var(--ink);
+}
+.copy-feedback{
+  display:block;
+  margin-top:12px;
+  font-size:12px;
+  color:var(--gold-soft);
+  min-height:18px;
 }
 footer{
   background:var(--ink);
@@ -1046,6 +1140,7 @@ footer{
     box-shadow:0 16px 30px rgba(36,35,31,0.10);
   }
   .links.open{display:flex}
+  .links a.active:not(.nav-cta)::after{display:none}
   .hero-grid{grid-template-columns:1fr;gap:32px}
   .portrait-frame{max-width:340px}
   .metrics{grid-template-columns:1fr;gap:16px}
@@ -1062,6 +1157,14 @@ footer{
   *{transition:none!important;animation:none!important}
   .brand .brand-letter,.reveal{opacity:1;transform:none}
 }
+
+/* Print-Friendly Stylesheet */
+@media print{
+  #ambient-bg,nav,.menu-toggle,.lab-tabs,.preset-bar,.modal{display:none!important}
+  body{background:#fff;color:#000}
+  header#home,.dark-section,#approach,.contact{background:#fff!important;color:#111!important;padding:24px 0!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
 </style>
 </head>
 
@@ -1077,7 +1180,8 @@ footer{
     </a>
 
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-      <svg class="ico" viewBox="0 0 24 24"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+      <svg class="ico" id="menuIconOpen" viewBox="0 0 24 24"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+      <svg class="ico" id="menuIconClose" style="display:none" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
     </button>
 
     <div class="links" id="navLinks">
@@ -1088,21 +1192,19 @@ footer{
       <a href="#lab">CS Lab</a>
       <a href="#credentials">Credentials</a>
       <a href="#awards">Awards</a>
-      <!-- Upload your resume PDF as resume.pdf in the same GitHub repo folder -->
-      <a class="nav-cta" href="./resume.pdf" target="_blank" rel="noopener">
-        <svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-        Resume PDF
-      </a>
+      <a class="nav-cta" href="#contact">Let's Connect</a>
     </div>
   </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 </nav>
 
 <header id="home">
   <div class="container hero-grid">
     <div class="reveal">
-      <div class="status-pill"><span class="status-dot"></span>B2B SaaS Customer Success &middot; Bengaluru</div>
+      <div class="status-pill"><span class="status-dot"></span>AI-Focused B2B SaaS Customer Success &middot; Bengaluru</div>
       <h1>Different industries.<br>One constant:<br><em>the customer.</em></h1>
-      <p class="hero-lead">Protecting US$1M+ in monthly international payment volume, resolving high-stakes risk escalations, and translating AWS cloud architecture into plain business value—built for complex, high-trust B2B SaaS products.</p>
+      <p class="hero-role">AI-Focused B2B SaaS Customer Success Professional</p>
+      <p class="hero-lead">Protecting US$10M+ in monthly international payment volume, resolving high-stakes risk friction, and pairing AI-assisted workflows with cloud fluency to drive measurable retention and B2B customer outcomes.</p>
 
       <div class="hero-domains">Industries &amp; Domains</div>
       <div class="domain-list">
@@ -1111,27 +1213,32 @@ footer{
           Fintech &amp; Payments
         </span>
         <span class="domain-chip">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+          AI-Enabled CS Workflows
+        </span>
+        <span class="domain-chip">
           <svg class="ico" viewBox="0 0 24 24"><path d="M17.5 19H7a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17.3 9.5 3.5 3.5 0 0 1 17.5 19z"></path></svg>
           Cloud (AWS)
         </span>
         <span class="domain-chip">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"></path></svg>
-          Telecom
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><circle cx="12" cy="12" r="2"></circle><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"></path></svg>
+          B2B Telecom
         </span>
         <span class="domain-chip">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <svg class="ico" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
           Digital Commerce
         </span>
       </div>
 
       <div class="actions">
-        <a class="btn primary" href="#lab">
+        <!-- Single dedicated place to download resume PDF (upload file as resume.pdf in same GitHub folder) -->
+        <a class="btn primary" href="./resume.pdf" download="Satish_Sutar_Resume.pdf">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Download Resume PDF
+        </a>
+        <a class="btn" href="#lab">
           Explore CS Playbooks &amp; Lab
           <svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </a>
-        <a class="btn" href="./resume.pdf" target="_blank" rel="noopener">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-          Download Resume
         </a>
       </div>
     </div>
@@ -1154,7 +1261,7 @@ footer{
         <span>Customer operations, payments risk &amp; cloud delivery</span>
       </div>
       <div class="metric">
-        <strong>US$1M+</strong>
+        <strong>US$10M+</strong>
         <span>Monthly transaction volume supported through High-Value Send (HVS) customer protection</span>
       </div>
       <div class="metric">
@@ -1171,24 +1278,24 @@ footer{
     <div class="about-grid">
       <div class="heading reveal" style="margin-bottom:0">
         <div class="eyebrow">Why This Background Matters</div>
-        <h2>Built for <em>high-stakes, complex</em> B2B products.</h2>
+        <h2>Built for <em>high-stakes, AI-era</em> B2B SaaS.</h2>
       </div>
       <div class="reveal">
-        <p style="margin-top:0">Most customer conversations are easy when everything works smoothly. The real test of Customer Success happens when a critical workflow pauses—a flagged high-value payment, a complex infrastructure migration, or a technical constraint that puts business continuity at risk.</p>
-        <p>Over the last three years in cross-border payments and nine years across AWS cloud, telecom, and digital commerce, I have worked right at that intersection: de-escalating urgent SMB friction, coordinating directly with Risk, Compliance, and technical teams, and translating complex systems into clear decisions. For Fintech, Payments, RegTech, and technical B2B SaaS teams in Bengaluru, that means faster ramp-up and steadier account ownership from day one.</p>
+        <p style="margin-top:0">Most customer conversations are easy when everything runs smoothly. The real test of Customer Success happens when a critical workflow pauses—a flagged high-value transfer, a complex business migration, or a product constraint that puts continuity at risk.</p>
+        <p>As an <strong>AI-focused B2B SaaS Customer Success professional</strong> with nine years across cross-border payments, AWS cloud, B2B telecom, and digital commerce, I bridge the gap between complex operations and executive clarity. I use AI tools to synthesize account signals, sharpen QBR prep, and surface recurring friction patterns faster—helping Fintech, Payments, RegTech, and product-led SaaS teams in Bengaluru protect retention and scale adoption.</p>
 
         <div class="about-pillars">
           <div class="about-pillar">
             <strong>High-Stakes Friction Handling</strong>
-            <span>Keeping executive and SMB trust intact when compliance holds or risk blocks pause US$10M+/month in customer money movement.</span>
+            <span>Keeping SMB and stakeholder trust intact when compliance reviews or risk blocks pause US$10M+/month in customer money movement.</span>
           </div>
           <div class="about-pillar">
-            <strong>Technical Fluency Without Hand-Holding</strong>
-            <span>AWS architecture background, PoC delivery, and an MBA in IT—engaging directly with Product and Engineering without needing an SE on every call.</span>
+            <strong>AI-Enabled CS Execution</strong>
+            <span>Leveraging AI workflows to distill qualitative customer feedback, accelerate meeting briefs, and spot early churn patterns at scale.</span>
           </div>
           <div class="about-pillar">
-            <strong>Regulated &amp; High-Volume Scale</strong>
-            <span>Proven rhythm managing 20&ndash;30 high-value accounts daily alongside prior ownership of 1,300+ annual B2B migration journeys.</span>
+            <strong>Business-First Cloud Fluency</strong>
+            <span>AWS architecture background and an MBA in IT—translating product capabilities and constraints into clear commercial decisions.</span>
           </div>
         </div>
       </div>
@@ -1201,7 +1308,7 @@ footer{
     <div class="heading reveal">
       <div class="eyebrow">Experience &amp; Impact</div>
       <h2>Proven execution across <em>high-trust environments.</em></h2>
-      <p class="muted">Reverse-chronological record of customer protection, cloud advisory, technical validation, and B2B service transitions.</p>
+      <p class="muted">Reverse-chronological record of high-value customer protection, cloud advisory, technical validation, and B2B service transitions.</p>
     </div>
 
     <div class="exp-stack">
@@ -1218,7 +1325,7 @@ footer{
         <div class="sub-roles">
           <div class="sub-role">
             <strong>Customer Protection Associate &mdash; High Value Send (HVS) Team (June 2026 &ndash; Present)</strong>
-            <p>Partnering with 20&ndash;30 high-value SMB customers daily in an international payments environment—protecting US$1M+ in monthly transaction volume, resolving risk-triggered escalations with Compliance and internal teams, and maintaining relationship continuity.</p>
+            <p>Partnering with 20&ndash;30 high-value SMB customers daily in an international payments environment—protecting US$10M+ in monthly transaction volume, resolving risk-triggered escalations with Compliance and internal teams, and maintaining relationship continuity.</p>
           </div>
           <div class="sub-role">
             <strong>Customer Protection Associate (February 2025 &ndash; May 2026)</strong>
@@ -1293,15 +1400,15 @@ footer{
       <article class="exp-card reveal">
         <div class="exp-top">
           <span class="exp-date">June 2015 &ndash; October 2018</span>
-          <span class="exp-domain">B2B Telecom &amp; Retail</span>
+          <span class="exp-domain">B2B Telecom Operations</span>
         </div>
         <h3>
           <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><circle cx="12" cy="12" r="2"></circle><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"></path></svg></span>
-          Tata Consultancy Services (TCS) &middot; Telecom &amp; Retail Operations
+          Tata Consultancy Services (TCS) &middot; B2B Telecom &amp; Case Management
         </h3>
-        <p>Guided 1,300+ SMB customers annually through ADSL-to-NBN service migrations—setting clear milestones, resolving third-party transition dependencies, and maintaining customer confidence during technology cutovers.</p>
+        <p>Guided 1,300+ SMB business customers annually through ADSL-to-NBN service migrations—setting clear milestones, resolving third-party installation dependencies, and maintaining commercial continuity during cutovers.</p>
         <div class="skill-tags">
-          <span class="skill-tag">High-Volume SMB Onboarding</span>
+          <span class="skill-tag">High-Volume B2B Onboarding</span>
           <span class="skill-tag">Change Management</span>
           <span class="skill-tag">Expectation Management</span>
           <span class="skill-tag">Siebel CRM</span>
@@ -1352,7 +1459,7 @@ footer{
     <div class="heading reveal">
       <div class="eyebrow">Operating Principles</div>
       <h2>How I protect trust and drive <em>predictable outcomes.</em></h2>
-      <p>Four practical habits shaped by high-stakes payments operations, cloud validation, and large-scale B2B transitions.</p>
+      <p>Four practical habits shaped by high-stakes payments operations, cloud validation, AI-assisted analysis, and large-scale B2B transitions.</p>
     </div>
 
     <div class="principles-grid">
@@ -1369,7 +1476,7 @@ footer{
       <article class="principle-card reveal">
         <span class="principle-num">Principle 02</span>
         <h3>Measure turnaround speed from blocker to resolution.</h3>
-        <p>In high-value accounts, every hour a customer stays stuck compounds churn risk. Owning internal handoffs across Risk, Compliance, Ops, and Technical teams eliminates dead time and accelerates time-to-value.</p>
+        <p>In high-value accounts, every hour a customer stays stuck compounds churn risk. Owning internal handoffs across Risk, Compliance, Ops, and Product teams eliminates dead time and accelerates time-to-value.</p>
         <div class="principle-proof">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
           Protecting US$10M+ in monthly transaction velocity
@@ -1379,7 +1486,7 @@ footer{
       <article class="principle-card reveal">
         <span class="principle-num">Principle 03</span>
         <h3>Translate technical and policy constraints into commercial clarity.</h3>
-        <p>Business buyers rarely care about backend rules or cloud diagrams—they care about uptime, risk exposure, and ROI. Framing technical reality in plain commercial trade-offs prevents misalignment before stakeholders escalate.</p>
+        <p>Business buyers rarely care about backend rules or architecture diagrams—they care about uptime, risk exposure, and ROI. Framing system reality in plain commercial trade-offs prevents misalignment before stakeholders escalate.</p>
         <div class="principle-proof">
           <svg class="ico" viewBox="0 0 24 24"><path d="M17.5 19H7a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17.3 9.5 3.5 3.5 0 0 1 17.5 19z"></path></svg>
           Grounded in AWS PoCs, SMB cloud advisory &amp; IT MBA training
@@ -1388,11 +1495,11 @@ footer{
 
       <article class="principle-card reveal">
         <span class="principle-num">Principle 04</span>
-        <h3>Feed recurring friction patterns back to Product, not just one-off fixes.</h3>
-        <p>Resolving the same false-positive block or onboarding misunderstanding ten times is reactive support. Structuring recurring customer friction into crisp evidence for Product and Ops is what scales Customer Success.</p>
+        <h3>Use AI-assisted synthesis to feed recurring friction back to Product.</h3>
+        <p>Resolving the same false-positive block or onboarding gap ten times is reactive support. Structuring recurring customer signals with AI-enabled analysis into crisp Product briefs is what scales modern Customer Success.</p>
         <div class="principle-proof">
           <svg class="ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-          Spanning fintech risk flags, telecom cutovers &amp; e-commerce audits
+          Spanning fintech risk patterns, B2B cutovers &amp; VoC clustering
         </div>
       </article>
     </div>
@@ -1421,7 +1528,7 @@ footer{
     <div class="heading reveal">
       <div class="eyebrow">Stories Behind the Outcomes</div>
       <h2>How I approach <em>customer problems.</em></h2>
-      <p class="muted">Cross-industry examples across Fintech, Telecom, Cloud, and Digital Commerce showing Customer Success execution in practice.</p>
+      <p class="muted">Cross-industry examples across Fintech, B2B Telecom, Cloud, and Digital Commerce showing Customer Success execution in practice.</p>
     </div>
 
     <div class="grid">
@@ -1430,7 +1537,10 @@ footer{
           <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
           01 &middot; Customer Retention &amp; Risk Prevention
         </h3>
-        <span class="tag">Fintech &middot; High-Value SMB Customer Management</span>
+        <div class="case-meta">
+          <span class="tag">Fintech &middot; High-Value SMB</span>
+          <span class="tag impact">20&ndash;30 HVS Accounts/Day &middot; 91&ndash;93% Retention</span>
+        </div>
         <h4>The Customer Problem</h4>
         <p>High-value business customers depend on timely international transfers. Delays, transaction holds, changing requirements, or unresolved friction can weaken confidence and put the relationship at risk.</p>
         <h4>My Approach</h4>
@@ -1451,7 +1561,10 @@ footer{
           <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></span>
           02 &middot; Managing Complex Customer Journeys
         </h3>
-        <span class="tag">Telecom &middot; ADSL-to-NBN Migration</span>
+        <div class="case-meta">
+          <span class="tag">B2B Telecom &middot; ADSL-to-NBN</span>
+          <span class="tag impact">1,300+ SMB Migrations/Yr</span>
+        </div>
         <h4>The Customer Problem</h4>
         <p>SMB customers transitioning from legacy ADSL services to NBN needed to navigate a technical infrastructure change without disrupting everyday business connectivity.</p>
         <h4>My Approach</h4>
@@ -1472,7 +1585,10 @@ footer{
           <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M17.5 19H7a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17.3 9.5 3.5 3.5 0 0 1 17.5 19z"></path></svg></span>
           03 &middot; Translating Technology into Business Value
         </h3>
-        <span class="tag">Cloud &middot; AWS Demonstrations &amp; Proofs of Concept</span>
+        <div class="case-meta">
+          <span class="tag">Cloud &middot; AWS Solutions</span>
+          <span class="tag impact">Demos &amp; Proofs of Concept</span>
+        </div>
         <h4>The Customer Problem</h4>
         <p>Customers evaluating cloud solutions needed to see how technical capabilities mapped to their real business requirements—architecture diagrams alone did not make value clear.</p>
         <h4>My Approach</h4>
@@ -1493,7 +1609,10 @@ footer{
           <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg></span>
           04 &middot; Protecting CX Through Operational Excellence
         </h3>
-        <span class="tag">Digital Commerce &middot; Content Governance for Next PLC</span>
+        <div class="case-meta">
+          <span class="tag">Digital Commerce &middot; Next PLC</span>
+          <span class="tag impact">Catalogue Governance &amp; QA</span>
+        </div>
         <h4>The Customer Problem</h4>
         <p>In high-volume digital commerce, inaccurate or inconsistent product data undermines shopper trust, drives avoidable support friction, and creates direct revenue risk.</p>
         <h4>My Approach</h4>
@@ -1516,7 +1635,7 @@ footer{
     <div class="heading reveal">
       <div class="eyebrow">Customer Success Lab</div>
       <h2>Practical B2B SaaS playbooks &amp; <em>interactive models.</em></h2>
-      <p class="muted">Real-world CSM deliverables—an at-risk save playbook, an executive QBR structure, and a Voice-of-Customer product brief—paired with interactive operational calculators.</p>
+      <p class="muted">Real-world CSM deliverables—an at-risk save playbook, an executive QBR structure, and an AI-synthesized Voice-of-Customer product brief—paired with interactive operational calculators.</p>
     </div>
 
     <div class="lab-tabs" role="tablist" aria-label="Customer Success Lab views">
@@ -1544,22 +1663,22 @@ footer{
             <div class="stage-box">
               <div class="stage-time">Stage 1 &middot; 0&ndash;2 Hours</div>
               <h4>Triage &amp; Containment</h4>
-              <p>Audit account context, recent tickets, and business impact before calling. Reach out proactively to the primary sponsor with acknowledgment, clear ownership, and an exact next-update timestamp.</p>
+              <p>Use AI-assisted account summaries to audit recent tickets, usage, and business impact before calling. Reach out proactively to the primary sponsor with acknowledgment, clear ownership, and an exact next-update timestamp.</p>
             </div>
             <div class="stage-box">
               <div class="stage-time">Stage 2 &middot; 2&ndash;24 Hours</div>
               <h4>Cross-Functional Mitigation</h4>
-              <p>Coordinate Risk, Compliance, or Engineering around one crisp problem brief. Track turnaround time from flag to clearance, request only essential verification inputs once, and remove internal handoff lag.</p>
+              <p>Coordinate Risk, Compliance, or Product Ops around one crisp problem brief. Track turnaround time from flag to clearance, request only essential verification inputs once, and eliminate internal handoff lag.</p>
             </div>
             <div class="stage-box">
               <div class="stage-time">Stage 3 &middot; Days 2&ndash;5</div>
               <h4>Executive Trust Reset</h4>
-              <p>Deliver a concise post-incident summary in plain business language: what triggered the hold, what was fixed, and guardrails added so the workflow stays uninterrupted going forward.</p>
+              <p>Deliver a concise post-incident brief in plain business language: what triggered the hold, what was fixed, and guardrails added so the workflow stays uninterrupted going forward.</p>
             </div>
             <div class="stage-box">
               <div class="stage-time">Stage 4 &middot; Days 6&ndash;14</div>
               <h4>Systemic Prevention</h4>
-              <p>Log the trigger pattern (e.g., false-positive rule or missing onboarding doc) into a shared tracker, tighten account health alerts, and schedule a value check-in ahead of renewal.</p>
+              <p>Log the trigger pattern (e.g., false-positive rule or missing onboarding step) into a shared tracker, tighten account health alerts, and schedule a value check-in ahead of renewal.</p>
             </div>
           </div>
         </article>
@@ -1609,19 +1728,19 @@ footer{
             <div>
               <h3>
                 <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
-                03 &middot; Voice-of-Customer (VoC) Product Brief
+                03 &middot; AI-Synthesized Voice-of-Customer (VoC) Brief
               </h3>
-              <p class="deliverable-sub">How I package recurring customer friction into an actionable, evidence-backed brief that Product Managers can prioritize without sifting through raw support queues.</p>
+              <p class="deliverable-sub">How I use structured AI clustering on recurring call notes and escalations to hand Product Managers a crisp, evidence-backed brief—eliminating raw ticket noise.</p>
             </div>
-            <span class="deliverable-badge">Customer Advocacy &rarr; Product</span>
+            <span class="deliverable-badge">AI-Assisted VoC &rarr; Product</span>
           </div>
 
           <div class="brief-grid">
             <div class="brief-box">
               <h4>Observed Friction Pattern</h4>
               <ul>
-                <li><strong>Signal:</strong> High-value SMB accounts repeatedly hit manual review holds on legitimate recurring transfers after profile or limit updates.</li>
-                <li><strong>Customer Impact:</strong> Unplanned settlement delays create urgent escalations and erode confidence in platform reliability.</li>
+                <li><strong>Signal Cluster:</strong> High-value SMB accounts repeatedly hit manual review holds on legitimate recurring transfers after profile or limit updates.</li>
+                <li><strong>Customer Impact:</strong> Unplanned settlement delays trigger urgent escalations and erode confidence in platform reliability.</li>
               </ul>
             </div>
             <div class="brief-box">
@@ -1644,8 +1763,15 @@ footer{
       </div>
     </div>
 
-    <!-- PANEL 2: 4 FOCUSED INTERACTIVE CALCULATORS -->
+    <!-- PANEL 2: 4 FOCUSED INTERACTIVE CALCULATORS WITH SCENARIO PRESETS -->
     <div class="lab-panel" id="panel-calculators">
+      <div class="preset-bar">
+        <span class="preset-label">Try a live account scenario:</span>
+        <button class="preset-btn" type="button" data-preset="healthy">Healthy Expansion Account</button>
+        <button class="preset-btn" type="button" data-preset="watch">Needs Proactive Check-In</button>
+        <button class="preset-btn" type="button" data-preset="atrisk">At-Risk Renewal Account</button>
+      </div>
+
       <div class="grid">
 
         <article class="card tool">
@@ -1662,7 +1788,7 @@ footer{
           <input id="s" type="range" min="0" max="100" value="80">
           <div class="result">
             <small>Health score</small><strong id="health">71 / 100</strong>
-            <span id="healthText">Needs attention</span>
+            <span id="healthText">Needs proactive check-in</span>
             <div class="bar"><div class="fill" id="healthBar"></div></div>
           </div>
         </article>
@@ -1729,7 +1855,7 @@ footer{
     <div class="heading reveal">
       <div class="eyebrow">Technology, Tools &amp; Credentials</div>
       <h2>Technology I work with. <em>Capabilities I keep sharpening.</em></h2>
-      <p class="muted">Enterprise CRM workflows, AWS cloud fluency, workflow prototyping, and structured Customer Success credentials.</p>
+      <p class="muted">Enterprise CRM workflows, AI-enabled CS productivity, AWS cloud fluency, and structured Customer Success credentials.</p>
     </div>
 
     <div class="grid">
@@ -1754,21 +1880,21 @@ footer{
           <span class="pill">Cloud Demonstrations</span>
           <span class="pill">Proof-of-Concept Delivery</span>
         </div>
-        <p>Technical depth focused on aligning cloud architectures with customer use cases and translating system trade-offs into clear executive decisions.</p>
+        <p>Business-facing cloud fluency focused on connecting product capabilities with customer use cases and translating system trade-offs into clear executive decisions.</p>
       </article>
 
       <article class="card credential-card reveal">
         <h3>
           <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
-          Workflow Prototyping &amp; Productivity
+          AI Workflows &amp; Prototyping
         </h3>
         <div class="pills">
-          <span class="pill">HTML / CSS / JavaScript</span>
+          <span class="pill">AI-Assisted CS Workflows</span>
           <span class="pill">Google Apps Script</span>
-          <span class="pill">Google Sheets</span>
-          <span class="pill">Microsoft Excel</span>
+          <span class="pill">HTML / CSS / JavaScript</span>
+          <span class="pill">Sheets &amp; Excel</span>
         </div>
-        <p>Building functional CS prototypes—including this portfolio, health models, onboarding trackers, and reporting sheets—alongside AI-assisted meeting prep, qualitative feedback synthesis, and QBR drafting.</p>
+        <p>Applying AI workflows (Gemini, ChatGPT, Claude) for account brief synthesis, VoC pattern clustering, and QBR preparation—paired with lightweight web and spreadsheet prototypes built for Customer Success visibility.</p>
       </article>
 
       <article class="card credential-card reveal">
@@ -1845,26 +1971,27 @@ footer{
   <div class="container">
     <div class="eyebrow">Let's Connect</div>
     <h2>Good customer outcomes begin <em>with good conversations.</em></h2>
-    <p>Open to Customer Success Manager, Technical CSM, and Onboarding Lead roles in product-based B2B SaaS companies in Bengaluru.</p>
+    <p>Open to Customer Success Manager and Customer Onboarding roles in product-based B2B SaaS companies in Bengaluru—especially where payments, risk clarity, cloud fluency, and AI-enabled workflows drive retention.</p>
     <div class="actions" style="justify-content:center">
-      <a class="btn primary" href="./resume.pdf" target="_blank" rel="noopener">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-        Download Resume PDF
-      </a>
-      <a class="btn" href="mailto:satishsutar@zohomail.in">
+      <a class="btn primary" href="mailto:satishsutar@zohomail.in">
         <svg class="ico" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
         satishsutar@zohomail.in
       </a>
+      <button class="btn" type="button" id="copyEmailBtn">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        Copy Email
+      </button>
       <a class="btn" href="https://www.linkedin.com/in/satish-sutar/" target="_blank" rel="noopener">
         Connect on LinkedIn
         <svg class="ico" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
       </a>
     </div>
+    <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
   </div>
 </section>
 
 <footer>
-  <div class="container">&copy; <span id="year"></span> Satish Sutar &middot; B2B SaaS Customer Success</div>
+  <div class="container">&copy; <span id="year"></span> Satish Sutar &middot; AI-Focused B2B SaaS Customer Success</div>
 </footer>
 
 <!-- Award Lightbox Modal -->
@@ -1916,7 +2043,7 @@ const BG_EFFECT = 'radar';
         vx: (Math.random() - 0.5) * 0.22,
         vy: -0.15 - Math.random() * 0.25,
         size: BG_EFFECT === 'words' ? (11 + Math.random() * 4) : (20 + Math.random() * 18),
-        alpha: 0.08 + Math.random() * 0.08
+        alpha: 0.09 + Math.random() * 0.08
       });
     }
   }
@@ -1934,7 +2061,7 @@ const BG_EFFECT = 'radar';
     r: 1.5 + Math.random() * 1.8,
     dx: (Math.random() - 0.5) * 0.00018,
     dy: (Math.random() - 0.5) * 0.00018,
-    a: 0.14 + Math.random() * 0.14
+    a: 0.16 + Math.random() * 0.14
   }));
 
   function render(){
@@ -1946,11 +2073,11 @@ const BG_EFFECT = 'radar';
           rp.phase = (rp.phase + 0.0014) % 1;
         }
         const radius = 24 + rp.phase * rp.maxR;
-        const opacity = (1 - rp.phase) * 0.14;
+        const opacity = (1 - rp.phase) * 0.16;
         ctx.beginPath();
         ctx.arc(w * rp.xRatio, h * rp.yRatio, radius, 0, Math.PI * 2);
         ctx.strokeStyle = `rgba(189, 149, 80, ${opacity.toFixed(3)})`;
-        ctx.lineWidth = 1.1;
+        ctx.lineWidth = 1.15;
         ctx.stroke();
       });
 
@@ -1991,26 +2118,86 @@ const BG_EFFECT = 'radar';
 })();
 
 /* ============================================================================
-   NAVIGATION, MOBILE MENU & MODAL
+   NAVIGATION, SCROLL PROGRESS, ACTIVE SPY, MOBILE MENU & COPY EMAIL
    ============================================================================ */
 const $ = id => document.getElementById(id);
 const num = id => Math.max(0, Number($(id).value) || 0);
-const bar = (id, v) => $(id).style.width = Math.max(0, Math.min(100, v)) + '%';
+const bar = (id, v, color) => {
+  const el = $(id);
+  el.style.width = Math.max(0, Math.min(100, v)) + '%';
+  if(color) el.style.backgroundColor = color;
+};
 
 $('year').textContent = new Date().getFullYear();
 
 const menuToggle = $('menuToggle');
 const navLinks = $('navLinks');
-menuToggle.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('open');
+const iconOpen = $('menuIconOpen');
+const iconClose = $('menuIconClose');
+
+function setMenuState(open){
+  navLinks.classList.toggle('open', open);
   menuToggle.setAttribute('aria-expanded', String(open));
+  iconOpen.style.display = open ? 'none' : 'block';
+  iconClose.style.display = open ? 'block' : 'none';
+}
+
+menuToggle.addEventListener('click', e => {
+  e.stopPropagation();
+  setMenuState(!navLinks.classList.contains('open'));
 });
-navLinks.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    menuToggle.setAttribute('aria-expanded', 'false');
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenuState(false)));
+document.addEventListener('click', e => {
+  if(navLinks.classList.contains('open') && !navLinks.contains(e.target) && !menuToggle.contains(e.target)){
+    setMenuState(false);
+  }
+});
+
+// Scroll Progress & Active Section Highlighting
+const progressEl = $('scrollProgress');
+const spyLinks = [...navLinks.querySelectorAll('a[href^="#"]')];
+const spySections = spyLinks
+  .map(a => document.querySelector(a.getAttribute('href')))
+  .filter(Boolean);
+
+function updateScrollUI(){
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+  progressEl.style.width = Math.min(100, Math.max(0, pct)) + '%';
+
+  let currentId = '';
+  const offset = window.scrollY + 130;
+  spySections.forEach(sec => {
+    if(sec.offsetTop <= offset) currentId = sec.id;
   });
-});
+  spyLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+  });
+}
+window.addEventListener('scroll', updateScrollUI, { passive: true });
+updateScrollUI();
+
+// Copy Email Helper
+const copyBtn = $('copyEmailBtn');
+const copyFeedback = $('copyFeedback');
+if(copyBtn){
+  copyBtn.addEventListener('click', async () => {
+    const email = 'satishsutar@zohomail.in';
+    try{
+      await navigator.clipboard.writeText(email);
+      copyFeedback.textContent = 'Email copied to clipboard: ' + email;
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = email;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      copyFeedback.textContent = 'Email copied: ' + email;
+    }
+    setTimeout(() => { copyFeedback.textContent = ''; }, 3200);
+  });
+}
 
 // Award Lightbox
 const awardImg = $('awardImg');
@@ -2026,10 +2213,15 @@ if(awardImg){
 }
 modalClose.addEventListener('click', () => awardModal.classList.remove('open'));
 awardModal.addEventListener('click', e => { if(e.target === awardModal) awardModal.classList.remove('open'); });
-document.addEventListener('keydown', e => { if(e.key === 'Escape') awardModal.classList.remove('open'); });
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    awardModal.classList.remove('open');
+    setMenuState(false);
+  }
+});
 
 /* ============================================================================
-   CS LAB TAB SWITCHER & 4 INTERACTIVE CALCULATORS
+   CS LAB TAB SWITCHER, PRESET SCENARIOS & 4 INTERACTIVE CALCULATORS
    ============================================================================ */
 document.querySelectorAll('.lab-tab').forEach(tab => {
   tab.addEventListener('click', () => {
@@ -2055,16 +2247,18 @@ function ranges(ids, fn){
 function health(){
   const x = Math.round(num('u') * .4 + num('e') * .35 + num('s') * .25);
   $('health').textContent = x + ' / 100';
-  $('healthText').textContent = x >= 75 ? 'Healthy account signals' : x >= 50 ? 'Needs proactive check-in' : 'At-risk — trigger save playbook';
-  bar('healthBar', x);
+  const color = x >= 75 ? 'var(--status-good)' : x >= 50 ? 'var(--status-warn)' : 'var(--status-risk)';
+  $('healthText').textContent = x >= 75 ? 'Healthy account — prime for expansion' : x >= 50 ? 'Needs proactive check-in' : 'At-risk — trigger save playbook';
+  bar('healthBar', x, color);
 }
 ranges([['u','uV'],['e','eV'],['s','sV']], health);
 
 function risk(){
   const x = Math.round(num('d') * .4 + num('n') * .35 + num('r') * .25);
   $('risk').textContent = x + ' / 100';
-  $('riskText').textContent = x >= 70 ? 'High churn risk — escalate & align sponsor' : x >= 40 ? 'Moderate risk — schedule review' : 'Low risk signals';
-  bar('riskBar', x);
+  const color = x >= 70 ? 'var(--status-risk)' : x >= 40 ? 'var(--status-warn)' : 'var(--status-good)';
+  $('riskText').textContent = x >= 70 ? 'High churn risk — escalate & align sponsor' : x >= 40 ? 'Moderate risk — schedule executive review' : 'Low risk signals';
+  bar('riskBar', x, color);
 }
 ranges([['d','dV'],['n','nV'],['r','rV']], risk);
 
@@ -2082,6 +2276,25 @@ function roi(){
   $('roiText').textContent = 'Estimated ROI: ' + Math.round((net / cost) * 100) + '%';
 }
 ['savings','cost'].forEach(x => $(x).addEventListener('input', roi));
+
+// Scenario Presets for Quick Recruiter Testing
+const PRESETS = {
+  healthy: { u: 88, e: 84, s: 90, d: 10, n: 12, r: 8, targetDays: 30, actualDays: 22, savings: 750000, cost: 200000 },
+  watch:   { u: 62, e: 58, s: 65, d: 45, n: 48, r: 40, targetDays: 30, actualDays: 42, savings: 420000, cost: 200000 },
+  atrisk:  { u: 32, e: 28, s: 35, d: 82, n: 78, r: 85, targetDays: 30, actualDays: 58, savings: 240000, cost: 200000 }
+};
+
+document.querySelectorAll('.preset-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = PRESETS[btn.dataset.preset];
+    if(!p) return;
+    Object.entries(p).forEach(([k, val]) => {
+      if($(k)) $(k).value = val;
+      if($(k + 'V')) $(k + 'V').textContent = val;
+    });
+    [health, risk, ttv, roi].forEach(fn => fn());
+  });
+});
 
 [health, risk, ttv, roi].forEach(fn => fn());
 
