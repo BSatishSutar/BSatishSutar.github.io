@@ -1,2180 +1,1529 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Satish Sutar | AI-Focused B2B SaaS Customer Success Portfolio</title>
-<meta name="description" content="AI-Focused B2B SaaS Customer Success Professional with 9+ years across Fintech Payments, AWS Cloud, B2B Telecom, and Digital Commerce. Protecting high-value revenue and turning customer friction into retention.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satish Sutar | AI-Focused B2B SaaS Customer Success</title>
+<meta name="description" content="Satish Sutar, AI-Focused B2B SaaS Customer Success Professional with 9+ years across fintech customer protection, SMB onboarding, cloud solutions, and digital governance.">
 
 <!-- Open Graph / LinkedIn & WhatsApp Share Preview -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Satish Sutar | AI-Focused B2B SaaS Customer Success Portfolio">
-<meta property="og:description" content="AI-Focused B2B SaaS Customer Success Professional. Explore CSM playbooks, interactive health models, and 9+ years driving retention across Fintech, Cloud, and B2B Operations.">
+<meta property="og:title" content="Satish Sutar | AI-Focused B2B SaaS Customer Success">
+<meta property="og:description" content="AI-Focused B2B SaaS Customer Success Professional. Explore real metrics, CSM playbooks, interactive health models, and 9+ years across Fintech, Cloud, Telecom, and Digital Governance.">
 <meta property="og:image" content="./portrait.jpeg">
 <meta name="twitter:card" content="summary_large_image">
 
+<!-- Inter font (the only external asset; page works cleanly without it) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
 
 <style>
-:root{
-  --paper:#f6f3ec;
-  --ink:#24231f;
-  --muted:#6d6961;
-  --accent:#bd5943;
-  --gold:#d4b36a;
-  --gold-soft:#e8d29b;
-  --plum:#382a46;
-  --plum-card:#473657;
-  --plum-border:#6c597d;
-  --line:#ded9cf;
-  --card:#fffdf8;
-  --soft:#eee9df;
-  --green:#54745f;
-  --sage-dark:#26322c;
-  --ochre-dark:#3b3126;
-  --ivory:#f6f3ec;
-  --status-good:#6dbb8b;
-  --status-warn:#e0b25c;
-  --status-risk:#e07a68;
+/* ===== ACCENT COLOUR ===== */
+:root {
+  --accent-light: #007aff;
+  --accent-dark: #0a84ff;
 }
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font:16px/1.7 'DM Sans',system-ui,-apple-system,sans-serif;
-  overflow-x:hidden;
-}
-a{color:inherit;text-decoration:none}
-
-/* Fixed Uniform Moving Background Canvas */
-#ambient-bg{
-  position:fixed;
-  inset:0;
-  width:100vw;
-  height:100vh;
-  pointer-events:none;
-  z-index:1;
-}
-
-/* Keep all page content cleanly above the moving background canvas */
-.container{
-  width:min(1120px,90%);
-  margin:0 auto;
-  position:relative;
-  z-index:2;
-}
-
-/* Sticky Navigation + Scroll Progress Bar */
-nav{
-  position:sticky;
-  top:0;
-  z-index:50;
-  background:rgba(246,243,236,0.94);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-}
-.scroll-progress{
-  position:absolute;
-  left:0;
-  bottom:-1px;
-  height:2px;
-  width:0;
-  background:linear-gradient(90deg,var(--accent),var(--gold));
-  transition:width .08s linear;
-}
-.nav{
-  min-height:68px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:18px;
-}
-.brand{
-  font-family:'Playfair Display',Georgia,serif;
-  font-size:21px;
-  font-weight:700;
-  letter-spacing:.2px;
-  color:var(--ink);
-  display:inline-flex;
-  align-items:baseline;
-  position:relative;
-  flex-shrink:0;
-}
-.brand .brand-letter{
-  display:inline-block;
-  opacity:0;
-  transform:translateY(12px);
-  animation:brandLetterIn .65s cubic-bezier(.2,.7,.2,1) forwards;
-  transition:transform .28s ease,color .28s ease;
-}
-.brand .brand-letter:nth-child(3n){color:var(--accent)}
-.brand .brand-space{width:0.28em;display:inline-block}
-.brand:hover .brand-letter{transform:translateY(-2px);color:var(--accent)}
-.brand .brand-dot{
-  color:var(--accent);
-  display:inline-block;
-  animation:dotPulse 2.5s ease-in-out infinite;
-}
-.brand:after{
-  content:'';
-  position:absolute;
-  left:0;
-  bottom:-4px;
-  height:2px;
-  width:0;
-  background:var(--accent);
-  transition:width .35s ease;
-}
-.brand:hover:after{width:100%}
-@keyframes brandLetterIn{to{opacity:1;transform:translateY(0)}}
-@keyframes dotPulse{
-  0%,100%{transform:scale(1);opacity:1}
-  50%{transform:scale(1.35);opacity:.65}
+/* ===== COLOURS: LIGHT MODE ===== */
+:root {
+  color-scheme: light;
+  --accent: var(--accent-light);
+  --accent-fill: color-mix(in srgb, var(--accent) 86%, #000);
+  --accent-ink: color-mix(in srgb, var(--accent) 56%, #000);
+  --accent-soft: color-mix(in srgb, var(--accent) 13%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 45%, transparent);
+  --bg: #f5f5f7;
+  --ink: #1d1d1f;
+  --ink-2: #424245;
+  --ink-3: #5f5f64;
+  --glass: rgba(255,255,255,.58);
+  --glass-strong: rgba(255,255,255,.82);
+  --glass-border: rgba(255,255,255,.85);
+  --sheet: rgba(248,248,250,.94);
+  --field: rgba(255,255,255,.78);
+  --hairline: rgba(0,0,0,.09);
+  --track: rgba(60,60,67,.13);
+  --status-good: #1f8a4c;
+  --status-warn: #b87300;
+  --status-risk: #c1000f;
+  --shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(0,0,0,.04), 0 14px 34px -10px rgba(15,35,80,.16), 0 36px 70px -30px rgba(15,60,160,.22);
+  --shadow-sm: inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(0,0,0,.05), 0 8px 20px -10px rgba(15,35,80,.18);
+  --mesh-1: var(--accent);
+  --mesh-2: #5ac8fa;
+  --mesh-3: #4f6bf0;
+  --mesh-alpha: .42;
+  --glare: .55;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --spring: cubic-bezier(.34, 1.45, .64, 1);
 }
 
-.links{
-  display:flex;
-  align-items:center;
-  gap:18px;
-  font-size:13px;
-  font-weight:500;
-  color:var(--muted);
-}
-.links a{
-  position:relative;
-  transition:color .2s ease;
-}
-.links a:hover,.links a.active{color:var(--accent)}
-.links a.active:not(.nav-cta)::after{
-  content:'';
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:-6px;
-  height:2px;
-  border-radius:2px;
-  background:var(--accent);
-}
-.nav-cta{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  padding:8px 15px;
-  border-radius:999px;
-  border:1px solid var(--ink);
-  color:var(--ink);
-  font-size:12px;
-  font-weight:600;
-  transition:all .2s ease;
-}
-.nav-cta:hover{
-  background:var(--ink);
-  color:var(--ivory)!important;
-}
-
-.menu-toggle{
-  display:none;
-  background:transparent;
-  border:1px solid var(--line);
-  border-radius:8px;
-  width:40px;
-  height:40px;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  color:var(--ink);
-  padding:0;
-}
-
-/* Typography */
-h1,h2,h3{
-  font-family:'Playfair Display',Georgia,serif;
-  line-height:1.17;
-  font-weight:600;
-}
-h1{font-size:clamp(38px,5.4vw,64px);letter-spacing:-1.5px;margin:16px 0 18px}
-h2{font-size:clamp(30px,3.8vw,44px);margin:10px 0 14px}
-h3{font-size:21px;margin:0 0 8px}
-h1 em,h2 em{color:var(--green);font-style:italic}
-.eyebrow{
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  color:var(--accent);
-}
-.muted{color:var(--muted)}
-
-/* Inline SVG Icon Utilities */
-.ico{
-  width:16px;
-  height:16px;
-  stroke:currentColor;
-  fill:none;
-  stroke-width:1.8;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-  flex-shrink:0;
-}
-.card-icon{
-  display:inline-grid;
-  place-items:center;
-  flex:0 0 32px;
-  width:32px;
-  height:32px;
-  border-radius:8px;
-  background:var(--soft);
-  color:var(--accent);
-}
-
-/* Hero Section */
-header#home{
-  background:var(--plum);
-  color:var(--ivory);
-  padding:66px 0 74px;
-  scroll-margin-top:72px;
-}
-.hero-grid{
-  display:grid;
-  grid-template-columns:1.25fr 0.75fr;
-  gap:48px;
-  align-items:center;
-}
-.status-pill{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:6px 14px;
-  border-radius:999px;
-  border:1px solid rgba(212,179,106,0.45);
-  background:rgba(212,179,106,0.12);
-  color:var(--gold-soft);
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:1.3px;
-  text-transform:uppercase;
-}
-.status-dot{
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--gold);
-  box-shadow:0 0 0 3px rgba(212,179,106,0.22);
-}
-header#home h1{color:var(--ivory)}
-header#home h1 em{color:var(--gold-soft)}
-.hero-role{
-  font-size:15px;
-  font-weight:600;
-  color:var(--gold-soft);
-  margin:0 0 10px;
-  letter-spacing:0.2px;
-}
-.hero-lead{
-  color:#e6dfe9;
-  font-size:16px;
-  max-width:610px;
-  margin:0 0 22px;
-}
-.hero-domains{
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  color:var(--gold-soft);
-  margin-bottom:10px;
-}
-.domain-list{
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-}
-.domain-chip{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  border:1px solid var(--plum-border);
-  background:var(--plum-card);
-  padding:7px 13px;
-  border-radius:999px;
-  font-size:12px;
-  font-weight:500;
-  color:var(--ivory);
-}
-.domain-chip .ico{color:var(--gold-soft);width:14px;height:14px}
-
-.actions{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:26px;
-}
-.btn{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  border:1px solid var(--ink);
-  border-radius:8px;
-  padding:11px 18px;
-  font-size:13px;
-  font-weight:600;
-  cursor:pointer;
-  transition:all .22s ease;
-  background:transparent;
-  font-family:'DM Sans',sans-serif;
-}
-.btn:hover{transform:translateY(-2px)}
-header#home .btn{
-  border-color:rgba(232,210,155,0.65);
-  color:var(--ivory);
-}
-header#home .btn:hover{background:rgba(255,255,255,0.08)}
-header#home .btn.primary{
-  background:var(--gold);
-  color:var(--plum);
-  border-color:var(--gold);
-}
-header#home .btn.primary:hover{background:#dfbe74}
-
-/* Portrait Frame — STRICTLY UNCROPPED & UNEDITED */
-.portrait-frame{
-  background:rgba(255,255,255,0.05);
-  border:1px solid rgba(212,179,106,0.45);
-  border-radius:12px;
-  padding:8px;
-  box-shadow:0 20px 48px rgba(15,10,20,0.32);
-  max-width:380px;
-  margin:0 auto;
-}
-.portrait{
-  width:100%;
-  height:auto;
-  display:block;
-  border-radius:6px;
-}
-.portrait-fallback{
-  display:none;
-  padding:42px 24px;
-  text-align:center;
-  color:var(--gold-soft);
-  font-size:13px;
-  border:1px dashed rgba(212,179,106,0.4);
-  border-radius:6px;
-}
-
-/* Metrics Strip */
-.metrics-wrap{
-  background:var(--paper);
-  border-bottom:1px solid var(--line);
-  padding:28px 0 24px;
-}
-.metrics{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:24px;
-}
-.metric{
-  padding-right:18px;
-  border-right:1px solid var(--line);
-}
-.metric:last-child{border-right:none;padding-right:0}
-.metric strong{
-  display:block;
-  font:600 34px/1.1 'Playfair Display',Georgia,serif;
-  color:var(--accent);
-  margin-bottom:4px;
-}
-.metric span{font-size:13px;color:var(--muted);display:block}
-.metric-footnote{
-  margin:14px 0 0;
-  font-size:11.5px;
-  color:var(--muted);
-}
-
-/* General Sections & Grids */
-section{
-  padding:78px 0;
-  scroll-margin-top:76px;
-}
-.heading{
-  max-width:760px;
-  margin-bottom:36px;
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:20px;
-}
-.card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-top:3px solid var(--accent);
-  border-radius:12px;
-  padding:24px;
-  box-shadow:0 10px 28px rgba(36,35,31,0.05);
-  transition:transform .25s ease,box-shadow .25s ease;
-}
-.card:hover{
-  transform:translateY(-3px);
-  box-shadow:0 14px 34px rgba(36,35,31,0.09);
-}
-.grid .card:nth-child(4n+2){border-top-color:#687c8b}
-.grid .card:nth-child(4n+3){border-top-color:#647b69}
-.grid .card:nth-child(4n+4){border-top-color:#a17b45}
-.card p,.card li{font-size:14px;color:var(--muted)}
-.card h3{
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-/* About Section — Sharp Differentiator */
-#about{background:var(--paper)}
-.about-grid{
-  display:grid;
-  grid-template-columns:0.9fr 1.1fr;
-  gap:40px;
-  align-items:start;
-}
-.about-pillars{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:14px;
-  margin-top:26px;
-}
-.about-pillar{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-top:3px solid var(--accent);
-  border-radius:10px;
-  padding:18px 16px;
-}
-.about-pillar:nth-child(2){border-top-color:#647b69}
-.about-pillar:nth-child(3){border-top-color:#a17b45}
-.about-pillar strong{
-  display:block;
-  font-size:13.5px;
-  color:var(--ink);
-  margin-bottom:6px;
-}
-.about-pillar span{
-  font-size:12.5px;
-  color:var(--muted);
-  line-height:1.55;
-  display:block;
-}
-
-/* Dark Sections: Experience & Lab */
-.dark-section{color:var(--ivory)}
-.journey-dark{background:var(--sage-dark)}
-.lab-dark{background:var(--ochre-dark)}
-
-.dark-section .eyebrow{color:#e0a58f}
-.dark-section h2,.dark-section h3{color:var(--ivory)}
-.dark-section h2 em{color:#c6d2c3}
-.lab-dark h2 em{color:var(--gold-soft)}
-.dark-section p,.dark-section .muted{color:#d2d0c8}
-
-/* Reverse-Chronological Experience Cards */
-.exp-stack{
-  display:flex;
-  flex-direction:column;
-  gap:18px;
-}
-.exp-card{
-  background:rgba(255,255,255,0.055);
-  border:1px solid rgba(246,243,236,0.16);
-  border-left:4px solid var(--gold);
-  border-radius:12px;
-  padding:24px 26px;
-  transition:background .25s ease,transform .25s ease;
-}
-.exp-card:hover{
-  background:rgba(255,255,255,0.085);
-  transform:translateY(-2px);
-}
-.exp-top{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:space-between;
-  align-items:baseline;
-  gap:10px;
-  margin-bottom:8px;
-}
-.exp-date{
-  display:inline-block;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:1.2px;
-  text-transform:uppercase;
-  color:var(--gold-soft);
-}
-.exp-domain{
-  font-size:11px;
-  font-weight:600;
-  color:#c6d2c3;
-  background:rgba(255,255,255,0.08);
-  padding:4px 10px;
-  border-radius:999px;
-}
-.exp-card h3{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:22px;
-  margin-bottom:10px;
-}
-.exp-card .card-icon{
-  background:rgba(255,255,255,0.10);
-  color:var(--gold-soft);
-}
-.sub-roles{
-  display:grid;
-  gap:12px;
-  margin:14px 0 16px;
-  padding-left:14px;
-  border-left:2px solid rgba(212,179,106,0.38);
-}
-.sub-role strong{
-  display:block;
-  color:var(--ivory);
-  font-size:13.5px;
-  margin-bottom:2px;
-}
-.sub-role p{margin:0;font-size:13.5px}
-.skill-tags{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:14px;
-}
-.skill-tag{
-  font-size:11.5px;
-  font-weight:500;
-  color:#e8ece6;
-  background:rgba(255,255,255,0.09);
-  border:1px solid rgba(246,243,236,0.18);
-  padding:4px 11px;
-  border-radius:999px;
-}
-
-/* Collapsible Early Career Foundation */
-.foundation-details{
-  margin-top:22px;
-  background:rgba(255,255,255,0.04);
-  border:1px solid rgba(246,243,236,0.18);
-  border-radius:12px;
-  overflow:hidden;
-}
-.foundation-details summary{
-  list-style:none;
-  cursor:pointer;
-  padding:16px 22px;
-  font-size:13.5px;
-  font-weight:600;
-  color:var(--gold-soft);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-}
-.foundation-details summary::-webkit-details-marker{display:none}
-.foundation-details summary .chev{transition:transform .25s ease}
-.foundation-details[open] summary .chev{transform:rotate(180deg)}
-.foundation-list{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:14px;
-  padding:0 22px 22px;
-}
-.foundation-item{
-  background:rgba(255,255,255,0.045);
-  border:1px solid rgba(246,243,236,0.12);
-  border-radius:10px;
-  padding:16px;
-}
-.foundation-item .exp-date{font-size:10.5px;margin-bottom:4px}
-.foundation-item h4{
-  font-family:'Playfair Display',Georgia,serif;
-  font-size:17px;
-  margin:0 0 6px;
-  color:var(--ivory);
-}
-.foundation-item p{margin:0;font-size:13px;color:#d2d0c8}
-
-/* Operating Principles Section (Plum & Gold Theme) */
-#approach{
-  background:var(--plum);
-  color:var(--ivory);
-}
-#approach .eyebrow{color:var(--gold)}
-#approach .heading h2{color:var(--ivory)}
-#approach .heading h2 em{color:var(--gold-soft)}
-#approach .heading p{color:#e6dfe9}
-.principles-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:20px;
-}
-.principle-card{
-  background:var(--plum-card);
-  border:1px solid var(--plum-border);
-  border-top:4px solid var(--gold);
-  border-radius:12px;
-  padding:26px;
-  color:var(--ivory);
-  transition:transform .25s ease,box-shadow .25s ease;
-}
-.principle-card:nth-child(2),
-.principle-card:nth-child(4){border-top-color:var(--gold-soft)}
-.principle-card:hover{
-  transform:translateY(-3px);
-  box-shadow:0 14px 34px rgba(15,10,20,0.28);
-}
-.principle-num{
-  display:inline-block;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:1.6px;
-  text-transform:uppercase;
-  color:var(--gold-soft);
-  margin-bottom:8px;
-}
-.principle-card h3{
-  font-size:21px;
-  color:var(--ivory);
-  margin:0 0 10px;
-}
-.principle-card p{
-  font-size:14px;
-  color:#e6dfe9;
-  margin:0 0 14px;
-  line-height:1.65;
-}
-.principle-proof{
-  font-size:12px;
-  color:var(--gold-soft);
-  border-top:1px solid rgba(232,210,155,0.22);
-  padding-top:10px;
-  display:flex;
-  align-items:center;
-  gap:7px;
-}
-#approach .philosophy{
-  margin-top:28px;
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:26px;
-}
-#approach .philosophy h3{
-  font-family:'DM Sans',sans-serif;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:1.4px;
-  color:var(--accent);
-  margin:0 0 8px;
-}
-#approach .philosophy-lead{
-  font:600 24px/1.3 'Playfair Display',Georgia,serif;
-  color:var(--ink);
-  margin:0 0 16px;
-}
-#approach .philosophy-steps{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  overflow-x:auto;
-  padding:4px 0 10px;
-}
-#approach .philosophy-step{
-  flex:1 0 auto;
-  text-align:center;
-  font-size:12.5px;
-  font-weight:600;
-  padding:10px 14px;
-  border:1px solid var(--line);
-  border-radius:8px;
-  background:var(--card);
-  color:var(--ink);
-}
-#approach .philosophy-arrow{color:var(--accent);font-weight:700;flex:0 0 auto}
-#approach .philosophy-note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
-
-/* Case Studies Section */
-#cases{background:var(--paper)}
-.case-meta{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:8px;
-}
-.tag{
-  display:inline-block;
-  background:var(--soft);
-  color:var(--ink);
-  padding:4px 10px;
-  border-radius:999px;
-  font-size:11.5px;
-  font-weight:600;
-}
-.tag.impact{
-  background:rgba(189,89,67,0.11);
-  color:var(--accent);
-}
-#cases .case-card{border-top-width:4px}
-#cases .case-card h4{
-  font-size:11.5px;
-  text-transform:uppercase;
-  letter-spacing:1.1px;
-  color:var(--accent);
-  margin:16px 0 5px;
-}
-#cases .case-card p,#cases .case-card li{font-size:13.5px}
-#cases .case-card ul{padding-left:18px;margin:5px 0}
-
-/* Customer Success Lab — Deliverables + Interactive Calculators */
-.lab-tabs{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-bottom:26px;
-}
-.lab-tab{
-  background:rgba(255,255,255,0.08);
-  border:1px solid rgba(246,243,236,0.22);
-  color:var(--ivory);
-  padding:9px 18px;
-  border-radius:999px;
-  font:600 13px 'DM Sans',sans-serif;
-  cursor:pointer;
-  transition:all .2s ease;
-}
-.lab-tab:hover{background:rgba(255,255,255,0.15)}
-.lab-tab.active{
-  background:var(--gold);
-  color:var(--ochre-dark);
-  border-color:var(--gold);
-}
-.lab-panel{display:none}
-.lab-panel.active{display:block}
-
-.preset-bar{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:10px;
-  margin-bottom:20px;
-  padding:12px 16px;
-  border-radius:10px;
-  background:rgba(255,255,255,0.05);
-  border:1px solid rgba(246,243,236,0.14);
-}
-.preset-label{
-  font-size:12px;
-  font-weight:600;
-  color:var(--gold-soft);
-  letter-spacing:0.4px;
-}
-.preset-btn{
-  background:rgba(255,255,255,0.08);
-  border:1px solid rgba(246,243,236,0.22);
-  color:var(--ivory);
-  padding:6px 12px;
-  border-radius:999px;
-  font:600 12px 'DM Sans',sans-serif;
-  cursor:pointer;
-  transition:all .2s ease;
-}
-.preset-btn:hover{
-  background:var(--gold);
-  color:var(--ochre-dark);
-  border-color:var(--gold);
-}
-
-.dark-section .card{
-  background:rgba(255,255,255,0.065);
-  border-color:rgba(246,243,236,0.16);
-  border-top-color:var(--gold);
-  box-shadow:0 10px 30px rgba(0,0,0,0.12);
-}
-.dark-section .card:hover{background:rgba(255,255,255,0.095)}
-.dark-section .card h3{color:var(--ivory)}
-.dark-section .card p,.dark-section .card li{color:#d7d3c9}
-.dark-section .card-icon{
-  background:rgba(255,255,255,0.12);
-  color:var(--gold-soft);
-}
-
-/* CSM Work Sample Deliverable Cards */
-.deliverable-stack{
-  display:flex;
-  flex-direction:column;
-  gap:22px;
-}
-.deliverable-card{
-  background:rgba(255,255,255,0.06);
-  border:1px solid rgba(246,243,236,0.18);
-  border-top:4px solid var(--gold);
-  border-radius:14px;
-  padding:28px;
-}
-.deliverable-header{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:14px;
-  margin-bottom:18px;
-}
-.deliverable-badge{
-  display:inline-block;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:1.3px;
-  text-transform:uppercase;
-  color:var(--ochre-dark);
-  background:var(--gold-soft);
-  padding:4px 11px;
-  border-radius:999px;
-}
-.deliverable-card h3{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:23px;
-  color:var(--ivory);
-  margin:0 0 6px;
-}
-.deliverable-sub{
-  margin:0;
-  font-size:14px;
-  color:#d7d3c9;
-  max-width:740px;
-}
-
-/* Playbook 4-Stage Grid */
-.stage-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:14px;
-  margin-top:18px;
-}
-.stage-box{
-  background:rgba(255,255,255,0.055);
-  border:1px solid rgba(246,243,236,0.14);
-  border-radius:10px;
-  padding:16px;
-}
-.stage-time{
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:1px;
-  text-transform:uppercase;
-  color:var(--gold-soft);
-  margin-bottom:6px;
-}
-.stage-box h4{
-  font-family:'Playfair Display',Georgia,serif;
-  font-size:16px;
-  margin:0 0 8px;
-  color:var(--ivory);
-}
-.stage-box p{
-  font-size:13px;
-  margin:0;
-  color:#d7d3c9;
-  line-height:1.55;
-}
-
-/* QBR & VoC Structured Brief Grids */
-.brief-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-  margin-top:18px;
-}
-.brief-box{
-  background:rgba(255,255,255,0.055);
-  border:1px solid rgba(246,243,236,0.14);
-  border-radius:10px;
-  padding:18px;
-}
-.brief-box h4{
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:1.1px;
-  text-transform:uppercase;
-  color:var(--gold-soft);
-  margin:0 0 10px;
-}
-.brief-box ul{
-  margin:0;
-  padding-left:17px;
-}
-.brief-box li{
-  font-size:13px;
-  color:#dcd7cd;
-  margin-bottom:7px;
-  line-height:1.55;
-}
-.brief-box li:last-child{margin-bottom:0}
-.brief-box strong{color:var(--ivory)}
-
-/* Interactive Calculators */
-.tool label{
-  display:block;
-  font-size:12.5px;
-  font-weight:600;
-  margin:12px 0 5px;
-  color:var(--ivory);
-}
-.tool input[type=range]{
-  width:100%;
-  accent-color:var(--gold);
-  cursor:pointer;
-}
-.tool input[type=number]{
-  width:100%;
-  padding:9px 11px;
-  border:1px solid #b8b1a5;
-  border-radius:6px;
-  background:var(--paper);
-  color:var(--ink);
-  font:500 14px 'DM Sans',sans-serif;
-}
-.val{float:right;color:var(--gold-soft)}
-.result{
-  margin-top:16px;
-  padding:14px 16px;
-  background:rgba(255,255,255,0.09);
-  border-radius:8px;
-  color:var(--ivory);
-}
-.result small{
-  text-transform:uppercase;
-  letter-spacing:1px;
-  font-size:10.5px;
-  color:#d7d3c9;
-}
-.result strong{
-  display:block;
-  font:600 26px/1.2 'Playfair Display',Georgia,serif;
-  color:var(--ivory);
-  margin:2px 0;
-}
-.result span{font-size:12.5px;color:#e4dfd5}
-.bar{
-  height:8px;
-  background:rgba(255,255,255,0.18);
-  border-radius:10px;
-  overflow:hidden;
-  margin-top:10px;
-}
-.fill{
-  height:100%;
-  background:var(--status-good);
-  width:0;
-  transition:width .25s ease,background-color .25s ease;
-}
-
-/* Credentials Section (Symmetrical 2x2 Grid) */
-#credentials{background:var(--paper)}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.pill{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  border:1px solid var(--line);
-  background:var(--soft);
-  border-radius:999px;
-  padding:6px 12px;
-  font-size:12px;
-  font-weight:500;
-  color:var(--ink);
-}
-#credentials .credential-card p{font-size:13.5px}
-
-/* Awards Section */
-#awards{background:var(--soft)}
-.award-wrap{
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:8px;
-  padding:10px;
-  margin-bottom:16px;
-}
-.award{
-  width:100%;
-  max-height:290px;
-  object-fit:contain;
-  display:block;
-  border-radius:6px;
-  cursor:zoom-in;
-}
-.award-fallback{
-  display:none;
-  padding:28px 16px;
-  text-align:center;
-  font-size:12.5px;
-  color:var(--muted);
-}
-
-/* Lightbox Modal for Award Certificate */
-.modal{
-  position:fixed;
-  inset:0;
-  z-index:100;
-  background:rgba(20,18,16,0.85);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:24px;
-}
-.modal.open{display:flex}
-.modal img{
-  max-width:min(920px,95vw);
-  max-height:88vh;
-  border-radius:10px;
-  box-shadow:0 24px 60px rgba(0,0,0,0.45);
-}
-.modal-close{
-  position:absolute;
-  top:18px;
-  right:22px;
-  background:rgba(255,255,255,0.14);
-  color:#fff;
-  border:1px solid rgba(255,255,255,0.3);
-  border-radius:999px;
-  width:40px;
-  height:40px;
-  font-size:20px;
-  cursor:pointer;
-}
-
-/* Contact & Footer */
-.contact{
-  background:var(--ink);
-  color:var(--paper);
-  text-align:center;
-}
-.contact .eyebrow{color:var(--gold)}
-.contact h2{color:var(--paper)}
-.contact h2 em{color:#e0a58f}
-.contact p{color:#c9c4ba;max-width:600px;margin:0 auto}
-.contact .btn{
-  border-color:rgba(246,243,236,0.45);
-  color:var(--paper);
-}
-.contact .btn.primary{
-  background:var(--gold);
-  border-color:var(--gold);
-  color:var(--ink);
-}
-.contact .btn:hover{
-  background:var(--gold);
-  border-color:var(--gold);
-  color:var(--ink);
-}
-.copy-feedback{
-  display:block;
-  margin-top:12px;
-  font-size:12px;
-  color:var(--gold-soft);
-  min-height:18px;
-}
-footer{
-  background:var(--ink);
-  color:#9f9a90;
-  text-align:center;
-  padding:22px 0 28px;
-  font-size:12px;
-  border-top:1px solid rgba(255,255,255,0.08);
-}
-
-/* Scroll Reveal */
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
-.reveal.visible{opacity:1;transform:none}
-
-/* Responsive Breakpoints */
-@media(max-width:980px){
-  .about-grid{grid-template-columns:1fr}
-  .stage-grid{grid-template-columns:repeat(2,1fr)}
-  .brief-grid{grid-template-columns:1fr}
-  .foundation-list{grid-template-columns:1fr}
-}
-
-@media(max-width:820px){
-  .menu-toggle{display:inline-flex}
-  .links{
-    display:none;
-    position:absolute;
-    top:68px;
-    left:0;
-    right:0;
-    background:rgba(246,243,236,0.98);
-    border-bottom:1px solid var(--line);
-    flex-direction:column;
-    align-items:flex-start;
-    padding:16px 5% 22px;
-    gap:14px;
-    box-shadow:0 16px 30px rgba(36,35,31,0.10);
+/* ===== COLOURS: DARK MODE ===== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --accent: var(--accent-dark);
+  --accent-ink: color-mix(in srgb, var(--accent) 48%, #fff);
+  --accent-soft: color-mix(in srgb, var(--accent) 22%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 55%, transparent);
+  --bg: #000;
+  --ink: #f5f5f7;
+  --ink-2: #d1d1d6;
+  --ink-3: #a1a1a6;
+  --glass: rgba(30,30,34,.58);
+  --glass-strong: rgba(38,38,44,.84);
+  --glass-border: rgba(255,255,255,.14);
+  --sheet: rgba(28,28,32,.95);
+  --field: rgba(255,255,255,.08);
+  --hairline: rgba(255,255,255,.12);
+  --track: rgba(140,140,150,.28);
+  --status-good: #34c759;
+  --status-warn: #ffd60a;
+  --status-risk: #ff6961;
+  --shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 1px 2px rgba(0,0,0,.4), 0 24px 60px -20px rgba(0,0,0,.85);
+  --shadow-sm: inset 0 1px 0 rgba(255,255,255,.1), 0 10px 24px -12px rgba(0,0,0,.8);
+  --mesh-alpha: .54;
+  --glare: .16;
+}
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --mesh-2: oklch(from var(--accent) calc(l + .14) calc(c * .72) calc(h - 38));
+    --mesh-3: oklch(from var(--accent) calc(l - .05) c calc(h + 20));
   }
-  .links.open{display:flex}
-  .links a.active:not(.nav-cta)::after{display:none}
-  .hero-grid{grid-template-columns:1fr;gap:32px}
-  .portrait-frame{max-width:340px}
-  .metrics{grid-template-columns:1fr;gap:16px}
-  .metric{border-right:none;border-bottom:1px solid var(--line);padding:0 0 14px}
-  .metric:last-child{border-bottom:none;padding-bottom:0}
-  .grid,.principles-grid,.stage-grid,.about-pillars{grid-template-columns:1fr}
-  section{padding:58px 0}
-  header#home{padding:46px 0 54px}
-  .deliverable-card{padding:22px 18px}
+  :root[data-theme="dark"] { --mesh-2: oklch(from var(--accent) calc(l - .02) calc(c * .85) calc(h - 38)); }
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --spring: linear(0, .138, .425, .719, .942, 1.073, 1.123, 1.119, 1.087, 1.048, 1.016, .996, .986, .984, .987, .992, .997, 1, 1.001, 1.002, 1.002, 1.001, 1); }
 }
 
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto!important}
-  *{transition:none!important;animation:none!important}
-  .brand .brand-letter,.reveal{opacity:1;transform:none}
+/* ===== BASE ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); color: var(--ink); overflow-y: scroll; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; min-height: 100vh; overflow-x: clip; font-family: -apple-system, "SF Pro Display", Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+svg { display: block; flex: none; }
+[hidden] { display: none !important; }
+::selection { background: var(--accent-soft); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
+section:focus, main:focus { outline: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.skip { position: fixed; top: 12px; left: 12px; z-index: 200; padding: 11px 18px; border-radius: 999px; background: var(--accent-fill); color: #fff; font-weight: 600; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+.sec { padding-top: 56px; padding-bottom: 56px; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); }
+.kicker { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.h2 { margin-top: 12px; font-size: clamp(2.1rem, 5.4vw, 3.65rem); line-height: 1.05; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+.lead { margin-top: 16px; max-width: 48rem; font-size: 18px; line-height: 1.6; color: var(--ink-2); }
+.narrow { max-width: 48rem; }
+.note { font-size: 13px; line-height: 1.45; color: var(--ink-3); }
+.num { font-variant-numeric: tabular-nums; }
+@media (min-width: 768px) {
+  .wrap { padding-left: 32px; padding-right: 32px; }
+  .sec { padding-top: 84px; padding-bottom: 84px; }
+  .lead { font-size: 19px; }
 }
 
-/* Print-Friendly Stylesheet */
-@media print{
-  #ambient-bg,nav,.menu-toggle,.lab-tabs,.preset-bar,.modal{display:none!important}
-  body{background:#fff;color:#000}
-  header#home,.dark-section,#approach,.contact{background:#fff!important;color:#111!important;padding:24px 0!important}
-  .reveal{opacity:1!important;transform:none!important}
+/* ===== BACKGROUND MESH ===== */
+.mesh { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.mesh i { position: absolute; width: 78vmax; height: 78vmax; border-radius: 50%; opacity: var(--mesh-alpha); will-change: transform; }
+.mesh i:nth-child(1) { top: -34vmax; left: -22vmax; background: radial-gradient(closest-side, var(--mesh-1), transparent); animation: drift-a 19s ease-in-out infinite alternate; }
+.mesh i:nth-child(2) { top: -26vmax; right: -30vmax; background: radial-gradient(closest-side, var(--mesh-2), transparent); animation: drift-b 23s ease-in-out infinite alternate; }
+.mesh i:nth-child(3) { bottom: -40vmax; left: 4vmax; background: radial-gradient(closest-side, var(--mesh-3), transparent); animation: drift-c 27s ease-in-out infinite alternate; }
+.mesh i:nth-child(4) { bottom: -36vmax; right: -24vmax; width: 64vmax; height: 64vmax; background: radial-gradient(closest-side, var(--mesh-1), transparent); animation: drift-d 21s ease-in-out infinite alternate; }
+@keyframes drift-a { to { transform: translate3d(26vmax, 16vmax, 0) scale(1.18); } }
+@keyframes drift-b { to { transform: translate3d(-30vmax, 22vmax, 0) scale(.86); } }
+@keyframes drift-c { to { transform: translate3d(22vmax, -24vmax, 0) scale(1.22); } }
+@keyframes drift-d { to { transform: translate3d(-24vmax, -18vmax, 0) scale(1.12); } }
+
+/* ===== GLASS, BUTTONS, SMALL PARTS ===== */
+.glass { background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--shadow); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
+.glass-sm { background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--shadow-sm); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); }
+.glass-flat { background: var(--glass-strong); border: 1px solid var(--glass-border); }
+.card { position: relative; border-radius: 28px; padding: 24px; }
+@media (min-width: 640px) { .card { padding: 30px; } }
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; user-select: none; transition: transform .5s var(--spring), background-color .25s; }
+.btn:focus-visible { border-radius: 999px; }
+.btn:active { transform: scale(.95); }
+@media (hover: hover) { .btn:hover { transform: scale(1.03); } .btn:hover:active { transform: scale(.95); } }
+.btn-primary { background: var(--accent-fill); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 10px 26px -8px var(--accent-glow); }
+.btn-glass { background: var(--glass); color: var(--ink); border: 1px solid var(--glass-border); box-shadow: var(--shadow-sm); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); }
+.btn-quiet { min-height: 42px; padding: 0 17px; font-size: 14.5px; background: var(--accent-soft); color: var(--accent-ink); }
+.btn-sheen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.42) 50%, transparent 70%); transform: translateX(-120%); animation: sheen 4s ease-in-out 1.2s infinite; pointer-events: none; }
+@keyframes sheen { 0%, 58% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.arrow { transition: transform .35s var(--spring); }
+.btn:hover .arrow, .card-link:hover .arrow { transform: translateX(4px); }
+.magnetic { display: inline-flex; }
+.live-dot { position: relative; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.live-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent); animation: pulse 1.8s cubic-bezier(.2, .6, .3, 1) infinite; }
+@keyframes pulse { from { transform: scale(1); opacity: .75; } to { transform: scale(3.2); opacity: 0; } }
+.icon-tile { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--accent-soft); color: var(--accent-ink); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; background: var(--track); color: var(--ink-2); }
+.tags.blue li { background: var(--accent-soft); color: var(--accent-ink); }
+.tilt { position: relative; }
+.glare { position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; opacity: var(--go, 0); transition: opacity .3s; background: radial-gradient(460px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,var(--glare)), transparent 62%); }
+
+/* ===== NAV (top pill + mobile tab bar) ===== */
+.nav-top { position: fixed; left: 0; right: 0; top: 12px; z-index: 50; display: flex; justify-content: center; padding: 0 12px; }
+.nav-pill { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; max-width: 920px; height: 58px; border-radius: 999px; padding: 8px 14px 8px 8px; }
+.brand { display: flex; align-items: center; gap: 10px; padding-right: 10px; border-radius: 999px; font-size: 16.5px; font-weight: 600; letter-spacing: -.02em; }
+.mono { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--accent-fill); color: #fff; font-size: 15px; font-weight: 700; box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
+.nav-links { display: none; align-items: center; gap: 2px; }
+.nav-links a { display: flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 999px; font-size: 14.5px; font-weight: 500; color: var(--ink-2); transition: background-color .3s, color .2s; }
+.nav-links a:hover, .nav-links a[aria-current] { color: var(--ink); }
+.nav-links a[aria-current] { background: var(--track); }
+.switch { flex: none; width: 52px; height: 32px; border-radius: 999px; padding: 3px; background: rgba(60,60,67,.3); transition: background-color .3s; }
+.switch:focus-visible { border-radius: 999px; }
+.switch i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; color: #1d1d1f; box-shadow: 0 2px 6px rgba(0,0,0,.3); transition: transform .6s var(--spring); }
+.switch[aria-checked="true"] { background: var(--accent-fill); }
+.switch[aria-checked="true"] i { transform: translateX(20px); }
+.switch .moon, .switch[aria-checked="true"] .sun { display: none; }
+.switch[aria-checked="true"] .moon { display: block; }
+.tabbar { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 50; display: grid; grid-template-columns: repeat(5, 1fr); height: 64px; border-radius: 26px; padding: 0 6px; }
+.tabbar a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 20px; font-size: 11px; font-weight: 600; color: var(--ink-2); }
+.tabbar a::before { content: ""; position: absolute; inset: 6px 4px; border-radius: 18px; background: var(--accent-soft); opacity: 0; transform: scale(.8); transition: opacity .25s, transform .5s var(--spring); }
+.tabbar a[aria-current] { color: var(--accent-ink); }
+.tabbar a[aria-current]::before { opacity: 1; transform: none; }
+.tabbar a > * { position: relative; }
+@media (min-width: 768px) { .nav-top { top: 16px; } .nav-links { display: flex; } .tabbar { display: none; } }
+
+/* ===== SCROLL REVEALS ===== */
+html.motion [data-reveal] { opacity: 0; transform: translateY(36px) scale(.985); }
+html.motion [data-reveal].in { opacity: 1; transform: none; transition: opacity .8s var(--ease-out) var(--rd, 0s), transform .8s var(--ease-out) var(--rd, 0s); }
+
+/* ===== HERO (instant load, uncropped portrait + horizontal KPI bar) ===== */
+.hero { display: flex; flex-direction: column; gap: 36px; padding-top: 96px; padding-bottom: 48px; }
+.hero-top { display: grid; align-items: center; gap: 36px; }
+.hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
+.hero .eyebrow { font-size: 12px; letter-spacing: .12em; }
+.hero-name { margin-top: 10px; font-size: clamp(3.8rem, min(17vw, 15vh), 7.5rem); line-height: .92; font-weight: 700; letter-spacing: -.05em; }
+.hero-name span { display: inline-block; }
+.hero-name .last { padding-bottom: .1em; margin-bottom: -.1em; background: linear-gradient(100deg, var(--accent) 10%, var(--mesh-3) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-line { margin-top: 18px; max-width: 38rem; font-size: clamp(1.25rem, 2.3vw, 1.65rem); line-height: 1.24; font-weight: 600; letter-spacing: -.022em; text-wrap: balance; }
+.hero-sub { margin-top: 14px; max-width: 38rem; font-size: 16.5px; line-height: 1.6; color: var(--ink-2); }
+.hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
+.hero-ctas.second { margin-top: 10px; }
+
+/* Uncropped Portrait Frame */
+.portrait-card { border-radius: 28px; padding: 12px; width: 100%; max-width: 340px; margin: 0 auto; }
+.portrait-img { width: 100%; height: auto; display: block; border-radius: 20px; }
+.portrait-fallback { display: none; padding: 36px 20px; text-align: center; font-size: 13.5px; color: var(--ink-3); border: 1px dashed var(--hairline); border-radius: 20px; }
+.portrait-status { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 12px; padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--ink-2); background: var(--glass-strong); border: 1px solid var(--glass-border); }
+
+/* Horizontal KPI Glass Strip */
+.kpi { border-radius: 28px; padding: 20px; }
+.kpi-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.kpi-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.kpi-chip { border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); background: var(--track); }
+.kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.tile { display: flex; flex-direction: column; justify-content: center; border-radius: 22px; padding: 16px; }
+.tile.mid { align-items: center; text-align: center; }
+.tile .ring { width: 96px; }
+.tile .label { margin-top: 10px; font-size: 15px; font-weight: 600; }
+.tile .note { margin-top: 2px; }
+.tile .big { font-size: 2.4rem; line-height: 1; font-weight: 700; letter-spacing: -.04em; }
+.kpi-foot { margin-top: 14px; font-size: 12.5px; }
+
+@media (min-width: 640px) {
+  .hero .eyebrow { font-size: 13px; letter-spacing: .15em; }
+  .kpi { padding: 24px 28px; }
+  .kpi-grid { gap: 16px; }
+  .tile .ring { width: 108px; }
+  .tile .big { font-size: 2.8rem; }
+}
+@media (min-width: 768px) {
+  .hero { padding-top: 112px; }
+}
+@media (min-width: 960px) {
+  .hero-top { grid-template-columns: 1.2fr .8fr; gap: 48px; }
+  .portrait-card { margin-left: auto; margin-right: 0; }
+  .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+  .tile { align-items: center; text-align: center; }
+}
+
+/* ===== RINGS, BARS, COUNTERS ===== */
+.ring { flex: none; }
+.ring svg { width: 100%; height: auto; overflow: visible; }
+.ring-track { fill: none; stroke: var(--track); stroke-width: 11; }
+.ring-fill { fill: none; stroke-width: 11; stroke-linecap: round; stroke-dasharray: var(--c); stroke-dashoffset: var(--c); transition: stroke-dashoffset 1.4s var(--ease-out) var(--d, 0s); }
+.ring text { fill: var(--ink); font-weight: 700; letter-spacing: -.03em; opacity: 0; transition: opacity .45s ease var(--d, 0s); }
+.on .ring-fill { stroke-dashoffset: var(--o); }
+.on .ring text { opacity: 1; }
+.bar-track { height: 10px; margin-top: 8px; border-radius: 999px; overflow: hidden; background: var(--track); }
+.bar-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--mesh-2), var(--accent)); transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ease-out) var(--d, 0s); }
+.bar-fill.live { opacity: .85; background-image: repeating-linear-gradient(115deg, var(--accent) 0 10px, color-mix(in srgb, var(--accent) 55%, transparent) 10px 20px); background-size: 200% 100%; animation: stripes 14s linear infinite; }
+@keyframes stripes { to { background-position: -200% 0; } }
+.on .bar-fill { transform: none; }
+
+/* ===== SEGMENTED PILL CONTROLS (Skills & CS Lab) ===== */
+.seg { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; width: 100%; max-width: 560px; margin-top: 32px; border-radius: 999px; padding: 6px; }
+.seg-2 { max-width: 460px; }
+.seg-thumb { position: absolute; top: 6px; bottom: 6px; left: 0; width: 0; border-radius: 999px; background: var(--accent-fill); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 6px 16px -6px var(--accent-glow); }
+.seg.ready .seg-thumb { transition: transform .65s var(--spring), width .65s var(--spring); }
+.seg button { position: relative; min-height: 44px; border-radius: 999px; padding: 6px 10px; font-size: 13.5px; line-height: 1.2; font-weight: 600; color: var(--ink-2); transition: color .2s; }
+.seg button:focus-visible { border-radius: 999px; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-selected="true"] { color: #fff; }
+.dash-panel { margin-top: 24px; border-radius: 28px; }
+.dash { display: grid; gap: 16px; }
+.swap { animation: swap-in .55s var(--spring) both; }
+@keyframes swap-in { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
+
+/* ===== SKILLS ===== */
+.dash > .card { display: flex; flex-direction: column; }
+.rings2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: auto 0; text-align: center; }
+.rings2 li { display: flex; flex-direction: column; align-items: center; }
+.rings2 .ring { width: 116px; }
+.rings2 .label { margin-top: 14px; font-size: 16.5px; font-weight: 700; letter-spacing: -.01em; }
+.rings2 .note { margin-top: 4px; font-size: 13.5px; }
+.ring1 { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; height: 100%; text-align: center; }
+.ring1 .ring { width: 146px; }
+.ring1 .label { font-size: 1.45rem; line-height: 1.2; font-weight: 700; letter-spacing: -.025em; }
+.ring1 p { margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.creds { display: flex; flex: 1; flex-direction: column; justify-content: space-around; gap: 18px; margin-top: 20px; }
+.creds li { display: flex; align-items: flex-start; gap: 14px; }
+.creds .icon-tile { flex: none; width: 42px; height: 42px; border-radius: 13px; }
+.creds b { display: block; font-size: 15.5px; line-height: 1.35; font-weight: 600; }
+.creds b + span { display: block; margin-top: 2px; font-size: 13.5px; color: var(--ink-3); }
+.bars-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; white-space: nowrap; }
+.bars { display: grid; gap: 18px; margin-top: 18px; }
+.bar-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.bar-row span:last-child { display: flex; flex: none; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.bars .note { margin-top: 5px; }
+.bars-foot { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--hairline); }
+.counters { display: grid; gap: 16px; }
+.counters li { border-radius: 26px; padding: 24px; }
+.counters .big { font-size: 3.2rem; line-height: 1; font-weight: 700; letter-spacing: -.045em; }
+.counters .label { margin-top: 10px; font-size: 16px; font-weight: 600; }
+.counters .note { margin-top: 4px; font-size: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+.chips li { border-radius: 999px; padding: 7px 15px; font-size: 14.5px; font-weight: 500; }
+@media (min-width: 640px) {
+  .seg button { padding: 6px 16px; font-size: 15px; }
+  .rings2 .ring { width: 156px; }
+  .ring1 { flex-direction: row; gap: 26px; text-align: left; }
+  .ring1 .ring { width: 166px; }
+  .counters.n2 { grid-template-columns: 1fr 1fr; }
+  .counters.n3 { grid-template-columns: repeat(3, 1fr); }
+  .counters li { padding: 26px; }
+  .counters .big { font-size: 3.7rem; }
+}
+@media (min-width: 1024px) {
+  .dash { grid-template-columns: 5fr 7fr; }
+  .dash > .wide { grid-column: 1 / -1; }
+  .ring1 { flex-direction: column; text-align: center; }
+}
+@media (min-width: 1280px) { .ring1 { flex-direction: row; text-align: left; } }
+
+/* ===== PROJECTS & PLAYBOOK CARDS ===== */
+.cards2 { display: grid; gap: 20px; margin-top: 40px; }
+.cards3 { display: grid; gap: 20px; }
+.project { display: flex; flex-direction: column; height: 100%; }
+.project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.project-top span:last-child { font-size: 14px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.project .org { margin-top: 20px; font-size: 12.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.project h3 { margin-top: 8px; font-size: 1.45rem; line-height: 1.18; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; }
+.project .summary { margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+.project .tags { margin-top: 18px; }
+.project .foot { margin-top: auto; padding-top: 24px; }
+.card-link { display: inline-flex; align-items: center; gap: 4px; font-size: 15.5px; font-weight: 600; color: var(--accent-ink); }
+.card-link::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.card-link:focus-visible { outline: none; }
+.project:has(.card-link:focus-visible), .team-card:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (min-width: 640px) { .project h3 { font-size: 1.6rem; } }
+@media (min-width: 768px) { .cards2 { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .cards3 { grid-template-columns: repeat(3, 1fr); } }
+
+/* ===== CS LAB: CALCULATORS & PRESETS ===== */
+.preset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 22px; margin-bottom: 20px; }
+.preset-label { font-size: 13.5px; font-weight: 600; color: var(--ink-2); margin-right: 4px; }
+.preset-btn { min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; background: var(--accent-soft); color: var(--accent-ink); transition: transform .35s var(--spring), background-color .2s, color .2s; }
+.preset-btn:hover, .preset-btn.active { background: var(--accent-fill); color: #fff; }
+.preset-btn:active { transform: scale(.95); }
+.calc-grid { display: grid; gap: 20px; }
+@media (min-width: 768px) { .calc-grid { grid-template-columns: 1fr 1fr; } }
+.calc-card h3 { display: flex; align-items: center; gap: 12px; font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; }
+.calc-card .icon-tile { width: 40px; height: 40px; border-radius: 12px; }
+.calc-card .calc-desc { margin-top: 8px; font-size: 14.5px; color: var(--ink-2); }
+.calc-card label { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; margin-bottom: 6px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+.calc-card .val { font-variant-numeric: tabular-nums; color: var(--accent-ink); font-weight: 700; }
+.calc-card input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+.field { display: block; width: 100%; border-radius: 14px; border: 1px solid var(--hairline); background: var(--field); padding: 10px 14px; font-size: 15px; transition: border-color .2s, box-shadow .2s; }
+.field:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.calc-result { margin-top: 18px; padding: 16px 18px; border-radius: 20px; background: var(--glass-strong); border: 1px solid var(--glass-border); }
+.calc-result small { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.calc-result strong { display: block; margin-top: 2px; font-size: 1.75rem; line-height: 1.15; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.calc-result span { display: block; margin-top: 4px; font-size: 13.5px; color: var(--ink-2); }
+.meter-track { height: 8px; margin-top: 10px; border-radius: 999px; overflow: hidden; background: var(--track); }
+.meter-fill { height: 100%; width: 0; border-radius: 999px; background: var(--status-good); transition: width .3s var(--ease-out), background-color .25s; }
+
+/* ===== TEAM ===== */
+.cards4 { display: grid; gap: 20px; margin-top: 40px; }
+.team-card { display: flex; flex-direction: column; height: 100%; min-height: 280px; overflow: hidden; border-radius: 26px; padding: 24px; }
+.team-card h3 { margin-top: 22px; font-size: 1.25rem; line-height: 1.22; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; }
+.team-card .where { margin-top: 8px; font-size: 14px; line-height: 1.35; color: var(--ink-3); }
+.team-card .foot { margin-top: auto; padding-top: 22px; }
+.team-card button { display: inline-flex; align-items: center; gap: 10px; text-align: left; font-size: 14px; font-weight: 600; color: var(--accent-ink); }
+.team-card button::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.team-card button:focus-visible { outline: none; }
+.team-card button i { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); }
+.team-bio { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: flex-end; border-radius: inherit; padding: 22px; color: #fff; pointer-events: none; background: linear-gradient(165deg, var(--accent-fill), color-mix(in srgb, var(--accent-fill) 72%, #000)); opacity: 0; transform: translateY(14%); transition: opacity .35s ease, transform .55s var(--spring); }
+.team-bio small { font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+.team-bio p { margin-top: 8px; font-size: 14.5px; line-height: 1.5; font-weight: 500; }
+.team-card[data-open="true"] .team-bio, .team-card:has(:focus-visible) .team-bio { opacity: 1; transform: none; }
+@media (hover: hover) { .team-card:hover .team-bio { opacity: 1; transform: none; } }
+@media (min-width: 640px) { .cards4 { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .cards4 { grid-template-columns: repeat(4, 1fr); } }
+
+/* ===== AWARDS ===== */
+.award-card { display: flex; flex-direction: column; gap: 16px; }
+.award-thumb-btn { position: relative; display: block; width: 100%; border-radius: 18px; overflow: hidden; border: 1px solid var(--glass-border); background: var(--glass-strong); padding: 8px; text-align: left; }
+.award-thumb-btn img { width: 100%; max-height: 220px; object-fit: contain; display: block; border-radius: 12px; cursor: zoom-in; }
+.award-fallback { display: none; padding: 24px 16px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.award-zoom-hint { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12.5px; font-weight: 600; color: var(--accent-ink); }
+.award-card h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -.02em; }
+.award-card p { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+
+/* ===== COMPACT CONNECT STRIP (NO FORM / NO BACKEND) ===== */
+.connect-card { text-align: center; border-radius: 32px; padding: 40px 24px; }
+.connect-card h2 { margin-top: 10px; font-size: clamp(1.9rem, 4.5vw, 3rem); line-height: 1.08; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
+.connect-card .lead { margin: 14px auto 0; max-width: 38rem; font-size: 17px; }
+.connect-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+.copy-status { margin-top: 14px; min-height: 20px; font-size: 13.5px; font-weight: 600; color: var(--accent-ink); }
+.footer { padding: 12px 20px 104px; text-align: center; font-size: 13px; color: var(--ink-3); }
+@media (min-width: 768px) { .connect-card { padding: 52px 40px; } .footer { padding-bottom: 40px; } }
+
+/* ===== BOTTOM SHEET (case studies, playbooks, career timeline) ===== */
+html.is-locked { overflow: hidden; }
+html.is-locked body { padding-right: var(--sbw, 0px); }
+html.is-locked .nav-top { right: var(--sbw, 0px); }
+.sheet-root { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center; }
+.sheet-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .3s; }
+.sheet { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 820px; max-height: 90vh; max-height: 90dvh; border-radius: 28px 28px 0 0; outline: none; background: var(--sheet); border: 1px solid var(--glass-border); border-bottom: 0; box-shadow: 0 -20px 60px -10px rgba(0,0,0,.35); -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%); transform: translateY(100%); transition: transform .5s var(--ease-out); }
+.sheet-root.open .sheet-backdrop { opacity: 1; }
+.sheet-root.open .sheet { transform: none; }
+.sheet.dragging { transition: none; }
+.sheet-handle { display: flex; flex: none; justify-content: center; padding: 12px 0 4px; cursor: grab; touch-action: none; }
+.sheet-handle i { width: 40px; height: 5px; border-radius: 5px; background: var(--ink-3); opacity: .5; }
+.sheet-head { display: flex; flex: none; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 12px 24px 16px; }
+.sheet-head h2 { margin-top: 4px; font-size: 1.65rem; line-height: 1.12; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
+.sheet-close { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--track); transition: transform .4s var(--spring); }
+.sheet-close:hover { transform: scale(1.08); }
+.sheet-close:focus-visible { border-radius: 50%; }
+.sheet-body { overflow-y: auto; overscroll-behavior: contain; padding: 4px 24px max(32px, env(safe-area-inset-bottom)); }
+.sheet-body .meta { font-size: 15px; color: var(--ink-3); }
+.sheet-body .tags { margin-top: 14px; }
+.sheet-body .kicker { margin-top: 28px; }
+.sheet-body .text { margin-top: 10px; line-height: 1.6; color: var(--ink-2); }
+.checks { display: grid; gap: 12px; margin-top: 12px; }
+.checks li { display: flex; align-items: flex-start; gap: 12px; line-height: 1.6; }
+.checks i { display: grid; place-items: center; flex: none; width: 24px; height: 24px; margin-top: 3px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-ink); }
+.outcome { margin-top: 28px; border-radius: 22px; padding: 20px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.outcome .kicker { margin-top: 0; color: var(--accent-ink); }
+.outcome p { margin-top: 8px; line-height: 1.6; font-weight: 500; }
+
+/* Playbook Grids inside Bottom Sheet */
+.sheet-stages { display: grid; gap: 14px; margin-top: 20px; }
+@media (min-width: 640px) { .sheet-stages { grid-template-columns: 1fr 1fr; } }
+.sheet-stage { border-radius: 20px; padding: 18px; background: var(--glass-strong); border: 1px solid var(--glass-border); }
+.sheet-stage small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); }
+.sheet-stage h4 { margin-top: 6px; font-size: 1.05rem; font-weight: 700; }
+.sheet-stage p { margin-top: 8px; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+.sheet-briefs { display: grid; gap: 16px; margin-top: 20px; }
+.sheet-brief { border-radius: 20px; padding: 20px; background: var(--glass-strong); border: 1px solid var(--glass-border); }
+.sheet-brief h4 { font-size: 13px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-ink); }
+.sheet-brief ul { display: grid; gap: 10px; margin-top: 12px; padding-left: 18px; list-style: disc; font-size: 14.5px; line-height: 1.58; color: var(--ink-2); }
+.sheet-brief li::marker { color: var(--accent); }
+.sheet-brief strong { color: var(--ink); }
+
+/* Career Timeline inside Bottom Sheet */
+.timeline { display: grid; gap: 28px; margin: 20px 0 0 6px; padding-left: 24px; border-left: 2px solid var(--hairline); }
+.timeline > li { position: relative; }
+.timeline > li::before { content: ""; position: absolute; top: 7px; left: -32px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+.timeline h4 { font-size: 1.15rem; line-height: 1.35; font-weight: 700; letter-spacing: -.02em; }
+.timeline .sub { margin-top: 2px; font-size: 14px; color: var(--ink-3); }
+.roles { display: grid; gap: 4px; margin-top: 10px; }
+.roles li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; font-size: 15px; font-weight: 600; }
+.roles span { font-size: 13.5px; font-weight: 400; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.points { display: grid; gap: 6px; margin-top: 10px; padding-left: 20px; list-style: disc; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+.points li::marker { color: var(--accent); }
+.facts { display: grid; gap: 28px; margin-top: 36px; }
+.facts .kicker { margin-top: 0; }
+.facts ul { display: grid; gap: 14px; margin-top: 14px; }
+.facts b { display: block; font-size: 15px; line-height: 1.35; font-weight: 600; }
+.facts span { display: block; margin-top: 2px; font-size: 13.5px; color: var(--ink-3); }
+@media (min-width: 640px) { .sheet-head, .sheet-body { padding-left: 36px; padding-right: 36px; } .sheet-head h2 { font-size: 2rem; } .outcome { padding: 24px; } .facts { grid-template-columns: 1fr 1fr; } }
+
+/* ===== AWARD LIGHTBOX MODAL ===== */
+.modal { position: fixed; inset: 0; z-index: 180; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(0,0,0,.78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.modal.open { display: flex; }
+.modal img { max-width: min(900px, 94vw); max-height: 86vh; border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.modal-close { position: absolute; top: 18px; right: 20px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.16); color: #fff; font-size: 22px; }
+
+/* ===== CUSTOM CURSOR (mouse/trackpad only) ===== */
+.cursor-ring, .cursor-dot { position: fixed; top: 0; left: 0; z-index: 300; border-radius: 50%; pointer-events: none; opacity: 0; }
+.cursor-ring { width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); box-shadow: 0 0 22px -4px var(--accent-glow); }
+.cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--accent); transition: opacity .15s; }
+
+/* ===== THEME FADE + REDUCED MOTION ===== */
+.theme-anim, .theme-anim *, .theme-anim *::before, .theme-anim *::after { transition: background-color .45s ease, border-color .45s ease, color .45s ease, fill .45s ease, stroke .45s ease !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 </style>
+
+<!-- Sets light or dark theme before paint (no flash) -->
+<script>
+(function () {
+  var root = document.documentElement, saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.className = 'motion';
+})();
+</script>
 </head>
 
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-<!-- Uniform Fixed Moving Background Canvas (stays active across all sections while scrolling) -->
-<canvas id="ambient-bg" aria-hidden="true"></canvas>
+<div id="page">
+  <header class="nav-top"><nav class="nav-pill glass" id="nav" aria-label="Main"></nav></header>
+  <nav class="tabbar glass" id="tabbar" aria-label="Sections"></nav>
 
-<nav>
-  <div class="container nav">
-    <a class="brand" href="#home" aria-label="Satish Sutar">
-      <span class="brand-letter" style="animation-delay:0.00s">S</span><span class="brand-letter" style="animation-delay:0.05s">A</span><span class="brand-letter" style="animation-delay:0.10s">T</span><span class="brand-letter" style="animation-delay:0.15s">I</span><span class="brand-letter" style="animation-delay:0.20s">S</span><span class="brand-letter" style="animation-delay:0.25s">H</span><span class="brand-space"></span><span class="brand-letter" style="animation-delay:0.32s">S</span><span class="brand-letter" style="animation-delay:0.37s">U</span><span class="brand-letter" style="animation-delay:0.42s">T</span><span class="brand-letter" style="animation-delay:0.47s">A</span><span class="brand-letter" style="animation-delay:0.52s">R</span><span class="brand-dot">.</span>
-    </a>
+  <main id="main" tabindex="-1">
+    <section class="hero wrap" id="top" tabindex="-1" aria-labelledby="hero-name"></section>
+    <section class="sec wrap" id="skills" tabindex="-1" aria-labelledby="skills-h"></section>
+    <section class="sec wrap" id="projects" tabindex="-1" aria-labelledby="projects-h"></section>
+    <section class="sec wrap" id="lab" tabindex="-1" aria-labelledby="lab-h"></section>
+    <section class="sec wrap" id="team" tabindex="-1" aria-labelledby="team-h"></section>
+    <section class="sec wrap" id="awards" tabindex="-1" aria-labelledby="awards-h"></section>
+    <section class="sec wrap" id="connect" tabindex="-1" aria-labelledby="connect-h"></section>
+  </main>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-      <svg class="ico" id="menuIconOpen" viewBox="0 0 24 24"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
-      <svg class="ico" id="menuIconClose" style="display:none" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-    </button>
-
-    <div class="links" id="navLinks">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#approach">Principles</a>
-      <a href="#cases">Case Studies</a>
-      <a href="#lab">CS Lab</a>
-      <a href="#credentials">Credentials</a>
-      <a href="#awards">Awards</a>
-      <a class="nav-cta" href="#contact">Let's Connect</a>
-    </div>
-  </div>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-</nav>
-
-<header id="home">
-  <div class="container hero-grid">
-    <div class="reveal">
-      <div class="status-pill"><span class="status-dot"></span>AI-Focused B2B SaaS Customer Success &middot; Bengaluru</div>
-      <h1>Different industries.<br>One constant:<br><em>the customer.</em></h1>
-      <p class="hero-role">AI-Focused B2B SaaS Customer Success Professional</p>
-      <p class="hero-lead">Protecting US$1M+ in monthly international payment volume, resolving high-stakes risk friction, and pairing AI-assisted workflows with cloud fluency to drive measurable retention and B2B customer outcomes.</p>
-
-      <div class="hero-domains">Industries &amp; Domains</div>
-      <div class="domain-list">
-        <span class="domain-chip">
-          <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
-          Fintech &amp; Payments
-        </span>
-        <span class="domain-chip">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
-          AI-Enabled CS Workflows
-        </span>
-        <span class="domain-chip">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M17.5 19H7a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17.3 9.5 3.5 3.5 0 0 1 17.5 19z"></path></svg>
-          Cloud (AWS)
-        </span>
-        <span class="domain-chip">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><circle cx="12" cy="12" r="2"></circle><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"></path></svg>
-          B2B Telecom
-        </span>
-        <span class="domain-chip">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
-          Digital Commerce
-        </span>
-      </div>
-
-      <div class="actions">
-        <!-- Single dedicated place to download resume PDF (upload file as resume.pdf in same GitHub folder) -->
-        <a class="btn primary" href="./resume.pdf" download="Satish_Sutar_Resume.pdf">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          Download Resume PDF
-        </a>
-        <a class="btn" href="#lab">
-          Explore CS Playbooks &amp; Lab
-          <svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </a>
-      </div>
-    </div>
-
-    <div class="reveal">
-      <div class="portrait-frame">
-        <!-- Exact original uncropped photo -->
-        <img class="portrait" src="./portrait.jpeg" alt="Satish Sutar — professional portrait" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-        <div class="portrait-fallback">Upload your original photo as <strong>portrait.jpeg</strong> in the same folder as <code>index.html</code> to display it here uncropped.</div>
-      </div>
-    </div>
-  </div>
-</header>
-
-<div class="metrics-wrap">
-  <div class="container">
-    <div class="metrics reveal">
-      <div class="metric">
-        <strong>9+ Years</strong>
-        <span>Customer operations, payments risk &amp; cloud delivery</span>
-      </div>
-      <div class="metric">
-        <strong>US$1M+</strong>
-        <span>Monthly transaction volume supported through High-Value Send (HVS) customer protection</span>
-      </div>
-      <div class="metric">
-        <strong>91&ndash;93%</strong>
-        <span>Reported portfolio retention metric*</span>
-      </div>
-    </div>
-    <p class="metric-footnote">*Reported retention range across a high-value, compliance-sensitive fintech payments portfolio.</p>
-  </div>
+  <footer class="footer" id="footer"></footer>
 </div>
 
-<section id="about">
-  <div class="container">
-    <div class="about-grid">
-      <div class="heading reveal" style="margin-bottom:0">
-        <div class="eyebrow">Why This Background Matters</div>
-        <h2>Built for <em>high-stakes, AI-era</em> B2B SaaS.</h2>
-      </div>
-      <div class="reveal">
-        <p style="margin-top:0">Most customer conversations are easy when everything runs smoothly. The real test of Customer Success happens when a critical workflow pauses—a flagged high-value transfer, a complex business migration, or a product constraint that puts continuity at risk.</p>
-        <p>As an <strong>AI-focused B2B SaaS Customer Success professional</strong> with nine years across cross-border payments, AWS cloud, B2B telecom, and digital commerce, I bridge the gap between complex operations and executive clarity. I use AI tools to synthesize account signals, sharpen QBR prep, and surface recurring friction patterns faster—helping Fintech, Payments, RegTech, and product-led SaaS teams in Bengaluru protect retention and scale adoption.</p>
-
-        <div class="about-pillars">
-          <div class="about-pillar">
-            <strong>High-Stakes Friction Handling</strong>
-            <span>Keeping SMB and stakeholder trust intact when compliance reviews or risk blocks pause US$1M+/month in customer money movement.</span>
-          </div>
-          <div class="about-pillar">
-            <strong>AI-Enabled CS Execution</strong>
-            <span>Leveraging AI workflows to distill qualitative customer feedback, accelerate meeting briefs, and spot early churn patterns at scale.</span>
-          </div>
-          <div class="about-pillar">
-            <strong>Business-First Cloud Fluency</strong>
-            <span>AWS architecture background and an MBA in IT—translating product capabilities and constraints into clear commercial decisions.</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="dark-section journey-dark" id="experience">
-  <div class="container">
-    <div class="heading reveal">
-      <div class="eyebrow">Experience &amp; Impact</div>
-      <h2>Proven execution across <em>high-trust environments.</em></h2>
-      <p class="muted">Reverse-chronological record of high-value customer protection, cloud advisory, technical validation, and B2B service transitions.</p>
-    </div>
-
-    <div class="exp-stack">
-
-      <article class="exp-card reveal">
-        <div class="exp-top">
-          <span class="exp-date">January 2024 &ndash; Present</span>
-          <span class="exp-domain">Fintech &amp; Global Payments</span>
-        </div>
-        <h3>
-          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
-          Full Potential Solutions (FPS) &middot; Remitly Client
-        </h3>
-        <div class="sub-roles">
-          <div class="sub-role">
-            <strong>Customer Protection Associate &mdash; High Value Send (HVS) Team (June 2026 &ndash; Present)</strong>
-            <p>Partnering with 20&ndash;30 high-value SMB customers daily in an international payments environment—protecting US$1M+ in monthly transaction volume, resolving risk-triggered escalations with Compliance and internal teams, and maintaining relationship continuity.</p>
-          </div>
-          <div class="sub-role">
-            <strong>Customer Protection Associate (February 2025 &ndash; May 2026)</strong>
-            <p>Executed KYC/AML risk investigations and customer protection workflows, balancing compliance rigour with fast turnaround and clear customer communication.</p>
-          </div>
-          <div class="sub-role">
-            <strong>Customer Experience Associate (January 2024 &ndash; January 2025)</strong>
-            <p>Supported global fintech customers across payment journeys, resolving operational blockers and strengthening account confidence.</p>
-          </div>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">High-Value Account Protection</span>
-          <span class="skill-tag">Risk &amp; Escalation Management</span>
-          <span class="skill-tag">KYC / AML Context</span>
-          <span class="skill-tag">Cross-Functional Coordination</span>
-          <span class="skill-tag">Retention Continuity</span>
-        </div>
-      </article>
-
-      <article class="exp-card reveal">
-        <div class="exp-top">
-          <span class="exp-date">June 2023 &ndash; December 2023</span>
-          <span class="exp-domain">Cloud &amp; Technology Advisory</span>
-        </div>
-        <h3>
-          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></span>
-          Freelance Cloud &amp; Technology Advisor
-        </h3>
-        <p>Advised small business owners evaluating cloud adoption—translating AWS infrastructure concepts, cost trade-offs, and deployment workflows into clear business-outcome decisions.</p>
-        <div class="skill-tags">
-          <span class="skill-tag">Consultative Advisory</span>
-          <span class="skill-tag">Technology-to-Business Translation</span>
-          <span class="skill-tag">Solution Scoping</span>
-        </div>
-      </article>
-
-      <article class="exp-card reveal">
-        <div class="exp-top">
-          <span class="exp-date">February 2022 &ndash; November 2022</span>
-          <span class="exp-domain">Enterprise Cloud</span>
-        </div>
-        <h3>
-          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M17.5 19H7a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17.3 9.5 3.5 3.5 0 0 1 17.5 19z"></path></svg></span>
-          vTech Solution Inc. &middot; AWS Cloud Engineer
-        </h3>
-        <p>Delivered cloud demonstrations, proofs of concept (PoCs), technical validation, and business-oriented stakeholder communication—mapping customer operational goals directly to AWS capabilities.</p>
-        <div class="skill-tags">
-          <span class="skill-tag">AWS Cloud Solutions</span>
-          <span class="skill-tag">Proof of Concept (PoC)</span>
-          <span class="skill-tag">Technical Validation</span>
-          <span class="skill-tag">Stakeholder Communication</span>
-        </div>
-      </article>
-
-      <article class="exp-card reveal">
-        <div class="exp-top">
-          <span class="exp-date">September 2019 &ndash; June 2021</span>
-          <span class="exp-domain">Digital Commerce</span>
-        </div>
-        <h3>
-          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg></span>
-          Capita &middot; Digital Commerce &amp; CX Operations (Next PLC)
-        </h3>
-        <p>Owned product content audits, catalogue quality governance, and accuracy reviews for Next PLC—catching data discrepancies early and driving correction workflows that protected conversion and online customer trust.</p>
-        <div class="skill-tags">
-          <span class="skill-tag">Digital CX Operations</span>
-          <span class="skill-tag">Content Governance</span>
-          <span class="skill-tag">Quality Assurance</span>
-        </div>
-      </article>
-
-      <article class="exp-card reveal">
-        <div class="exp-top">
-          <span class="exp-date">June 2015 &ndash; October 2018</span>
-          <span class="exp-domain">B2B Telecom Operations</span>
-        </div>
-        <h3>
-          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><circle cx="12" cy="12" r="2"></circle><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"></path></svg></span>
-          Tata Consultancy Services (TCS) &middot; B2B Telecom &amp; Case Management
-        </h3>
-        <p>Guided 1,300+ SMB business customers annually through ADSL-to-NBN service migrations—setting clear milestones, resolving third-party installation dependencies, and maintaining commercial continuity during cutovers.</p>
-        <div class="skill-tags">
-          <span class="skill-tag">High-Volume B2B Onboarding</span>
-          <span class="skill-tag">Change Management</span>
-          <span class="skill-tag">Expectation Management</span>
-          <span class="skill-tag">Siebel CRM</span>
-        </div>
-      </article>
-
-    </div>
-
-    <details class="foundation-details reveal">
-      <summary>
-        <span>View Early Career, Cloud Upskilling &amp; Academic Foundation (2011 &ndash; 2022)</span>
-        <svg class="ico chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
-      </summary>
-      <div class="foundation-list">
-        <div class="foundation-item">
-          <div class="exp-date">2021 &ndash; January 2022</div>
-          <h4>AWS Solutions Architect &ndash; Associate (SAA-C02)</h4>
-          <p>Cleared the AWS Solutions Architect Associate examination in January 2022.</p>
-        </div>
-        <div class="foundation-item">
-          <div class="exp-date">Late 2018 &ndash; 2019</div>
-          <h4>Cloud Computing Training &middot; Radical Technologies</h4>
-          <p>Completed full-time technical training focused on Linux administration and AWS cloud architecture.</p>
-        </div>
-        <div class="foundation-item">
-          <div class="exp-date">June 2014 &ndash; December 2014</div>
-          <h4>XDBS Corporation &middot; Demand Generation Executive</h4>
-          <p>Executed B2B prospect research and data mining, maintained prospect repositories, and supported demand generation campaigns.</p>
-        </div>
-        <div class="foundation-item">
-          <div class="exp-date">2012 &ndash; 2014</div>
-          <h4>MBA &middot; Information Technology (University of Pune)</h4>
-          <p>Full-time MBA in Information Technology, graduating with First Class honours and ranking among the top 10 students in the class.</p>
-        </div>
-        <div class="foundation-item">
-          <div class="exp-date">January 2011 &ndash; December 2011</div>
-          <h4>EXL Service &middot; Customer Care Executive</h4>
-          <p>Built an early foundation in customer communication, service delivery, and structured interaction handling.</p>
-        </div>
-      </div>
-    </details>
-
-  </div>
-</section>
-
-<section id="approach">
-  <div class="container">
-    <div class="heading reveal">
-      <div class="eyebrow">Operating Principles</div>
-      <h2>How I protect trust and drive <em>predictable outcomes.</em></h2>
-      <p>Four practical habits shaped by high-stakes payments operations, cloud validation, AI-assisted analysis, and large-scale B2B transitions.</p>
-    </div>
-
-    <div class="principles-grid">
-      <article class="principle-card reveal">
-        <span class="principle-num">Principle 01</span>
-        <h3>Treat operational friction as a retention moment, not a policy ticket.</h3>
-        <p>When a compliance review, risk block, or deployment delay pauses a customer's workflow, silence destroys trust faster than the blocker itself. Proactive context and clear next steps turn tense escalations into long-term loyalty.</p>
-        <div class="principle-proof">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-          Applied daily across 20&ndash;30 high-value SMB payment relationships
-        </div>
-      </article>
-
-      <article class="principle-card reveal">
-        <span class="principle-num">Principle 02</span>
-        <h3>Measure turnaround speed from blocker to resolution.</h3>
-        <p>In high-value accounts, every hour a customer stays stuck compounds churn risk. Owning internal handoffs across Risk, Compliance, Ops, and Product teams eliminates dead time and accelerates time-to-value.</p>
-        <div class="principle-proof">
-          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-          Protecting US$1M+ in monthly transaction velocity
-        </div>
-      </article>
-
-      <article class="principle-card reveal">
-        <span class="principle-num">Principle 03</span>
-        <h3>Translate technical and policy constraints into commercial clarity.</h3>
-        <p>Business buyers rarely care about backend rules or architecture diagrams—they care about uptime, risk exposure, and ROI. Framing system reality in plain commercial trade-offs prevents misalignment before stakeholders escalate.</p>
-        <div class="principle-proof">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M17.5 19H7a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17.3 9.5 3.5 3.5 0 0 1 17.5 19z"></path></svg>
-          Grounded in AWS PoCs, SMB cloud advisory &amp; IT MBA training
-        </div>
-      </article>
-
-      <article class="principle-card reveal">
-        <span class="principle-num">Principle 04</span>
-        <h3>Use AI-assisted synthesis to feed recurring friction back to Product.</h3>
-        <p>Resolving the same false-positive block or onboarding gap ten times is reactive support. Structuring recurring customer signals with AI-enabled analysis into crisp Product briefs is what scales modern Customer Success.</p>
-        <div class="principle-proof">
-          <svg class="ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-          Spanning fintech risk patterns, B2B cutovers &amp; VoC clustering
-        </div>
-      </article>
-    </div>
-
-    <div class="philosophy reveal">
-      <h3>MY CUSTOMER SUCCESS PHILOSOPHY</h3>
-      <p class="philosophy-lead">Understand the problem. Connect the solution. Create the outcome.</p>
-      <div class="philosophy-steps">
-        <span class="philosophy-step">Customer Need</span>
-        <span class="philosophy-arrow">&rarr;</span>
-        <span class="philosophy-step">Business Problem</span>
-        <span class="philosophy-arrow">&rarr;</span>
-        <span class="philosophy-step">Right Product &amp; Adoption</span>
-        <span class="philosophy-arrow">&rarr;</span>
-        <span class="philosophy-step">Realised Value</span>
-        <span class="philosophy-arrow">&rarr;</span>
-        <span class="philosophy-step">Business Outcome</span>
-      </div>
-      <p class="philosophy-note">Customer Success is not simply about helping customers use a product. It is about helping them achieve what they bought the product to accomplish.</p>
-    </div>
-  </div>
-</section>
-
-<section id="cases">
-  <div class="container">
-    <div class="heading reveal">
-      <div class="eyebrow">Stories Behind the Outcomes</div>
-      <h2>How I approach <em>customer problems.</em></h2>
-      <p class="muted">Cross-industry examples across Fintech, B2B Telecom, Cloud, and Digital Commerce showing Customer Success execution in practice.</p>
-    </div>
-
-    <div class="grid">
-      <article class="card case-card reveal">
-        <h3>
-          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
-          01 &middot; Customer Retention &amp; Risk Prevention
-        </h3>
-        <div class="case-meta">
-          <span class="tag">Fintech &middot; High-Value SMB</span>
-          <span class="tag impact">20&ndash;30 HVS Accounts/Day &middot; 91&ndash;93% Retention</span>
-        </div>
-        <h4>The Customer Problem</h4>
-        <p>High-value business customers depend on timely international transfers. Delays, transaction holds, changing requirements, or unresolved friction can weaken confidence and put the relationship at risk.</p>
-        <h4>My Approach</h4>
-        <ul>
-          <li>Managed relationships with 20&ndash;30 high-value SMB customers daily.</li>
-          <li>Investigated the business context behind customer concerns rather than treating each interaction as an isolated ticket.</li>
-          <li>Coordinated with Risk, Compliance, and internal teams to move flagged transactions towards timely resolution.</li>
-          <li>Maintained proactive communication and clear expectations throughout the resolution cycle.</li>
-        </ul>
-        <h4>Business Relevance</h4>
-        <p>Contributed to customer confidence and relationship continuity in a compliance-sensitive environment, supporting a portfolio with reported retention levels of approximately 91&ndash;93%.</p>
-        <h4>Customer Success Capabilities</h4>
-        <p>Relationship management, risk identification, expectation management, and retention-focused engagement.</p>
-      </article>
-
-      <article class="card case-card reveal">
-        <h3>
-          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></span>
-          02 &middot; Managing Complex Customer Journeys
-        </h3>
-        <div class="case-meta">
-          <span class="tag">B2B Telecom &middot; ADSL-to-NBN</span>
-          <span class="tag impact">1,300+ SMB Migrations/Yr</span>
-        </div>
-        <h4>The Customer Problem</h4>
-        <p>SMB customers transitioning from legacy ADSL services to NBN needed to navigate a technical infrastructure change without disrupting everyday business connectivity.</p>
-        <h4>My Approach</h4>
-        <ul>
-          <li>Explained the migration roadmap and what each milestone meant for existing operations.</li>
-          <li>Communicated requirements, timelines, and next steps in plain, accessible language.</li>
-          <li>Managed expectations proactively when transitions involved third-party dependencies or delays.</li>
-          <li>Kept business continuity central to every customer conversation.</li>
-        </ul>
-        <h4>Business Relevance</h4>
-        <p>Supported the migration experience across a high-volume SMB portfolio, guiding more than 1,300 customers annually.</p>
-        <h4>Customer Success Capabilities</h4>
-        <p>Onboarding communication, expectation management, change adoption, and complex problem-solving.</p>
-      </article>
-
-      <article class="card case-card reveal">
-        <h3>
-          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M17.5 19H7a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17.3 9.5 3.5 3.5 0 0 1 17.5 19z"></path></svg></span>
-          03 &middot; Translating Technology into Business Value
-        </h3>
-        <div class="case-meta">
-          <span class="tag">Cloud &middot; AWS Solutions</span>
-          <span class="tag impact">Demos &amp; Proofs of Concept</span>
-        </div>
-        <h4>The Customer Problem</h4>
-        <p>Customers evaluating cloud solutions needed to see how technical capabilities mapped to their real business requirements—architecture diagrams alone did not make value clear.</p>
-        <h4>My Approach</h4>
-        <ul>
-          <li>Engaged with business and technical stakeholders to uncover the core problem being solved.</li>
-          <li>Connected relevant AWS capabilities directly to the customer's operational use case.</li>
-          <li>Supported proof-of-concept demonstrations to make the proposed solution tangible.</li>
-          <li>Translated technical trade-offs into practical business implications.</li>
-        </ul>
-        <h4>Business Relevance</h4>
-        <p>Bridged the gap between cloud engineering and buyer understanding, making solution discussions grounded in commercial outcomes.</p>
-        <h4>Customer Success Capabilities</h4>
-        <p>Technology-to-business translation, solution alignment, consultative communication, and value-oriented thinking.</p>
-      </article>
-
-      <article class="card case-card reveal">
-        <h3>
-          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg></span>
-          04 &middot; Protecting CX Through Operational Excellence
-        </h3>
-        <div class="case-meta">
-          <span class="tag">Digital Commerce &middot; Next PLC</span>
-          <span class="tag impact">Catalogue Governance &amp; QA</span>
-        </div>
-        <h4>The Customer Problem</h4>
-        <p>In high-volume digital commerce, inaccurate or inconsistent product data undermines shopper trust, drives avoidable support friction, and creates direct revenue risk.</p>
-        <h4>My Approach</h4>
-        <ul>
-          <li>Executed digital content governance and quality audits supporting Next PLC's online catalogue.</li>
-          <li>Identified product data discrepancies before they impacted live customer journeys.</li>
-          <li>Supported structured correction workflows across operational stakeholders.</li>
-        </ul>
-        <h4>Business Relevance</h4>
-        <p>Strengthened reliability and accuracy across the online shopping journey through disciplined operational execution.</p>
-        <h4>Customer Success Capabilities</h4>
-        <p>Customer experience thinking, root-cause quality discipline, attention to detail, and cross-functional execution.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="dark-section lab-dark" id="lab">
-  <div class="container">
-    <div class="heading reveal">
-      <div class="eyebrow">Customer Success Lab</div>
-      <h2>Practical B2B SaaS playbooks &amp; <em>interactive models.</em></h2>
-      <p class="muted">Real-world CSM deliverables—an at-risk save playbook, an executive QBR structure, and an AI-synthesized Voice-of-Customer product brief—paired with interactive operational calculators.</p>
-    </div>
-
-    <div class="lab-tabs" role="tablist" aria-label="Customer Success Lab views">
-      <button class="lab-tab active" data-panel="panel-deliverables" role="tab" aria-selected="true">CS Work Samples (3)</button>
-      <button class="lab-tab" data-panel="panel-calculators" role="tab" aria-selected="false">Interactive Calculators (4)</button>
-    </div>
-
-    <!-- PANEL 1: REALISTIC B2B SAAS CSM DELIVERABLES (DEFAULT ACTIVE) -->
-    <div class="lab-panel active" id="panel-deliverables">
-      <div class="deliverable-stack">
-
-        <article class="deliverable-card reveal">
-          <div class="deliverable-header">
-            <div>
-              <h3>
-                <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
-                01 &middot; At-Risk Account Save Playbook
-              </h3>
-              <p class="deliverable-sub">Scenario: A high-value B2B Fintech/SaaS account hits a sudden risk hold or critical workflow blocker 60 days before renewal. Objective: Contain churn risk, resolve root cause fast, and reset executive trust.</p>
-            </div>
-            <span class="deliverable-badge">Churn Prevention Playbook</span>
-          </div>
-
-          <div class="stage-grid">
-            <div class="stage-box">
-              <div class="stage-time">Stage 1 &middot; 0&ndash;2 Hours</div>
-              <h4>Triage &amp; Containment</h4>
-              <p>Use AI-assisted account summaries to audit recent tickets, usage, and business impact before calling. Reach out proactively to the primary sponsor with acknowledgment, clear ownership, and an exact next-update timestamp.</p>
-            </div>
-            <div class="stage-box">
-              <div class="stage-time">Stage 2 &middot; 2&ndash;24 Hours</div>
-              <h4>Cross-Functional Mitigation</h4>
-              <p>Coordinate Risk, Compliance, or Product Ops around one crisp problem brief. Track turnaround time from flag to clearance, request only essential verification inputs once, and eliminate internal handoff lag.</p>
-            </div>
-            <div class="stage-box">
-              <div class="stage-time">Stage 3 &middot; Days 2&ndash;5</div>
-              <h4>Executive Trust Reset</h4>
-              <p>Deliver a concise post-incident brief in plain business language: what triggered the hold, what was fixed, and guardrails added so the workflow stays uninterrupted going forward.</p>
-            </div>
-            <div class="stage-box">
-              <div class="stage-time">Stage 4 &middot; Days 6&ndash;14</div>
-              <h4>Systemic Prevention</h4>
-              <p>Log the trigger pattern (e.g., false-positive rule or missing onboarding step) into a shared tracker, tighten account health alerts, and schedule a value check-in ahead of renewal.</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="deliverable-card reveal">
-          <div class="deliverable-header">
-            <div>
-              <h3>
-                <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></span>
-                02 &middot; Executive QBR &amp; Mutual Success Plan
-              </h3>
-              <p class="deliverable-sub">A 30-minute quarterly structure designed for B2B decision-makers—skipping feature walkthroughs in favour of verified outcomes, friction transparency, and shared next-quarter goals.</p>
-            </div>
-            <span class="deliverable-badge">Executive Alignment</span>
-          </div>
-
-          <div class="brief-grid">
-            <div class="brief-box">
-              <h4>1. Realised Value Summary</h4>
-              <ul>
-                <li><strong>Outcome Scorecard:</strong> Compare agreed Day-1 business goals against actual quarterly volume, speed, and SLA performance.</li>
-                <li><strong>ROI Proof:</strong> Translate workflow automation or reduced settlement delays into saved hours and protected revenue.</li>
-                <li><strong>Adoption Depth:</strong> Highlight active teams versus underused workflows that unlock additional value.</li>
-              </ul>
-            </div>
-            <div class="brief-box">
-              <h4>2. Friction &amp; Risk Transparency</h4>
-              <ul>
-                <li><strong>Escalation Review:</strong> Surface resolved blockers honestly alongside turnaround times and permanent fixes applied.</li>
-                <li><strong>Early Warning Signals:</strong> Flag single-threaded stakeholder risk, declining active usage, or upcoming compliance changes.</li>
-                <li><strong>Product Roadmap Alignment:</strong> Share relevant upcoming releases tied directly to the client's open requests.</li>
-              </ul>
-            </div>
-            <div class="brief-box">
-              <h4>3. Next-Quarter Mutual Action Plan</h4>
-              <ul>
-                <li><strong>2&ndash;3 Measurable Targets:</strong> Concrete adoption or expansion milestones with named owners on both sides.</li>
-                <li><strong>Enablement Cadence:</strong> Targeted role-based refreshers for new end-users to prevent usage drop-off.</li>
-                <li><strong>Commercial Checkpoint:</strong> Align renewal timeline, multi-threaded executive sponsors, and expansion triggers 90 days out.</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <article class="deliverable-card reveal">
-          <div class="deliverable-header">
-            <div>
-              <h3>
-                <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
-                03 &middot; AI-Synthesized Voice-of-Customer (VoC) Brief
-              </h3>
-              <p class="deliverable-sub">How I use structured AI clustering on recurring call notes and escalations to hand Product Managers a crisp, evidence-backed brief—eliminating raw ticket noise.</p>
-            </div>
-            <span class="deliverable-badge">AI-Assisted VoC &rarr; Product</span>
-          </div>
-
-          <div class="brief-grid">
-            <div class="brief-box">
-              <h4>Observed Friction Pattern</h4>
-              <ul>
-                <li><strong>Signal Cluster:</strong> High-value SMB accounts repeatedly hit manual review holds on legitimate recurring transfers after profile or limit updates.</li>
-                <li><strong>Customer Impact:</strong> Unplanned settlement delays trigger urgent escalations and erode confidence in platform reliability.</li>
-              </ul>
-            </div>
-            <div class="brief-box">
-              <h4>Quantified Business Case</h4>
-              <ul>
-                <li><strong>Scope:</strong> Track % of flagged high-value accounts resolved as false positives over a 30-day window.</li>
-                <li><strong>Cost of Inaction:</strong> Elevated investigation queue load, slower turnaround SLAs, and avoidable pre-renewal friction.</li>
-              </ul>
-            </div>
-            <div class="brief-box">
-              <h4>Proposed Fix &amp; Success Metric</h4>
-              <ul>
-                <li><strong>Product / UX Suggestion:</strong> Trigger a guided pre-submission document checklist before high-value limit jumps, plus clearer in-app status updates during review.</li>
-                <li><strong>Target KPI:</strong> Reduce false-positive repeat escalations and cut flag-to-approval turnaround time.</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-
-    <!-- PANEL 2: 4 FOCUSED INTERACTIVE CALCULATORS WITH SCENARIO PRESETS -->
-    <div class="lab-panel" id="panel-calculators">
-      <div class="preset-bar">
-        <span class="preset-label">Try a live account scenario:</span>
-        <button class="preset-btn" type="button" data-preset="healthy">Healthy Expansion Account</button>
-        <button class="preset-btn" type="button" data-preset="watch">Needs Proactive Check-In</button>
-        <button class="preset-btn" type="button" data-preset="atrisk">At-Risk Renewal Account</button>
-      </div>
-
-      <div class="grid">
-
-        <article class="card tool">
-          <h3>
-            <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></span>
-            01 &middot; Customer Health Score
-          </h3>
-          <p>Weighted health model combining product usage, stakeholder engagement, and sentiment.</p>
-          <label>Product usage <span class="val" id="uV">70</span></label>
-          <input id="u" type="range" min="0" max="100" value="70">
-          <label>Engagement <span class="val" id="eV">65</span></label>
-          <input id="e" type="range" min="0" max="100" value="65">
-          <label>Sentiment <span class="val" id="sV">80</span></label>
-          <input id="s" type="range" min="0" max="100" value="80">
-          <div class="result">
-            <small>Health score</small><strong id="health">71 / 100</strong>
-            <span id="healthText">Needs proactive check-in</span>
-            <div class="bar"><div class="fill" id="healthBar"></div></div>
-          </div>
-        </article>
-
-        <article class="card tool">
-          <h3>
-            <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
-            02 &middot; Churn Risk Explorer
-          </h3>
-          <p>Prioritize save-play intervention using usage drop, negative sentiment, and renewal risk.</p>
-          <label>Usage decline <span class="val" id="dV">30</span></label>
-          <input id="d" type="range" min="0" max="100" value="30">
-          <label>Negative sentiment <span class="val" id="nV">35</span></label>
-          <input id="n" type="range" min="0" max="100" value="35">
-          <label>Renewal concern <span class="val" id="rV">25</span></label>
-          <input id="r" type="range" min="0" max="100" value="25">
-          <div class="result">
-            <small>Risk index</small><strong id="risk">30 / 100</strong>
-            <span id="riskText">Low risk signals</span>
-            <div class="bar"><div class="fill" id="riskBar"></div></div>
-          </div>
-        </article>
-
-        <article class="card tool">
-          <h3>
-            <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
-            03 &middot; Time-to-Value Calculator
-          </h3>
-          <p>Measure onboarding variance between target and actual days to first business value.</p>
-          <label>Target days to first value</label>
-          <input id="targetDays" type="number" min="1" value="30">
-          <label>Actual days to first value</label>
-          <input id="actualDays" type="number" min="0" value="42">
-          <div class="result">
-            <small>Variance</small><strong id="ttv">12 days slower</strong>
-            <span id="ttvText">Audit onboarding bottlenecks and handoffs.</span>
-          </div>
-        </article>
-
-        <article class="card tool">
-          <h3>
-            <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
-            04 &middot; Customer ROI Calculator
-          </h3>
-          <p>Frame annual business savings against subscription cost for QBR value storytelling.</p>
-          <label>Estimated annual savings (&#8377;)</label>
-          <input id="savings" type="number" min="0" value="500000">
-          <label>Annual product investment (&#8377;)</label>
-          <input id="cost" type="number" min="1" value="200000">
-          <div class="result">
-            <small>Net annual value</small><strong id="net">&#8377;3,00,000</strong>
-            <span id="roiText">Estimated ROI: 150%</span>
-          </div>
-        </article>
-
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section id="credentials">
-  <div class="container">
-    <div class="heading reveal">
-      <div class="eyebrow">Technology, Tools &amp; Credentials</div>
-      <h2>Technology I work with. <em>Capabilities I keep sharpening.</em></h2>
-      <p class="muted">Enterprise CRM workflows, AI-enabled CS productivity, AWS cloud fluency, and structured Customer Success credentials.</p>
-    </div>
-
-    <div class="grid">
-      <article class="card credential-card reveal">
-        <h3>
-          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
-          CRM &amp; Customer Platforms
-        </h3>
-        <p><strong>Internal Client Success Platform (AWS Cloud)</strong> &mdash; FPS (Current)<br>Managing customer profiles, interaction history, transaction visibility, risk workflows, health indicators, alerts, case management, and reporting.</p>
-        <p><strong>Salesforce CRM &amp; Internal CRM</strong> &mdash; FPS<br>Account context tracking, customer communications, and risk-escalation workflows.</p>
-        <p><strong>Siebel CRM</strong> &mdash; TCS<br>High-volume B2B telecom case and migration tracking.</p>
-      </article>
-
-      <article class="card credential-card reveal">
-        <h3>
-          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M17.5 19H7a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17.3 9.5 3.5 3.5 0 0 1 17.5 19z"></path></svg></span>
-          Cloud &amp; Technical Exposure
-        </h3>
-        <div class="pills">
-          <span class="pill">Amazon Web Services (AWS)</span>
-          <span class="pill">Linux</span>
-          <span class="pill">Cloud Demonstrations</span>
-          <span class="pill">Proof-of-Concept Delivery</span>
-        </div>
-        <p>Business-facing cloud fluency focused on connecting product capabilities with customer use cases and translating system trade-offs into clear executive decisions.</p>
-      </article>
-
-      <article class="card credential-card reveal">
-        <h3>
-          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
-          AI Workflows &amp; Prototyping
-        </h3>
-        <div class="pills">
-          <span class="pill">AI-Assisted CS Workflows</span>
-          <span class="pill">Google Apps Script</span>
-          <span class="pill">HTML / CSS / JavaScript</span>
-          <span class="pill">Sheets &amp; Excel</span>
-        </div>
-        <p>Applying AI workflows (Gemini, ChatGPT, Claude) for account brief synthesis, VoC pattern clustering, and QBR preparation—paired with lightweight web and spreadsheet prototypes built for Customer Success visibility.</p>
-      </article>
-
-      <article class="card credential-card reveal">
-        <h3>
-          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span>
-          Certifications &amp; Education
-        </h3>
-        <p><strong>MBA &ndash; Information Technology</strong> &middot; University of Pune (First Class Honours, Top 10).</p>
-        <p><strong>AWS Solutions Architect &ndash; Associate (SAA-C02)</strong> &middot; Cleared January 2022.</p>
-        <p><strong>Gainsight Customer 360 App Essentials</strong> &middot; Health scoring, churn-risk workflows, and lifecycle management.</p>
-        <p><strong>HubSpot Academy &middot; Service Hub</strong> &middot; Service workflows, feedback loops, portals, and reporting.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!--
-  ============================================================================
-  OPTIONAL TESTIMONIALS SECTION — UNCOMMENT WHEN YOU ADD 1–2 REAL QUOTES
-  Paste authentic quotes from a former manager, lead, or LinkedIn recommendation.
-  ============================================================================
-<section id="endorsements" style="background:var(--paper);border-top:1px solid var(--line)">
-  <div class="container">
-    <div class="heading reveal">
-      <div class="eyebrow">Peer &amp; Manager Perspectives</div>
-      <h2>What colleagues say <em>about working with me.</em></h2>
-    </div>
-    <div class="grid">
-      <article class="card reveal">
-        <p style="font-size:15px;color:var(--ink);font-style:italic">"Paste your first real LinkedIn recommendation or manager quote here."</p>
-        <p style="margin-top:14px;margin-bottom:0"><strong>Name</strong> &middot; Role, Company</p>
-      </article>
-      <article class="card reveal">
-        <p style="font-size:15px;color:var(--ink);font-style:italic">"Paste your second real recommendation or stakeholder quote here."</p>
-        <p style="margin-top:14px;margin-bottom:0"><strong>Name</strong> &middot; Role, Company</p>
-      </article>
-    </div>
-  </div>
-</section>
--->
-
-<section id="awards">
-  <div class="container">
-    <div class="heading reveal">
-      <div class="eyebrow">Awards &amp; Recognition</div>
-      <h2>Recognition <em>along the way.</em></h2>
-    </div>
-
-    <div class="grid">
-      <article class="card reveal">
-        <div class="award-wrap">
-          <img class="award" id="awardImg" src="./award.jpg" alt="XDBS Best Initiative Displayed certificate and trophy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-          <div class="award-fallback">Upload your award photo as <strong>award.jpg</strong> in the same folder as <code>index.html</code> to display it here.</div>
-        </div>
-        <h3>
-          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg></span>
-          Best Initiative Displayed Award
-        </h3>
-        <p>XDBS Corporation &middot; Certificate of Appreciation.</p>
-      </article>
-
-      <article class="card reveal">
-        <h3>
-          <span class="card-icon"><svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span>
-          Service &amp; Commitment Award
-        </h3>
-        <p>Tata Consultancy Services (TCS) &middot; Recognition for safeguarding enterprise customer relationships on a Tier-1 Telecom account.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="container">
-    <div class="eyebrow">Let's Connect</div>
-    <h2>Good customer outcomes begin <em>with good conversations.</em></h2>
-    <p>Open to Customer Success Manager and Customer Onboarding roles in product-based B2B SaaS companies in Bengaluru—especially where payments, risk clarity, cloud fluency, and AI-enabled workflows drive retention.</p>
-    <div class="actions" style="justify-content:center">
-      <a class="btn primary" href="mailto:satishsutar@zohomail.in">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-        satishsutar@zohomail.in
-      </a>
-      <button class="btn" type="button" id="copyEmailBtn">
-        <svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-        Copy Email
+<!-- ===== BOTTOM SHEET ===== -->
+<div class="sheet-root" id="sheet-root" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+    <div class="sheet-handle" id="sheet-handle" aria-hidden="true"><i></i></div>
+    <div class="sheet-head">
+      <div><p class="eyebrow" id="sheet-eyebrow"></p><h2 id="sheet-title"></h2></div>
+      <button class="sheet-close" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
-      <a class="btn" href="https://www.linkedin.com/in/satish-sutar/" target="_blank" rel="noopener">
-        Connect on LinkedIn
-        <svg class="ico" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-      </a>
     </div>
-    <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+    <div class="sheet-body" id="sheet-body"></div>
   </div>
-</section>
-
-<footer>
-  <div class="container">&copy; <span id="year"></span> Satish Sutar &middot; AI-Focused B2B SaaS Customer Success</div>
-</footer>
-
-<!-- Award Lightbox Modal -->
-<div class="modal" id="awardModal" role="dialog" aria-modal="true" aria-label="Award certificate preview">
-  <button class="modal-close" id="modalClose" aria-label="Close preview">&times;</button>
-  <img id="modalImg" src="" alt="Award certificate enlarged view">
 </div>
+
+<!-- ===== AWARD CERTIFICATE LIGHTBOX ===== -->
+<div class="modal" id="award-modal" role="dialog" aria-modal="true" aria-label="Award certificate preview">
+  <button class="modal-close" id="award-modal-close" type="button" aria-label="Close preview">&times;</button>
+  <img id="award-modal-img" src="" alt="Best Initiative Displayed certificate enlarged view">
+</div>
+
+<noscript>
+  <div style="max-width:40rem;margin:4rem auto;padding:0 1.5rem">
+    <h1>Satish Sutar</h1>
+    <p>AI-Focused B2B SaaS Customer Success Professional. This page needs JavaScript. Email: connect@satishsutar.in</p>
+  </div>
+</noscript>
 
 <script>
-/* ============================================================================
-   UNIFORM MOVING BACKGROUND EFFECT — SWITCH IN ONE LINE
-   Options:
-     'radar'      -> Subtle pulsing Customer Health Radar Ripples (no connecting lines)
-     'words'      -> Faint drifting CS words ONLY (Adoption, Renewal, Enablement...)
-     'currencies' -> Faint drifting global currency symbols ONLY (₹, $, £, €, ¥)
-     'off'        -> Static clean background
-   ============================================================================ */
-const BG_EFFECT = 'radar';
+/* ==========================================================================
+   ===== CONTENT =====
+   All site copy lives here so updates never touch layout code.
+   ========================================================================== */
+const CONTENT = {
 
-(function initAmbientBackground(){
-  const canvas = document.getElementById('ambient-bg');
-  if(!canvas || BG_EFFECT === 'off') return;
-  const ctx = canvas.getContext('2d');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  site: {
+    firstName: 'Satish',
+    lastName: 'Sutar',
+    monogram: 'SS',
+    location: 'Pune, India',
+    email: 'connect@satishsutar.in',
+    linkedin: 'https://www.linkedin.com/in/satish-sutar/',
+    portrait: './portrait.jpeg',
+    resumeUrl: './resume.pdf',
+    resumeFilename: 'Satish_Sutar_Resume.pdf',
+  },
 
-  function resize(){
-    w = window.innerWidth;
-    h = window.innerHeight;
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  resize();
-  window.addEventListener('resize', resize);
+  nav: [
+    { id: 'top', label: 'Home', icon: 'home', mobile: true },
+    { id: 'skills', label: 'Skills', icon: 'chart', mobile: true },
+    { id: 'projects', label: 'Projects', icon: 'layers', mobile: true },
+    { id: 'lab', label: 'CS Lab', icon: 'spark', mobile: true },
+    { id: 'team', label: 'Team', icon: 'people', mobile: false },
+    { id: 'awards', label: 'Awards', icon: 'award', mobile: false },
+    { id: 'connect', label: 'Connect', icon: 'mail', mobile: true },
+  ],
 
-  const particles = [];
-  const wordsList = ['ADOPTION','RENEWAL','ENABLEMENT','RETENTION','EXPANSION','VALUE','ONBOARDING','OUTCOMES','CSAT','TRUST'];
-  const currencyList = ['\u20B9','$','\u00A3','\u20AC','\u00A5'];
+  hero: {
+    eyebrow: 'AI-Focused B2B SaaS Customer Success Professional',
+    line: "Customer success with a risk reviewer's judgment and a cloud engineer's fluency.",
+    sub: 'Onboarding, Implementation & Customer Protection across Fintech, Cloud, Telecom, and Digital Commerce. 9+ years of customer-facing experience. Based in Pune, India; open to relocation, Bengaluru preferred.',
+    resumeCta: 'Download Resume PDF',
+    secondaryCta: { label: 'Explore CS Lab', target: 'lab' },
+    careerCta: 'Career at a glance',
+    copyEmailCta: 'Copy Email',
+    status: 'Open to B2B SaaS CSM & Associate CSM roles',
+    panel: {
+      title: 'At a glance',
+      rings: [
+        { value: 92, display: '91–93%', label: 'Approval rate', note: 'of the transactions I review' },
+        { value: 90, display: '~90%', label: 'CSAT', note: 'across sensitive financial escalations' },
+      ],
+      counters: [
+        { value: 220, prefix: '~', suffix: '', label: 'Reviews a month', note: 'high-value transactions, $5K minimum' },
+        { value: 9, prefix: '', suffix: '+', label: 'Years', note: 'of customer-facing experience' },
+      ],
+      footnote: 'Figures from my current role at Full Potential Solutions (client: Remitly).',
+      chips: ['Salesforce · Siebel · Jira', 'AWS SAA-C02 · Jan 2022'],
+    },
+  },
 
-  if(BG_EFFECT === 'words' || BG_EFFECT === 'currencies'){
-    const count = BG_EFFECT === 'words' ? 14 : 18;
-    const source = BG_EFFECT === 'words' ? wordsList : currencyList;
-    for(let i = 0; i < count; i++){
-      particles.push({
-        label: source[i % source.length],
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.22,
-        vy: -0.15 - Math.random() * 0.25,
-        size: BG_EFFECT === 'words' ? (11 + Math.random() * 4) : (20 + Math.random() * 18),
-        alpha: 0.09 + Math.random() * 0.08
-      });
-    }
-  }
+  skills: {
+    eyebrow: 'Skills',
+    heading: 'Skills, measured in real work.',
+    intro: 'No self-rated percentages. Every figure below comes from a role I held, and every bar is years of hands-on use.',
+    barMode: 'years',
+    barScaleYears: 6,
+    barsTitle: 'Hands-on experience',
+    barCaption: 'Bars show years of hands-on use.',
+    groups: [
+      {
+        id: 'cs',
+        label: 'Customer Success',
+        rings: [
+          { value: 90, display: '~90%', label: 'CSAT', note: 'Across sensitive financial escalations · Full Potential Solutions' },
+          { value: 95, display: '95%+', label: 'Catalog accuracy', note: 'Team result I was part of · Capita (client: Next Plc)' },
+        ],
+        counters: [
+          { value: 9, prefix: '', suffix: '+', label: 'Years of customer-facing experience', note: 'Onboarding, migrations, escalations, and customer protection' },
+          { value: 10, prefix: '~', suffix: '', label: 'SMB customers guided a day', note: 'End-to-end ADSL to NBN migrations · TCS (client: Telstra)' },
+        ],
+        bars: [
+          { label: 'SMB onboarding & migrations', years: 3.4, where: 'TCS (Telstra)' },
+          { label: 'Customer escalations & communication', years: 3.0, where: 'Full Potential Solutions' },
+          { label: 'Digital & e-commerce content governance', years: 1.7, where: 'Capita (Next Plc)' },
+          { label: 'Stakeholder coordination', years: 5.9, where: 'TCS + Capita + VTech' },
+        ],
+      },
+      {
+        id: 'risk',
+        label: 'Risk & Compliance',
+        rings: [
+          { value: 92, display: '91–93%', label: 'Approval rate', note: 'Share of the transactions I review that I approve · Full Potential Solutions' },
+        ],
+        counters: [
+          { value: 220, prefix: '~', suffix: '', label: 'High-value reviews a month', note: 'Cross-border transactions, about 10 a day' },
+          { value: 5, prefix: '$', suffix: 'K', label: 'Minimum transaction threshold', note: 'The floor for the High Value Send tier. No upper cap.' },
+          { value: 2, prefix: '', suffix: '', label: 'Role progressions', note: 'Into the High Value Send tier' },
+        ],
+        bars: [
+          { label: 'Fraud & transaction risk review', years: 1.8, where: 'Full Potential Solutions' },
+          { label: 'KYC/AML compliance', years: 1.8, where: 'Full Potential Solutions' },
+          { label: 'High-value payment approvals', years: 0.6, where: 'Full Potential Solutions' },
+          { label: 'Chargeback prevention', years: 1.8, where: 'Full Potential Solutions' },
+        ],
+      },
+      {
+        id: 'tools',
+        label: 'Tools & Cloud',
+        rings: [],
+        counters: [],
+        credentialsTitle: 'Credentials & coursework',
+        credentials: [
+          { title: 'AWS Certified Solutions Architect – Associate (SAA-C02)', note: 'Earned January 2022' },
+          { title: 'Customer Success coursework', note: 'Gainsight Customer 360, HubSpot Academy Service Hub' },
+          { title: 'Get Started Quickly with Jira', note: 'Atlassian, 2024' },
+        ],
+        chipsTitle: 'Tools I work with',
+        chips: ['Salesforce CRM', 'Siebel CRM', 'Google Workspace', 'Google Apps Script (AI-assisted workflow automation)', 'Jira', 'MS Excel', 'AWS cloud concepts', 'Agile/Scrum'],
+        bars: [
+          { label: 'Siebel CRM', years: 3.4, where: 'TCS (Telstra)' },
+          { label: 'Salesforce CRM', years: 3.0, where: 'Full Potential Solutions' },
+          { label: 'Google Workspace & AI-assisted Apps Script', years: null, status: 'In daily team use', where: 'Full Potential Solutions' },
+          { label: 'AWS cloud', years: 1.3, where: 'VTech + consulting · SAA-C02 earned Jan 2022' },
+        ],
+      },
+    ],
+  },
 
-  const ripples = [
-    { xRatio: 0.78, yRatio: 0.34, maxR: 340, phase: 0 },
-    { xRatio: 0.78, yRatio: 0.34, maxR: 340, phase: 0.33 },
-    { xRatio: 0.78, yRatio: 0.34, maxR: 340, phase: 0.66 },
-    { xRatio: 0.16, yRatio: 0.76, maxR: 260, phase: 0.15 },
-    { xRatio: 0.16, yRatio: 0.76, maxR: 260, phase: 0.65 }
-  ];
-  const signalDots = Array.from({length: 14}, () => ({
-    x: Math.random(),
-    y: Math.random(),
-    r: 1.5 + Math.random() * 1.8,
-    dx: (Math.random() - 0.5) * 0.00018,
-    dy: (Math.random() - 0.5) * 0.00018,
-    a: 0.16 + Math.random() * 0.14
-  }));
+  projects: {
+    eyebrow: 'Projects',
+    heading: 'Work I can walk you through.',
+    intro: 'Four pieces of work—click any card to open the full context, actions, and outcome.',
+    openLabel: 'Read case study',
+    sections: { context: 'Context', actions: 'What I did', outcome: 'Outcome' },
+    items: [
+      {
+        id: 'high-value-send',
+        icon: 'shield',
+        title: 'High-Value Send reviews',
+        org: 'Full Potential Solutions · client: Remitly',
+        when: 'Current role',
+        tags: ['Risk review', 'KYC/AML', 'Salesforce'],
+        summary: 'Deciding on about 220 high-value cross-border transactions a month, keeping fraud and compliance tight while legitimate senders get a smooth experience.',
+        context: 'High-value cross-border transfers start at a $5K minimum with no upper cap. Each one needs a decision that balances fraud prevention and KYC/AML compliance with a smooth experience for the sender.',
+        actions: [
+          'Review and approve about 220 high-value transactions a month, roughly 10 a day.',
+          "Decline flagged transactions that don't meet fraud or compliance requirements under the SOP, protecting the client from chargebacks.",
+          'Guide customers through compliance and verification holds with clear, empathetic communication.',
+          'Flag recurring verification bottlenecks for legitimate high-value senders to Risk and Compliance teams.',
+        ],
+        outcome: 'A 91–93% approval rate on the transactions I review, about 90% CSAT across sensitive financial escalations, and two role progressions into the High Value Send tier.',
+      },
+      {
+        id: 'workflow-tools',
+        icon: 'spark',
+        title: 'Team workflow tools',
+        org: 'AI-assisted Google Apps Script · Full Potential Solutions',
+        when: 'Current role',
+        tags: ['Google Apps Script', 'Google Workspace', 'AI-assisted'],
+        summary: 'Dashboards, meeting trackers, and automated follow-up logs my team uses every day, built in Google Workspace by prompting AI.',
+        context: 'My team works in Google Workspace. I built a set of small operational tools for dashboards, meeting tracking, and automated follow-up logs by prompting AI to write the Google Apps Script.',
+        actions: [
+          'Built dashboards, meeting trackers, and automated follow-up logs in Google Workspace with AI-assisted Google Apps Script.',
+          'Added role-based access so only authorized team members can modify underlying data.',
+          'Added inline error warnings that trigger immediately when someone enters invalid data.',
+        ],
+        outcome: 'My team uses the tools daily. I have not measured time saved, so I will not put a number on it.',
+      },
+      {
+        id: 'nbn-migrations',
+        icon: 'swap',
+        title: 'ADSL to NBN migrations for small businesses',
+        org: 'Tata Consultancy Services · client: Telstra',
+        when: 'Jun 2015 – Oct 2018',
+        tags: ['Onboarding', 'Migration', 'Siebel CRM'],
+        summary: 'Guiding small and mid-size businesses through end-to-end moves from legacy ADSL to NBN broadband.',
+        context: "Telstra's small and mid-size business customers were moving from legacy ADSL to NBN broadband. Each migration ran end to end and depended on coordinating provisioning timelines without disrupting daily operations.",
+        actions: [
+          'Guided about 10 small and mid-size business customers a day through end-to-end migrations.',
+          'Coordinated provisioning timelines across telecom orders for each migration.',
+          'Tracked case progression and customer expectations in Siebel CRM throughout.',
+        ],
+        outcome: 'Earned the "Service & Commitment Award" over nearly three and a half years of onboarding and migration work.',
+      },
+      {
+        id: 'cloud-pocs',
+        icon: 'cloud',
+        title: 'Cloud proofs of concept (Aviatrix, Avocado & Splunk)',
+        org: 'VTech Solution Inc.',
+        when: 'Feb 2022 – Nov 2022',
+        tags: ['AWS', 'Aviatrix', 'Avocado', 'Splunk'],
+        summary: 'Led the Aviatrix multi-cloud networking PoC as the AWS-side Cloud Engineer, and collaborated on the Avocado and Splunk PoCs as the sole cloud engineer on the team.',
+        context: 'VTech built client-facing cloud proofs of concept spanning AWS, Azure, and on-premise environments. Because I was the only cloud engineer on the PoC team, I was involved in every proof of concept we delivered.',
+        actions: [
+          'Led the Aviatrix multi-cloud networking proof of concept as the AWS-side Cloud Engineer, connecting AWS, Azure, and an on-premise data centre.',
+          'Collaborated on the Avocado and Splunk proofs of concept, owning the AWS cloud setup and integration layer across each engagement.',
+          'Worked closely with the networking team covering the on-premise data centre and one Azure colleague.',
+          'Presented the Aviatrix proof of concept directly to prospective clients.',
+        ],
+        outcome: 'Delivered and presented the proofs of concept to prospective clients. No commercial result was measured on my side, so none is claimed here.',
+      },
+    ],
+  },
 
-  function render(){
-    ctx.clearRect(0, 0, w, h);
+  lab: {
+    eyebrow: 'CS Lab',
+    heading: 'B2B SaaS playbooks & interactive models.',
+    intro: 'How I approach high-stakes retention, executive QBRs, and Voice-of-Customer synthesis—paired with live operational calculators.',
+    playbooks: [
+      {
+        id: 'save-playbook',
+        icon: 'shield',
+        badge: 'Churn Prevention Playbook',
+        title: 'At-Risk Account Save Playbook',
+        summary: 'A 4-stage containment plan for when a high-value B2B account hits a sudden risk hold or critical workflow blocker 60 days before renewal.',
+        tags: ['Escalation Triage', '0–14 Day Plan', 'Executive Reset'],
+        type: 'stages',
+        scenario: 'Scenario: A high-value B2B Fintech/SaaS account hits a sudden risk hold or critical workflow blocker 60 days before renewal. Objective: Contain churn risk, resolve the root cause fast, and reset executive trust.',
+        stages: [
+          { time: 'Stage 1 · 0–2 Hours', title: 'Triage & Containment', text: 'Use AI-assisted account summaries to audit recent tickets, usage, and business impact before calling. Reach out proactively to the primary sponsor with acknowledgment, clear ownership, and an exact next-update timestamp.' },
+          { time: 'Stage 2 · 2–24 Hours', title: 'Cross-Functional Mitigation', text: 'Coordinate Risk, Compliance, or Product Ops around one crisp problem brief. Track turnaround time from flag to clearance, request essential verification inputs once, and eliminate internal handoff lag.' },
+          { time: 'Stage 3 · Days 2–5', title: 'Executive Trust Reset', text: 'Deliver a concise post-incident brief in plain business language: what triggered the hold, what was fixed, and guardrails added so the workflow stays uninterrupted going forward.' },
+          { time: 'Stage 4 · Days 6–14', title: 'Systemic Prevention', text: 'Log the trigger pattern (e.g., false-positive rule or missing onboarding step) into a shared tracker, tighten account health alerts, and schedule a value check-in ahead of renewal.' },
+        ],
+      },
+      {
+        id: 'qbr-plan',
+        icon: 'calendar',
+        badge: 'Executive Alignment',
+        title: 'Executive QBR & Mutual Success Plan',
+        summary: 'A 30-minute quarterly review structure built for B2B decision-makers—skipping feature tours in favour of realised ROI, risk transparency, and shared targets.',
+        tags: ['30-Min QBR', 'ROI Proof', 'Renewal Alignment'],
+        type: 'briefs',
+        scenario: 'A focused quarterly format designed for executive sponsors—anchored on verified outcomes, honest friction tracking, and mutual next-quarter milestones.',
+        blocks: [
+          {
+            heading: '1. Realised Value Summary',
+            items: [
+              '<strong>Outcome Scorecard:</strong> Compare agreed Day-1 business goals against actual quarterly volume, speed, and SLA performance.',
+              '<strong>ROI Proof:</strong> Translate workflow automation or reduced settlement delays into saved hours and protected revenue.',
+              '<strong>Adoption Depth:</strong> Highlight active teams versus underused workflows that unlock additional value.',
+            ],
+          },
+          {
+            heading: '2. Friction & Risk Transparency',
+            items: [
+              '<strong>Escalation Review:</strong> Surface resolved blockers honestly alongside turnaround times and permanent fixes applied.',
+              '<strong>Early Warning Signals:</strong> Flag single-threaded stakeholder risk, declining active usage, or upcoming compliance changes.',
+              '<strong>Product Roadmap Alignment:</strong> Share relevant upcoming releases tied directly to the client\'s open requests.',
+            ],
+          },
+          {
+            heading: '3. Next-Quarter Mutual Action Plan',
+            items: [
+              '<strong>2–3 Measurable Targets:</strong> Concrete adoption or expansion milestones with named owners on both sides.',
+              '<strong>Enablement Cadence:</strong> Targeted role-based refreshers for new end-users to prevent usage drop-off.',
+              '<strong>Commercial Checkpoint:</strong> Align renewal timeline, multi-threaded executive sponsors, and expansion triggers 90 days out.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'voc-brief',
+        icon: 'message',
+        badge: 'AI-Assisted VoC → Product',
+        title: 'AI-Synthesized Voice-of-Customer Brief',
+        summary: 'Turning recurring call notes and escalations into a crisp, evidence-backed Product brief using structured AI clustering—zero raw ticket noise.',
+        tags: ['AI Clustering', 'Product Feedback', 'False-Positive Fix'],
+        type: 'briefs',
+        scenario: 'How recurring operational friction gets synthesized into an actionable Product proposal rather than sitting in fragmented support tickets.',
+        blocks: [
+          {
+            heading: 'Observed Friction Pattern',
+            items: [
+              '<strong>Signal Cluster:</strong> High-value SMB accounts repeatedly hit manual review holds on legitimate recurring transfers after profile or limit updates.',
+              '<strong>Customer Impact:</strong> Unplanned settlement delays trigger urgent escalations and erode confidence in platform reliability.',
+            ],
+          },
+          {
+            heading: 'Quantified Business Case',
+            items: [
+              '<strong>Scope:</strong> Track % of flagged high-value accounts resolved as false positives over a 30-day window.',
+              '<strong>Cost of Inaction:</strong> Elevated investigation queue load, slower turnaround SLAs, and avoidable pre-renewal friction.',
+            ],
+          },
+          {
+            heading: 'Proposed Fix & Success Metric',
+            items: [
+              '<strong>Product / UX Suggestion:</strong> Trigger a guided pre-submission document checklist before high-value limit jumps, plus clearer in-app status updates during review.',
+              '<strong>Target KPI:</strong> Reduce false-positive repeat escalations and cut flag-to-approval turnaround time.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
 
-    if(BG_EFFECT === 'radar'){
-      ripples.forEach(rp => {
-        if(!reducedMotion){
-          rp.phase = (rp.phase + 0.0014) % 1;
-        }
-        const radius = 24 + rp.phase * rp.maxR;
-        const opacity = (1 - rp.phase) * 0.16;
-        ctx.beginPath();
-        ctx.arc(w * rp.xRatio, h * rp.yRatio, radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(189, 149, 80, ${opacity.toFixed(3)})`;
-        ctx.lineWidth = 1.15;
-        ctx.stroke();
-      });
+  team: {
+    eyebrow: 'Team',
+    heading: 'Who I work with.',
+    intro: 'Customer outcomes are a team effort. Hover or tap any card to see how I collaborated with each group.',
+    revealLabel: 'How we worked together',
+    items: [
+      {
+        group: 'Risk & Compliance teams',
+        where: 'Full Potential Solutions · client: Remitly',
+        icon: 'shield',
+        bio: 'I flag recurring verification bottlenecks that hold up legitimate high-value senders, so the teams who own the checks can see where the friction is.',
+      },
+      {
+        group: 'Digital Governance',
+        where: 'Capita · client: Next Plc',
+        icon: 'grid',
+        bio: 'E-Commerce Content Governance & Revenue Protection: Audited and governed product catalog listings and web content for UK retail giant Next Plc, as part of a team that sustained 95%+ catalog accuracy prior to live publication to prevent checkout drop-offs and revenue loss.',
+      },
+      {
+        group: 'Network & cloud engineers',
+        where: 'VTech Solution Inc.',
+        icon: 'cloud',
+        bio: 'As the sole cloud engineer on the PoC team, I was part of every PoC we delivered—leading the Aviatrix multi-cloud PoC on the AWS side and collaborating on the Avocado and Splunk PoCs alongside the networking team and an Azure colleague.',
+      },
+      {
+        group: 'Provisioning teams',
+        where: 'Tata Consultancy Services · client: Telstra',
+        icon: 'swap',
+        bio: 'I coordinated provisioning timelines across telecom orders with them, so small and mid-size businesses could move from ADSL to NBN end to end.',
+      },
+    ],
+  },
 
-      signalDots.forEach(dot => {
-        if(!reducedMotion){
-          dot.x = (dot.x + dot.dx + 1) % 1;
-          dot.y = (dot.y + dot.dy + 1) % 1;
-        }
-        ctx.beginPath();
-        ctx.arc(dot.x * w, dot.y * h, dot.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(189, 149, 80, ${dot.a.toFixed(3)})`;
-        ctx.fill();
-      });
-    } else {
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      particles.forEach(p => {
-        if(!reducedMotion){
-          p.x += p.vx;
-          p.y += p.vy;
-          if(p.y < -40) { p.y = h + 40; p.x = Math.random() * w; }
-          if(p.x < -80) p.x = w + 80;
-          if(p.x > w + 80) p.x = -80;
-        }
-        ctx.font = BG_EFFECT === 'words'
-          ? `600 ${Math.round(p.size)}px 'DM Sans', sans-serif`
-          : `600 ${Math.round(p.size)}px 'Playfair Display', Georgia, serif`;
-        ctx.fillStyle = `rgba(189, 149, 80, ${p.alpha.toFixed(3)})`;
-        ctx.fillText(p.label, p.x, p.y);
-      });
-    }
+  awards: {
+    eyebrow: 'Awards',
+    heading: 'Recognition along the way.',
+    intro: 'Formal recognition for initiative in B2B outreach and sustained commitment on enterprise customer migrations.',
+    items: [
+      {
+        title: 'Best Initiative Displayed Award',
+        org: 'XDBS Corporation · Certificate of Appreciation',
+        detail: 'Recognized for proactive B2B client outreach and ownership during demand generation execution.',
+        image: './award.jpg',
+      },
+      {
+        title: 'Service & Commitment Award',
+        org: 'Tata Consultancy Services (TCS)',
+        detail: 'Recognized for safeguarding enterprise SMB customer relationships across nearly three and a half years of ADSL-to-NBN onboarding and migrations on the Telstra account.',
+        image: '',
+      },
+    ],
+  },
 
-    if(!reducedMotion){
-      requestAnimationFrame(render);
-    }
-  }
-  render();
-})();
+  connect: {
+    eyebrow: "Let's Connect",
+    heading: 'Good customer outcomes begin with good conversations.',
+    intro: 'Open to Customer Success Manager and Associate CSM roles at product-based B2B SaaS companies—based in Pune, open to relocation, Bengaluru preferred.',
+  },
 
-/* ============================================================================
-   NAVIGATION, SCROLL PROGRESS, ACTIVE SPY, MOBILE MENU & COPY EMAIL
-   ============================================================================ */
-const $ = id => document.getElementById(id);
-const num = id => Math.max(0, Number($(id).value) || 0);
-const bar = (id, v, color) => {
-  const el = $(id);
-  el.style.width = Math.max(0, Math.min(100, v)) + '%';
-  if(color) el.style.backgroundColor = color;
+  career: {
+    title: 'Career at a glance',
+    intro: '9+ years of customer-facing experience, most recent first.',
+    experienceTitle: 'Experience',
+    educationTitle: 'Education',
+    credentialsTitle: 'Training & credentials',
+    experience: [
+      {
+        employer: 'Full Potential Solutions', client: 'Client: Remitly', location: 'Pune',
+        roles: [
+          { title: 'Customer Protection Associate – High Value Send', dates: 'Jun 2026 – Present' },
+          { title: 'Customer Protection Associate', dates: 'Mar 2025 – May 2026' },
+          { title: 'Customer Experience Associate', dates: 'Jan 2024 – Feb 2025' },
+        ],
+        points: [
+          'Two role progressions into the High Value Send tier.',
+          'Review and approve about 220 high-value cross-border transactions a month ($5K minimum, no upper cap) at a 91–93% approval rate, balancing fraud prevention and KYC/AML compliance with a smooth sender experience.',
+          'Guide customers through compliance and verification holds; about 90% CSAT across sensitive financial escalations.',
+          'Built AI-assisted Google Apps Script dashboards, meeting trackers, and follow-up logs used daily by the team. CRM: Salesforce.',
+        ],
+      },
+      {
+        employer: 'Independent Consultant', client: '', location: 'Pune',
+        roles: [{ title: 'Cloud & DevOps Consultant', dates: 'Jun 2023 – Dec 2023' }],
+        points: ['Advised a small training business on moving from on-premise to AWS: service selection and a three-tier design.'],
+      },
+      {
+        employer: 'VTech Solution Inc.', client: '', location: 'Pune / Remote',
+        roles: [{ title: 'AWS Cloud Engineer', dates: 'Feb 2022 – Nov 2022' }],
+        points: [
+          'Led the Aviatrix multi-cloud networking proof of concept as the AWS-side Cloud Engineer, working with the networking team and an Azure colleague, and presented it to prospective clients.',
+          'Collaborated on the Avocado and Splunk proofs of concept as the sole cloud engineer on the PoC team.',
+          'Worked with IT delivery leads to recommend AWS solutions for US-based clients.',
+        ],
+      },
+      {
+        employer: 'Capita', client: 'Digital Governance · Client: Next Plc', location: 'Pune',
+        roles: [{ title: 'Associate', dates: 'Sep 2019 – May 2021' }],
+        points: [
+          'E-Commerce Content Governance & Revenue Protection: Audited and governed product catalog listings and web content for UK retail giant Next Plc, as part of a team that sustained 95%+ catalog accuracy prior to live publication to prevent checkout drop-offs and revenue loss.',
+        ],
+      },
+      {
+        employer: 'Tata Consultancy Services (TCS)', client: 'SMB Customer Onboarding & Migration · Client: Telstra', location: 'Pune',
+        roles: [{ title: 'Process Associate', dates: 'Jun 2015 – Oct 2018' }],
+        points: [
+          'Guided about 10 small and mid-size business customers a day through end-to-end migrations from legacy ADSL to NBN broadband, coordinating provisioning timelines.',
+          'Earned the "Service & Commitment Award". CRM: Siebel.',
+        ],
+      },
+      {
+        employer: 'XDBS Corporation', client: '', location: '',
+        roles: [{ title: 'Demand Generation Executive', dates: 'Jun 2014 – Dec 2014' }],
+        points: ['Awarded "Best Initiative Displayed" for B2B client outreach.'],
+      },
+      {
+        employer: 'EXL Service', client: '', location: '',
+        roles: [{ title: 'Customer Service Executive', dates: 'Jan 2011 – Dec 2011' }],
+        points: [],
+      },
+    ],
+    education: [
+      { title: 'MBA, Information Technology (full-time)', note: 'University of Pune · 2014 · First Class Honours' },
+      { title: 'Bachelor of Computer Science', note: 'University of Pune · 2010' },
+    ],
+    credentials: [
+      { title: 'AWS Certified Solutions Architect – Associate (SAA-C02)', note: 'Earned January 2022' },
+      { title: 'Customer Success coursework', note: 'Gainsight Customer 360, HubSpot Academy Service Hub' },
+      { title: 'Get Started Quickly with Jira', note: 'Atlassian · 2024' },
+      { title: 'DevOps training with project work', note: 'Radical Technologies · Dec 2022 – May 2023' },
+      { title: 'AWS Cloud training with project work', note: 'Radical Technologies · Jan – Jun 2019' },
+    ],
+  },
+
+  footer: 'Satish Sutar · Pune, India',
 };
 
-$('year').textContent = new Date().getFullYear();
+/* ===== HELPERS ===== */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const ENTITIES = { '&': '&amp;', '"': '&quot;', "'": '&#39;', '<': '&lt;', '>': '&gt;' };
+const esc = (text) => String(text == null ? '' : text).replace(/[&"'<>]/g, (ch) => ENTITIES[ch]);
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = !REDUCED && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const C = CONTENT;
+const fullName = C.site.firstName + ' ' + C.site.lastName;
 
-const menuToggle = $('menuToggle');
-const navLinks = $('navLinks');
-const iconOpen = $('menuIconOpen');
-const iconClose = $('menuIconClose');
-
-function setMenuState(open){
-  navLinks.classList.toggle('open', open);
-  menuToggle.setAttribute('aria-expanded', String(open));
-  iconOpen.style.display = open ? 'none' : 'block';
-  iconClose.style.display = open ? 'block' : 'none';
-}
-
-menuToggle.addEventListener('click', e => {
-  e.stopPropagation();
-  setMenuState(!navLinks.classList.contains('open'));
-});
-navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenuState(false)));
-document.addEventListener('click', e => {
-  if(navLinks.classList.contains('open') && !navLinks.contains(e.target) && !menuToggle.contains(e.target)){
-    setMenuState(false);
+function makeSpring(stiffness, damping, onUpdate) {
+  const cur = {}, vel = {}, target = {};
+  let frame = 0, last = 0;
+  function step(now) {
+    let left = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    let moving = false;
+    while (left > 0) {
+      const dt = Math.min(left, 0.004);
+      left -= dt;
+      for (const key in target) {
+        vel[key] += (stiffness * (target[key] - cur[key]) - damping * vel[key]) * dt;
+        cur[key] += vel[key] * dt;
+      }
+    }
+    for (const key in target) {
+      if (Math.abs(vel[key]) > 0.02 || Math.abs(target[key] - cur[key]) > 0.02) moving = true;
+      else { cur[key] = target[key]; vel[key] = 0; }
+    }
+    onUpdate(cur);
+    frame = moving ? requestAnimationFrame(step) : 0;
   }
-});
+  return {
+    set(next, jump) {
+      for (const key in next) {
+        if (!(key in cur) || jump) { cur[key] = next[key]; vel[key] = 0; }
+        target[key] = next[key];
+      }
+      if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); }
+    },
+  };
+}
 
-// Scroll Progress & Active Section Highlighting
-const progressEl = $('scrollProgress');
-const spyLinks = [...navLinks.querySelectorAll('a[href^="#"]')];
-const spySections = spyLinks
-  .map(a => document.querySelector(a.getAttribute('href')))
-  .filter(Boolean);
+/* ===== ICONS ===== */
+const ICONS = {
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+  chevron: 'M9 6l6 6-6 6',
+  plus: 'M12 5v14M5 12h14',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  copy: 'M9 9h10v10H9zM5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1',
+  sun: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4',
+  moon: 'M20 14.5A8.5 8.5 0 019.5 4a7 7 0 1010.5 10.5z',
+  shield: 'M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6L12 3zM8.8 12.2l2.3 2.3 4.2-4.4',
+  spark: 'M11 3.5l1.7 4.8a3 3 0 001.9 1.9L19.5 12l-4.9 1.8a3 3 0 00-1.9 1.9L11 20.5l-1.7-4.8a3 3 0 00-1.9-1.9L2.5 12l4.9-1.8a3 3 0 001.9-1.9L11 3.5zM19 3.5v3M17.5 5h3',
+  swap: 'M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4',
+  cloud: 'M7 18.5a4.5 4.5 0 01-.6-8.96A6 6 0 0118 10.5a4 4 0 01-.5 8H7z',
+  grid: 'M4.5 4h5v5.5h-5zM14.5 4h5v5.5h-5zM4.5 14.5h5V20h-5zM14.5 14.5h5V20h-5z',
+  home: 'M4 11l8-7 8 7v8a1.5 1.5 0 01-1.5 1.5H14v-6h-4v6H5.5A1.5 1.5 0 014 19v-8z',
+  chart: 'M5 20V11M12 20V4M19 20v-6',
+  layers: 'M12 3.5l9 4.75-9 4.75-9-4.75 9-4.75zM3 12.75l9 4.75 9-4.75',
+  people: 'M9 5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM2.5 20a6.5 6.5 0 0113 0M16 5.2a3.5 3.5 0 010 6.6M18 14.6a6.5 6.5 0 013.5 5.4',
+  mail: 'M6 5h12a3 3 0 013 3v8a3 3 0 01-3 3H6a3 3 0 01-3-3V8a3 3 0 013-3zM3.5 7.5l8.5 6 8.5-6',
+  linkedin: 'M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zM8 10.5V17M8 7.3v.2M12 17v-3.6a2.4 2.4 0 014.8 0V17M12 10.5V17',
+  clock: 'M12 3.5a8.5 8.5 0 100 17 8.5 8.5 0 000-17zM12 7.5V12l3 2',
+  download: 'M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14',
+  calendar: 'M4 6h16v14H4zM8 3v4M16 3v4M4 10h16',
+  message: 'M21 14a2 2 0 01-2 2H8l-5 4V6a2 2 0 012-2h14a2 2 0 012 2z',
+  pulse: 'M3 12h4l3-7 4 14 3-7h4',
+  alert: 'M12 3L2.5 19.5h19L12 3zM12 9.5v4.5M12 16.5h.01',
+  currency: 'M6 4h12M6 9h12M6 4c4 0 7 2 7 5s-3 5-7 5l8 6',
+  award: 'M12 4a5 5 0 100 10 5 5 0 000-10zM8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5',
+  zoom: 'M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4M11 8v6M8 11h6',
+};
+const icon = (name, size = 20, width = 1.9, cls = '') =>
+  `<svg class="${cls}" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[name] || ''}"/></svg>`;
 
-function updateScrollUI(){
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
-  progressEl.style.width = Math.min(100, Math.max(0, pct)) + '%';
-
-  let currentId = '';
-  const offset = window.scrollY + 130;
-  spySections.forEach(sec => {
-    if(sec.offsetTop <= offset) currentId = sec.id;
-  });
-  spyLinks.forEach(a => {
-    a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+/* ===== RINGS, COUNTERS, BARS ===== */
+let ringCount = 0;
+function ringHTML(ring, delay) {
+  const id = 'ring-grad-' + ringCount++;
+  const length = 342.4;
+  const offset = length * (1 - Math.min(Math.max(ring.value, 0), 100) / 100);
+  return `<div class="ring" role="img" aria-label="${esc(ring.label)}: ${esc(ring.display)}">
+  <svg viewBox="0 0 120 120">
+  <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--mesh-2)"/><stop offset="1" style="stop-color:var(--accent)"/></linearGradient></defs>
+  <g transform="rotate(-90 60 60)">
+  <circle class="ring-track" cx="60" cy="60" r="54.5"/>
+  <circle class="ring-fill" cx="60" cy="60" r="54.5" stroke="url(#${id})" style="--c:${length};--o:${offset.toFixed(1)};--d:${delay}s"/>
+  </g>
+  <text x="60" y="60" text-anchor="middle" dominant-baseline="central" style="font-size:${ring.display.length > 4 ? 21 : 25}px;--d:${delay + 0.15}s">${esc(ring.display)}</text>
+  </svg></div>`;
+}
+function counterHTML(c) {
+  const final = (c.prefix || '') + c.value + (c.suffix || '');
+  const start = REDUCED ? final : (c.prefix || '') + '0' + (c.suffix || '');
+  return `<span class="num" aria-hidden="true" data-count="${c.value}" data-prefix="${esc(c.prefix || '')}" data-suffix="${esc(c.suffix || '')}">${esc(start)}</span><span class="sr-only">${esc(final)}</span>`;
+}
+function barHTML(bar, i) {
+  const S = C.skills;
+  const isStatus = bar.years == null;
+  const fraction = isStatus ? 1 : Math.min(bar.years / S.barScaleYears, 1);
+  const value = isStatus ? bar.status : bar.years.toFixed(1) + ' yrs';
+  return `<li>
+  <div class="bar-row"><span>${esc(bar.label)}</span><span>${isStatus ? '<i class="live-dot" aria-hidden="true"></i>' : ''}${esc(value)}</span></div>
+  <div class="bar-track" aria-hidden="true"><i class="bar-fill${isStatus ? ' live' : ''}" style="width:${Math.max(fraction * 100, 2)}%;--d:${0.12 + i * 0.08}s"></i></div>
+  <p class="note">${esc(bar.where)}</p></li>`;
+}
+function activate(panel) {
+  panel.classList.add('on');
+  if (REDUCED) return;
+  $$('[data-count]', panel).forEach((el) => {
+    const end = Number(el.dataset.count), pre = el.dataset.prefix, suf = el.dataset.suffix, t0 = performance.now();
+    (function tick(now) {
+      const t = Math.min(1, (now - t0) / 1400);
+      el.textContent = pre + Math.round(end * (1 - Math.pow(1 - t, 3))) + suf;
+      if (t !== 1) requestAnimationFrame(tick);
+    })(t0);
   });
 }
-window.addEventListener('scroll', updateScrollUI, { passive: true });
-updateScrollUI();
+const headingHTML = (s, id) => `<header data-reveal>
+  <p class="eyebrow">${esc(s.eyebrow)}</p>
+  <h2 class="h2" id="${id}">${esc(s.heading)}</h2>
+  <p class="lead">${esc(s.intro)}</p></header>`;
 
-// Copy Email Helper
-const copyBtn = $('copyEmailBtn');
-const copyFeedback = $('copyFeedback');
-if(copyBtn){
-  copyBtn.addEventListener('click', async () => {
-    const email = 'satishsutar@zohomail.in';
-    try{
+function moveThumb(seg) {
+  if (!seg) return;
+  const on = $('[aria-selected="true"]', seg), thumb = $('.seg-thumb', seg);
+  if (!on || !thumb) return;
+  thumb.style.width = on.offsetWidth + 'px';
+  thumb.style.transform = `translateX(${on.offsetLeft}px)`;
+}
+
+/* ===== NAV ===== */
+function renderNav() {
+  const links = C.nav.filter((n) => n.id !== 'top').map((n) => `<li><a href="#${n.id}">${esc(n.label)}</a></li>`).join('');
+  $('#nav').innerHTML = `
+  <a class="brand" href="#top"><span class="mono" aria-hidden="true">${esc(C.site.monogram)}</span><span>${esc(fullName)}<span class="sr-only">, back to top</span></span></a>
+  <ul class="nav-links">${links}</ul>
+  <button class="switch" id="theme-switch" type="button" role="switch" aria-label="Dark mode" aria-checked="false"><i>${icon('sun', 15, 2.2, 'sun')}${icon('moon', 15, 2.2, 'moon')}</i></button>`;
+  $('#tabbar').innerHTML = C.nav.filter((n) => n.mobile).map((n) => `<a href="#${n.id}">${icon(n.icon, 21)}<span>${esc(n.label)}</span></a>`).join('');
+}
+
+/* ===== HERO ===== */
+function renderHero() {
+  const H = C.hero, P = H.panel;
+  const tiles = P.rings.map((r, i) => `<li class="tile mid glass-flat">${ringHTML(r, 0.1 + i * 0.14)}<p class="label">${esc(r.label)}</p><p class="note">${esc(r.note)}</p></li>`).join('')
+    + P.counters.map((c) => `<li class="tile glass-flat"><p class="big">${counterHTML(c)}</p><p class="label">${esc(c.label)}</p><p class="note">${esc(c.note)}</p></li>`).join('');
+
+  $('#top').innerHTML = `
+  <div class="hero-top">
+    <div class="hero-copy">
+      <p class="eyebrow">${esc(H.eyebrow)}</p>
+      <h1 class="hero-name" id="hero-name"><span>${esc(C.site.firstName)}</span> <span class="last">${esc(C.site.lastName)}</span></h1>
+      <p class="hero-line">${esc(H.line)}</p>
+      <p class="hero-sub">${esc(H.sub)}</p>
+      <div class="hero-ctas">
+        <span class="magnetic"><a class="btn btn-primary btn-sheen" href="${esc(C.site.resumeUrl)}" download="${esc(C.site.resumeFilename)}">${icon('download', 18, 2.2)}${esc(H.resumeCta)}</a></span>
+        <span class="magnetic"><a class="btn btn-glass" href="#${H.secondaryCta.target}">${esc(H.secondaryCta.label)}${icon('arrow', 18, 2.2, 'arrow')}</a></span>
+      </div>
+      <div class="hero-ctas second">
+        <button class="btn btn-quiet" type="button" id="career-btn" aria-haspopup="dialog">${icon('clock', 17)}${esc(H.careerCta)}</button>
+        <button class="btn btn-quiet" type="button" data-copy-email>${icon('copy', 16)}<span>${esc(H.copyEmailCta)}</span></button>
+      </div>
+    </div>
+
+    <div class="portrait-card glass tilt" data-tilt="5">
+      <img class="portrait-img" src="${esc(C.site.portrait)}" alt="${esc(fullName)} — professional portrait" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <div class="portrait-fallback">Upload <strong>portrait.jpeg</strong> in the same folder as <code>index.html</code> to display your photo uncropped.</div>
+      <p class="portrait-status"><i class="live-dot" aria-hidden="true"></i><span>${esc(H.status)}</span></p>
+    </div>
+  </div>
+
+  <div class="kpi glass" id="kpi">
+    <div class="kpi-head">
+      <p class="kicker">${esc(P.title)}</p>
+      <div class="kpi-chips">${P.chips.map((ch) => `<span class="kpi-chip">${esc(ch)}</span>`).join('')}</div>
+    </div>
+    <ul class="kpi-grid">${tiles}</ul>
+    <p class="note kpi-foot">${esc(P.footnote)}</p>
+  </div>`;
+}
+
+/* ===== SKILLS ===== */
+let skillsSeen = false;
+function renderSkills() {
+  const S = C.skills;
+  const tabs = S.groups.map((g) => `<button type="button" role="tab" id="tab-${g.id}" data-group="${g.id}" aria-controls="skills-panel">${esc(g.label)}</button>`).join('');
+  $('#skills').innerHTML = headingHTML(S, 'skills-h') + `
+  <div class="seg glass-sm" id="seg" role="tablist" aria-label="Skill groups" data-reveal><span class="seg-thumb" aria-hidden="true"></span>${tabs}</div>
+  <div class="dash-panel" id="skills-panel" role="tabpanel" tabindex="0" data-reveal></div>`;
+  showGroup(S.groups[0].id, false);
+}
+function groupHTML(g) {
+  const S = C.skills, rings = g.rings || [], counters = g.counters || [], creds = g.credentials || [], chips = g.chips || [];
+  let top = '';
+  if (rings.length > 1) top = `<ul class="rings2">${rings.map((r, i) => `<li>${ringHTML(r, 0.1 + i * 0.14)}<p class="label">${esc(r.label)}</p><p class="note">${esc(r.note)}</p></li>`).join('')}</ul>`;
+  else if (rings.length === 1) top = `<div class="ring1">${ringHTML(rings[0], 0.1)}<div><p class="label">${esc(rings[0].label)}</p><p>${esc(rings[0].note)}</p></div></div>`;
+  else if (creds.length) top = `<h3 class="kicker">${esc(g.credentialsTitle)}</h3><ul class="creds">${creds.map((c) => `<li><span class="icon-tile">${icon('check', 20, 2.4)}</span><span><b>${esc(c.title)}</b><span>${esc(c.note)}</span></span></li>`).join('')}</ul>`;
+  return `<div class="dash">
+  <div class="card glass">${top}</div>
+  <div class="card glass">
+  <div class="bars-head"><h3 class="kicker">${esc(S.barsTitle)}</h3><p class="note num">Scale: 0 to ${S.barScaleYears} years</p></div>
+  <ul class="bars">${g.bars.map(barHTML).join('')}</ul>
+  <p class="note bars-foot">${esc(S.barCaption)}</p>
+  </div>
+  ${counters.length ? `<ul class="counters wide n${counters.length}">${counters.map((c) => `<li class="glass"><p class="big">${counterHTML(c)}</p><p class="label">${esc(c.label)}</p><p class="note">${esc(c.note)}</p></li>`).join('')}</ul>` : ''}
+  ${chips.length ? `<div class="card glass wide"><h3 class="kicker">${esc(g.chipsTitle)}</h3><ul class="chips">${chips.map((c) => `<li class="glass-flat">${esc(c)}</li>`).join('')}</ul></div>` : ''}
+  </div>`;
+}
+function showGroup(id, animate) {
+  const panel = $('#skills-panel'), seg = $('#seg');
+  $$('[role="tab"]', seg).forEach((tab) => {
+    const selected = tab.dataset.group === id;
+    tab.setAttribute('aria-selected', selected);
+    tab.tabIndex = selected ? 0 : -1;
+  });
+  moveThumb(seg);
+  panel.setAttribute('aria-labelledby', 'tab-' + id);
+  panel.classList.remove('on');
+  panel.innerHTML = groupHTML(C.skills.groups.find((g) => g.id === id));
+  if (animate && !REDUCED) panel.firstElementChild.classList.add('swap');
+  if (skillsSeen || REDUCED) requestAnimationFrame(() => requestAnimationFrame(() => activate(panel)));
+}
+function initSkills() {
+  const seg = $('#seg'), tabs = $$('[role="tab"]', seg);
+  seg.addEventListener('click', (e) => { const tab = e.target.closest('[role="tab"]'); if (tab && tab.getAttribute('aria-selected') !== 'true') showGroup(tab.dataset.group, true); });
+  seg.addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement), last = tabs.length - 1;
+    if (i === -1) return;
+    let next = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = i === last ? 0 : i + 1;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = i === 0 ? last : i - 1;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = last;
+    if (next === null) return;
+    e.preventDefault();
+    showGroup(tabs[next].dataset.group, true);
+    tabs[next].focus();
+  });
+  requestAnimationFrame(() => { moveThumb(seg); requestAnimationFrame(() => seg.classList.add('ready')); });
+  if (REDUCED) return;
+  const seen = new IntersectionObserver((entries) => {
+    if (!entries.some((en) => en.isIntersecting)) return;
+    skillsSeen = true;
+    activate($('#skills-panel'));
+    seen.disconnect();
+  }, { threshold: 0.12 });
+  seen.observe($('#skills-panel'));
+}
+
+/* ===== PROJECTS ===== */
+function renderProjects() {
+  const P = C.projects;
+  $('#projects').innerHTML = `<div class="narrow">${headingHTML(P, 'projects-h')}</div><ul class="cards2">` + P.items.map((p, i) => `
+  <li data-reveal><article class="project card glass tilt" data-tilt="5">
+  <div class="project-top"><span class="icon-tile">${icon(p.icon, 25)}</span><span aria-hidden="true">0${i + 1}</span></div>
+  <p class="org">${esc(p.org)}</p>
+  <h3>${esc(p.title)}</h3>
+  <p class="summary">${esc(p.summary)}</p>
+  <ul class="tags" aria-label="Focus areas">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+  <div class="foot"><button class="card-link" type="button" data-project="${p.id}" aria-haspopup="dialog">${esc(P.openLabel)}<span class="sr-only">: ${esc(p.title)}</span>${icon('chevron', 18, 2.4, 'arrow')}</button></div>
+  </article></li>`).join('') + '</ul>';
+}
+function caseStudyHTML(p) {
+  const s = C.projects.sections;
+  return `<p class="meta">${esc(p.org)} · ${esc(p.when)}</p>
+  <ul class="tags blue" aria-label="Focus areas">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+  <h3 class="kicker">${esc(s.context)}</h3><p class="text">${esc(p.context)}</p>
+  <h3 class="kicker">${esc(s.actions)}</h3>
+  <ul class="checks">${p.actions.map((a) => `<li><i>${icon('check', 14, 2.8)}</i><span>${esc(a)}</span></li>`).join('')}</ul>
+  <div class="outcome"><h3 class="kicker">${esc(s.outcome)}</h3><p>${esc(p.outcome)}</p></div>`;
+}
+
+/* ===== CS LAB (Playbooks in Bottom Sheets + 4 Interactive Calculators) ===== */
+function renderLab() {
+  const L = C.lab;
+  const playbooksHTML = `<ul class="cards3">` + L.playbooks.map((p, i) => `
+    <li><article class="project card glass tilt" data-tilt="5">
+      <div class="project-top"><span class="icon-tile">${icon(p.icon, 24)}</span><span aria-hidden="true">0${i + 1}</span></div>
+      <p class="org">${esc(p.badge)}</p>
+      <h3>${esc(p.title)}</h3>
+      <p class="summary">${esc(p.summary)}</p>
+      <ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+      <div class="foot"><button class="card-link" type="button" data-playbook="${p.id}" aria-haspopup="dialog">Open playbook<span class="sr-only">: ${esc(p.title)}</span>${icon('chevron', 18, 2.4, 'arrow')}</button></div>
+    </article></li>`).join('') + `</ul>`;
+
+  const calcsHTML = `
+    <div class="preset-bar glass-sm">
+      <span class="preset-label">Try a live account scenario:</span>
+      <button class="preset-btn" type="button" data-preset="healthy">Healthy Expansion Account</button>
+      <button class="preset-btn active" type="button" data-preset="watch">Needs Proactive Check-In</button>
+      <button class="preset-btn" type="button" data-preset="atrisk">At-Risk Renewal Account</button>
+    </div>
+    <div class="calc-grid">
+      <article class="card glass calc-card">
+        <h3><span class="icon-tile">${icon('pulse', 20)}</span>Customer Health Score</h3>
+        <p class="calc-desc">Weighted health model combining product usage (40%), engagement (35%), and sentiment (25%).</p>
+        <label for="calc-u"><span>Product usage</span><span class="val" id="val-u">70</span></label>
+        <input id="calc-u" type="range" min="0" max="100" value="70">
+        <label for="calc-e"><span>Engagement</span><span class="val" id="val-e">65</span></label>
+        <input id="calc-e" type="range" min="0" max="100" value="65">
+        <label for="calc-s"><span>Sentiment</span><span class="val" id="val-s">80</span></label>
+        <input id="calc-s" type="range" min="0" max="100" value="80">
+        <div class="calc-result">
+          <small>Health score</small><strong id="out-health">71 / 100</strong>
+          <span id="out-health-text">Needs proactive check-in</span>
+          <div class="meter-track"><div class="meter-fill" id="bar-health"></div></div>
+        </div>
+      </article>
+
+      <article class="card glass calc-card">
+        <h3><span class="icon-tile">${icon('alert', 20)}</span>Churn Risk Explorer</h3>
+        <p class="calc-desc">Prioritize save-play intervention using usage decline, negative sentiment, and renewal concern.</p>
+        <label for="calc-d"><span>Usage decline</span><span class="val" id="val-d">30</span></label>
+        <input id="calc-d" type="range" min="0" max="100" value="30">
+        <label for="calc-n"><span>Negative sentiment</span><span class="val" id="val-n">35</span></label>
+        <input id="calc-n" type="range" min="0" max="100" value="35">
+        <label for="calc-r"><span>Renewal concern</span><span class="val" id="val-r">25</span></label>
+        <input id="calc-r" type="range" min="0" max="100" value="25">
+        <div class="calc-result">
+          <small>Risk index</small><strong id="out-risk">30 / 100</strong>
+          <span id="out-risk-text">Low risk signals</span>
+          <div class="meter-track"><div class="meter-fill" id="bar-risk"></div></div>
+        </div>
+      </article>
+
+      <article class="card glass calc-card">
+        <h3><span class="icon-tile">${icon('clock', 20)}</span>Time-to-Value Calculator</h3>
+        <p class="calc-desc">Measure onboarding variance between target and actual days to first realised business value.</p>
+        <label for="calc-target"><span>Target days to first value</span></label>
+        <input class="field" id="calc-target" type="number" min="1" value="30">
+        <label for="calc-actual"><span>Actual days to first value</span></label>
+        <input class="field" id="calc-actual" type="number" min="0" value="42">
+        <div class="calc-result">
+          <small>Variance</small><strong id="out-ttv">12 days slower</strong>
+          <span id="out-ttv-text">Audit onboarding bottlenecks and handoffs.</span>
+        </div>
+      </article>
+
+      <article class="card glass calc-card">
+        <h3><span class="icon-tile">${icon('currency', 20)}</span>Customer ROI Calculator</h3>
+        <p class="calc-desc">Frame annual business savings against subscription cost for QBR value storytelling.</p>
+        <label for="calc-savings"><span>Estimated annual savings (₹)</span></label>
+        <input class="field" id="calc-savings" type="number" min="0" value="500000">
+        <label for="calc-cost"><span>Annual product investment (₹)</span></label>
+        <input class="field" id="calc-cost" type="number" min="1" value="200000">
+        <div class="calc-result">
+          <small>Net annual value</small><strong id="out-net">₹3,00,000</strong>
+          <span id="out-roi-text">Estimated ROI: 150%</span>
+        </div>
+      </article>
+    </div>`;
+
+  $('#lab').innerHTML = headingHTML(L, 'lab-h') + `
+    <div class="seg seg-2 glass-sm" id="lab-seg" role="tablist" aria-label="CS Lab views" data-reveal>
+      <span class="seg-thumb" aria-hidden="true"></span>
+      <button type="button" role="tab" id="lab-tab-playbooks" data-lab="playbooks" aria-controls="lab-playbooks" aria-selected="true">Playbooks &amp; Briefs (3)</button>
+      <button type="button" role="tab" id="lab-tab-calcs" data-lab="calcs" aria-controls="lab-calcs" aria-selected="false" tabindex="-1">Interactive Calculators (4)</button>
+    </div>
+    <div class="dash-panel" data-reveal>
+      <div id="lab-playbooks" role="tabpanel" aria-labelledby="lab-tab-playbooks">${playbooksHTML}</div>
+      <div id="lab-calcs" role="tabpanel" aria-labelledby="lab-tab-calcs" hidden>${calcsHTML}</div>
+    </div>`;
+}
+function playbookHTML(p) {
+  let body = `<p class="text" style="margin-top:0">${esc(p.scenario)}</p>
+    <ul class="tags blue">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
+  if (p.type === 'stages') {
+    body += `<div class="sheet-stages">${p.stages.map((st) => `
+      <div class="sheet-stage"><small>${esc(st.time)}</small><h4>${esc(st.title)}</h4><p>${esc(st.text)}</p></div>`).join('')}</div>`;
+  } else {
+    body += `<div class="sheet-briefs">${p.blocks.map((b) => `
+      <div class="sheet-brief"><h4>${esc(b.heading)}</h4><ul>${b.items.map((it) => `<li>${it}</li>`).join('')}</ul></div>`).join('')}</div>`;
+  }
+  return body;
+}
+function initLab() {
+  const seg = $('#lab-seg'), tabs = $$('[role="tab"]', seg);
+  const pPlay = $('#lab-playbooks'), pCalc = $('#lab-calcs');
+  function switchLab(which, animate) {
+    tabs.forEach((t) => {
+      const on = t.dataset.lab === which;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+    });
+    moveThumb(seg);
+    pPlay.hidden = which !== 'playbooks';
+    pCalc.hidden = which !== 'calcs';
+    const active = which === 'playbooks' ? pPlay : pCalc;
+    if (animate && !REDUCED) { active.classList.remove('swap'); void active.offsetWidth; active.classList.add('swap'); }
+  }
+  seg.addEventListener('click', (e) => {
+    const tab = e.target.closest('[role="tab"]');
+    if (tab && tab.getAttribute('aria-selected') !== 'true') switchLab(tab.dataset.lab, true);
+  });
+  seg.addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement);
+    if (i === -1) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
+      e.preventDefault();
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + 1) % tabs.length;
+      switchLab(tabs[next].dataset.lab, true);
+      tabs[next].focus();
+    }
+  });
+  requestAnimationFrame(() => { moveThumb(seg); requestAnimationFrame(() => seg.classList.add('ready')); });
+
+  const num = (id) => Math.max(0, Number($('#' + id).value) || 0);
+  const setBar = (id, pct, color) => {
+    const el = $('#' + id);
+    el.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    el.style.backgroundColor = color;
+  };
+  function updateHealth() {
+    const x = Math.round(num('calc-u') * .4 + num('calc-e') * .35 + num('calc-s') * .25);
+    $('#out-health').textContent = x + ' / 100';
+    const color = x >= 75 ? 'var(--status-good)' : x >= 50 ? 'var(--status-warn)' : 'var(--status-risk)';
+    $('#out-health-text').textContent = x >= 75 ? 'Healthy account — prime for expansion' : x >= 50 ? 'Needs proactive check-in' : 'At-risk — trigger save playbook';
+    setBar('bar-health', x, color);
+  }
+  function updateRisk() {
+    const x = Math.round(num('calc-d') * .4 + num('calc-n') * .35 + num('calc-r') * .25);
+    $('#out-risk').textContent = x + ' / 100';
+    const color = x >= 70 ? 'var(--status-risk)' : x >= 40 ? 'var(--status-warn)' : 'var(--status-good)';
+    $('#out-risk-text').textContent = x >= 70 ? 'High churn risk — escalate & align sponsor' : x >= 40 ? 'Moderate risk — schedule executive review' : 'Low risk signals';
+    setBar('bar-risk', x, color);
+  }
+  function updateTTV() {
+    const diff = num('calc-actual') - Math.max(1, num('calc-target'));
+    $('#out-ttv').textContent = diff === 0 ? 'On target' : Math.abs(diff) + ' days ' + (diff > 0 ? 'slower' : 'ahead');
+    $('#out-ttv-text').textContent = diff > 0 ? 'Audit onboarding bottlenecks and handoffs.' : diff < 0 ? 'First value achieved ahead of plan.' : 'First value achieved on target.';
+  }
+  function updateROI() {
+    const cost = Math.max(1, num('calc-cost'));
+    const net = num('calc-savings') - cost;
+    $('#out-net').textContent = '₹' + Math.round(net).toLocaleString('en-IN');
+    $('#out-roi-text').textContent = 'Estimated ROI: ' + Math.round((net / cost) * 100) + '%';
+  }
+  [['calc-u', 'val-u', updateHealth], ['calc-e', 'val-e', updateHealth], ['calc-s', 'val-s', updateHealth],
+   ['calc-d', 'val-d', updateRisk], ['calc-n', 'val-n', updateRisk], ['calc-r', 'val-r', updateRisk]].forEach(([id, vid, fn]) => {
+    $('#' + id).addEventListener('input', () => { $('#' + vid).textContent = $('#' + id).value; fn(); });
+  });
+  ['calc-target', 'calc-actual'].forEach((id) => $('#' + id).addEventListener('input', updateTTV));
+  ['calc-savings', 'calc-cost'].forEach((id) => $('#' + id).addEventListener('input', updateROI));
+
+  const PRESETS = {
+    healthy: { u: 88, e: 84, s: 90, d: 10, n: 12, r: 8, target: 30, actual: 22, savings: 750000, cost: 200000 },
+    watch:   { u: 62, e: 58, s: 65, d: 45, n: 48, r: 40, target: 30, actual: 42, savings: 420000, cost: 200000 },
+    atrisk:  { u: 32, e: 28, s: 35, d: 82, n: 78, r: 85, target: 30, actual: 58, savings: 240000, cost: 200000 },
+  };
+  $$('[data-preset]', $('#lab')).forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = PRESETS[btn.dataset.preset];
+      if (!p) return;
+      $$('[data-preset]', $('#lab')).forEach((b) => b.classList.toggle('active', b === btn));
+      Object.entries(p).forEach(([k, v]) => {
+        const input = $('#calc-' + k);
+        if (input) input.value = v;
+        const val = $('#val-' + k);
+        if (val) val.textContent = v;
+      });
+      updateHealth(); updateRisk(); updateTTV(); updateROI();
+    });
+  });
+  updateHealth(); updateRisk(); updateTTV(); updateROI();
+}
+
+/* ===== CAREER AT A GLANCE ===== */
+function careerHTML() {
+  const K = C.career;
+  const facts = (title, items) => `<section><h3 class="kicker">${esc(title)}</h3><ul>${items.map((f) => `<li><b>${esc(f.title)}</b><span>${esc(f.note)}</span></li>`).join('')}</ul></section>`;
+  return `<p class="text" style="margin-top:0">${esc(K.intro)}</p>
+  <h3 class="kicker">${esc(K.experienceTitle)}</h3>
+  <ol class="timeline">${K.experience.map((job) => `<li>
+  <h4>${esc(job.employer)}</h4>
+  ${job.client || job.location ? `<p class="sub">${esc([job.client, job.location].filter(Boolean).join(' · '))}</p>` : ''}
+  <ul class="roles">${job.roles.map((r) => `<li>${esc(r.title)} <span>${esc(r.dates)}</span></li>`).join('')}</ul>
+  ${job.points.length ? `<ul class="points">${job.points.map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul>` : ''}
+  </li>`).join('')}</ol>
+  <div class="facts">${facts(K.educationTitle, K.education)}${facts(K.credentialsTitle, K.credentials)}</div>`;
+}
+
+/* ===== TEAM ===== */
+function renderTeam() {
+  const T = C.team;
+  $('#team').innerHTML = `<div class="narrow">${headingHTML(T, 'team-h')}</div><ul class="cards4">` + T.items.map((m, i) => `
+  <li data-reveal><article class="team-card glass tilt" data-tilt="6" data-open="false">
+  <span class="icon-tile">${icon(m.icon || 'people', 25)}</span>
+  <h3>${esc(m.group)}</h3>
+  <p class="where">${esc(m.where)}</p>
+  <div class="foot"><button type="button" data-team aria-expanded="false" aria-controls="bio-${i}"><i>${icon('plus', 15, 2.6)}</i>${esc(T.revealLabel)}<span class="sr-only">: ${esc(m.group)}</span></button></div>
+  <div class="team-bio" id="bio-${i}"><small>${esc(T.revealLabel)}</small><p>${esc(m.bio)}</p></div>
+  </article></li>`).join('') + '</ul>';
+}
+function initTeam() {
+  $$('.team-card').forEach((card) => {
+    const button = $('[data-team]', card);
+    const set = (open) => { card.dataset.open = open; button.setAttribute('aria-expanded', open); };
+    button.addEventListener('click', () => set(card.dataset.open !== 'true'));
+    card.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') set(false); });
+  });
+}
+
+/* ===== AWARDS ===== */
+function renderAwards() {
+  const A = C.awards;
+  $('#awards').innerHTML = `<div class="narrow">${headingHTML(A, 'awards-h')}</div><ul class="cards2">` + A.items.map((a) => `
+  <li data-reveal><article class="card glass award-card">
+    ${a.image ? `<button class="award-thumb-btn" type="button" data-award-img="${esc(a.image)}" aria-label="View enlarged ${esc(a.title)} certificate">
+      <img src="${esc(a.image)}" alt="${esc(a.title)} certificate" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <span class="award-fallback">Upload <strong>award.jpg</strong> in the same folder as <code>index.html</code> to display the certificate here.</span>
+      <span class="award-zoom-hint">${icon('zoom', 15)}Tap to view certificate</span>
+    </button>` : `<span class="icon-tile">${icon('award', 25)}</span>`}
+    <div>
+      <p class="kicker">${esc(a.org)}</p>
+      <h3 style="margin-top:6px">${esc(a.title)}</h3>
+      <p style="margin-top:8px">${esc(a.detail)}</p>
+    </div>
+  </article></li>`).join('') + '</ul>';
+}
+function initAwards() {
+  const modal = $('#award-modal'), modalImg = $('#award-modal-img'), closeBtn = $('#award-modal-close');
+  const close = () => modal.classList.remove('open');
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-award-img]');
+    if (!btn) return;
+    const img = $('img', btn);
+    if (!img || img.style.display === 'none') return;
+    modalImg.src = btn.dataset.awardImg;
+    modal.classList.add('open');
+    closeBtn.focus();
+  });
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+}
+
+/* ===== COMPACT CONNECT STRIP ===== */
+function renderConnect() {
+  const K = C.connect, S = C.site;
+  $('#connect').innerHTML = `<div class="connect-card glass" data-reveal>
+    <p class="eyebrow">${esc(K.eyebrow)}</p>
+    <h2 id="connect-h">${esc(K.heading)}</h2>
+    <p class="lead">${esc(K.intro)}</p>
+    <div class="connect-actions">
+      <span class="magnetic"><a class="btn btn-primary btn-sheen" href="mailto:${esc(S.email)}">${icon('mail', 18)}${esc(S.email)}</a></span>
+      <span class="magnetic"><button class="btn btn-glass" type="button" data-copy-email>${icon('copy', 17)}<span>Copy Email</span></button></span>
+      <span class="magnetic"><a class="btn btn-glass" href="${esc(S.linkedin)}" target="_blank" rel="noopener noreferrer">${icon('linkedin', 18)}LinkedIn</a></span>
+      <span class="magnetic"><a class="btn btn-quiet" href="${esc(S.resumeUrl)}" download="${esc(S.resumeFilename)}">${icon('download', 17)}Download Resume PDF</a></span>
+    </div>
+    <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+  </div>`;
+}
+function initCopyEmail() {
+  let timer = 0;
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-copy-email]');
+    if (!btn) return;
+    const email = C.site.email;
+    try {
       await navigator.clipboard.writeText(email);
-      copyFeedback.textContent = 'Email copied to clipboard: ' + email;
     } catch {
       const ta = document.createElement('textarea');
       ta.value = email;
@@ -2182,123 +1531,218 @@ if(copyBtn){
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      copyFeedback.textContent = 'Email copied: ' + email;
     }
-    setTimeout(() => { copyFeedback.textContent = ''; }, 3200);
-  });
-}
-
-// Award Lightbox
-const awardImg = $('awardImg');
-const awardModal = $('awardModal');
-const modalImg = $('modalImg');
-const modalClose = $('modalClose');
-if(awardImg){
-  awardImg.addEventListener('click', () => {
-    if(awardImg.style.display === 'none') return;
-    modalImg.src = awardImg.src;
-    awardModal.classList.add('open');
-  });
-}
-modalClose.addEventListener('click', () => awardModal.classList.remove('open'));
-awardModal.addEventListener('click', e => { if(e.target === awardModal) awardModal.classList.remove('open'); });
-document.addEventListener('keydown', e => {
-  if(e.key === 'Escape'){
-    awardModal.classList.remove('open');
-    setMenuState(false);
-  }
-});
-
-/* ============================================================================
-   CS LAB TAB SWITCHER, PRESET SCENARIOS & 4 INTERACTIVE CALCULATORS
-   ============================================================================ */
-document.querySelectorAll('.lab-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.lab-tab').forEach(t => {
-      t.classList.remove('active');
-      t.setAttribute('aria-selected', 'false');
-    });
-    document.querySelectorAll('.lab-panel').forEach(p => p.classList.remove('active'));
-    tab.classList.add('active');
-    tab.setAttribute('aria-selected', 'true');
-    const panel = $(tab.dataset.panel);
-    if(panel) panel.classList.add('active');
-  });
-});
-
-function ranges(ids, fn){
-  ids.forEach(([id, vid]) => $(id).addEventListener('input', () => {
-    $(vid).textContent = $(id).value;
-    fn();
-  }));
-}
-
-function health(){
-  const x = Math.round(num('u') * .4 + num('e') * .35 + num('s') * .25);
-  $('health').textContent = x + ' / 100';
-  const color = x >= 75 ? 'var(--status-good)' : x >= 50 ? 'var(--status-warn)' : 'var(--status-risk)';
-  $('healthText').textContent = x >= 75 ? 'Healthy account — prime for expansion' : x >= 50 ? 'Needs proactive check-in' : 'At-risk — trigger save playbook';
-  bar('healthBar', x, color);
-}
-ranges([['u','uV'],['e','eV'],['s','sV']], health);
-
-function risk(){
-  const x = Math.round(num('d') * .4 + num('n') * .35 + num('r') * .25);
-  $('risk').textContent = x + ' / 100';
-  const color = x >= 70 ? 'var(--status-risk)' : x >= 40 ? 'var(--status-warn)' : 'var(--status-good)';
-  $('riskText').textContent = x >= 70 ? 'High churn risk — escalate & align sponsor' : x >= 40 ? 'Moderate risk — schedule executive review' : 'Low risk signals';
-  bar('riskBar', x, color);
-}
-ranges([['d','dV'],['n','nV'],['r','rV']], risk);
-
-function ttv(){
-  const diff = num('actualDays') - Math.max(1, num('targetDays'));
-  $('ttv').textContent = diff === 0 ? 'On target' : Math.abs(diff) + ' days ' + (diff > 0 ? 'slower' : 'ahead');
-  $('ttvText').textContent = diff > 0 ? 'Audit onboarding bottlenecks and handoffs.' : diff < 0 ? 'First value achieved ahead of plan.' : 'First value achieved on target.';
-}
-['targetDays','actualDays'].forEach(x => $(x).addEventListener('input', ttv));
-
-function roi(){
-  const cost = Math.max(1, num('cost'));
-  const net = num('savings') - cost;
-  $('net').textContent = '\u20B9' + Math.round(net).toLocaleString('en-IN');
-  $('roiText').textContent = 'Estimated ROI: ' + Math.round((net / cost) * 100) + '%';
-}
-['savings','cost'].forEach(x => $(x).addEventListener('input', roi));
-
-// Scenario Presets for Quick Recruiter Testing
-const PRESETS = {
-  healthy: { u: 88, e: 84, s: 90, d: 10, n: 12, r: 8, targetDays: 30, actualDays: 22, savings: 750000, cost: 200000 },
-  watch:   { u: 62, e: 58, s: 65, d: 45, n: 48, r: 40, targetDays: 30, actualDays: 42, savings: 420000, cost: 200000 },
-  atrisk:  { u: 32, e: 28, s: 35, d: 82, n: 78, r: 85, targetDays: 30, actualDays: 58, savings: 240000, cost: 200000 }
-};
-
-document.querySelectorAll('.preset-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const p = PRESETS[btn.dataset.preset];
-    if(!p) return;
-    Object.entries(p).forEach(([k, val]) => {
-      if($(k)) $(k).value = val;
-      if($(k + 'V')) $(k + 'V').textContent = val;
-    });
-    [health, risk, ttv, roi].forEach(fn => fn());
-  });
-});
-
-[health, risk, ttv, roi].forEach(fn => fn());
-
-/* Scroll Reveal */
-if('IntersectionObserver' in window){
-  const ob = new IntersectionObserver(entries => entries.forEach(entry => {
-    if(entry.isIntersecting){
-      entry.target.classList.add('visible');
-      ob.unobserve(entry.target);
+    const label = $('span', btn);
+    if (label) {
+      const orig = label.dataset.orig || label.textContent;
+      label.dataset.orig = orig;
+      label.textContent = 'Copied!';
+      setTimeout(() => { label.textContent = orig; }, 2200);
     }
-  }), { threshold: 0.08 });
-  document.querySelectorAll('.reveal').forEach(el => ob.observe(el));
-} else {
-  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    const status = $('#copy-status');
+    if (status) {
+      clearTimeout(timer);
+      status.textContent = 'Email copied to clipboard: ' + email;
+      timer = setTimeout(() => { status.textContent = ''; }, 3200);
+    }
+  });
 }
+
+/* ===== BOTTOM SHEET ===== */
+const sheetRoot = $('#sheet-root'), sheet = $('#sheet');
+let sheetOpener = null, sheetTimer = 0;
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+function openSheet(eyebrow, title, html, opener) {
+  clearTimeout(sheetTimer);
+  sheetOpener = opener || document.activeElement;
+  $('#sheet-eyebrow').textContent = eyebrow;
+  $('#sheet-title').textContent = title;
+  $('#sheet-body').innerHTML = html;
+  $('#sheet-body').scrollTop = 0;
+  document.documentElement.style.setProperty('--sbw', window.innerWidth - document.documentElement.clientWidth + 'px');
+  document.documentElement.classList.add('is-locked');
+  $('#page').inert = true;
+  sheetRoot.hidden = false;
+  sheet.style.transform = '';
+  void sheetRoot.offsetHeight;
+  sheetRoot.classList.add('open');
+  sheet.focus({ preventScroll: true });
+}
+function closeSheet() {
+  if (sheetRoot.hidden || !sheetRoot.classList.contains('open')) return;
+  sheetRoot.classList.remove('open');
+  sheet.style.transform = '';
+  $('#page').inert = false;
+  document.documentElement.classList.remove('is-locked');
+  if (sheetOpener && sheetOpener.focus) sheetOpener.focus({ preventScroll: true });
+  sheetTimer = setTimeout(() => { sheetRoot.hidden = true; $('#sheet-body').innerHTML = ''; }, REDUCED ? 0 : 450);
+}
+function initSheet() {
+  sheetRoot.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeSheet(); });
+  document.addEventListener('keydown', (e) => {
+    if (sheetRoot.hidden || !sheetRoot.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeSheet(); return; }
+    if (e.key !== 'Tab') return;
+    const items = $$(FOCUSABLE, sheet), first = items[0], last = items[items.length - 1], now = document.activeElement;
+    if (!first) { e.preventDefault(); return; }
+    if (e.shiftKey && (now === first || now === sheet)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && now === last) { e.preventDefault(); first.focus(); }
+    else if (!sheet.contains(now)) { e.preventDefault(); first.focus(); }
+  });
+  const handle = $('#sheet-handle');
+  let startY = 0, lastY = 0, lastT = 0, speed = 0, dragging = false;
+  handle.addEventListener('pointerdown', (e) => {
+    dragging = true; startY = lastY = e.clientY; lastT = e.timeStamp; speed = 0;
+    handle.setPointerCapture(e.pointerId); sheet.classList.add('dragging');
+  });
+  handle.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dy = Math.max(0, e.clientY - startY);
+    speed = (e.clientY - lastY) / Math.max(1, e.timeStamp - lastT); lastY = e.clientY; lastT = e.timeStamp;
+    sheet.style.transform = `translateY(${dy}px)`;
+  });
+  const end = (e) => {
+    if (!dragging) return;
+    dragging = false; sheet.classList.remove('dragging');
+    if (e.clientY - startY > 110 || speed > 0.65) closeSheet(); else sheet.style.transform = '';
+  };
+  handle.addEventListener('pointerup', end);
+  handle.addEventListener('pointercancel', end);
+}
+
+/* ===== THEME ===== */
+function initTheme() {
+  const root = document.documentElement, button = $('#theme-switch');
+  const read = () => { try { return localStorage.getItem('theme'); } catch (e) { return null; } };
+  let chosen = read();
+  const apply = (theme) => { root.setAttribute('data-theme', theme); button.setAttribute('aria-checked', theme === 'dark'); };
+  apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  button.addEventListener('click', () => {
+    chosen = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', chosen); } catch (e) {}
+    root.classList.add('theme-anim');
+    setTimeout(() => root.classList.remove('theme-anim'), 500);
+    apply(chosen);
+  });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => { if (!chosen) apply(e.matches ? 'dark' : 'light'); });
+}
+
+/* ===== LINKS + ACTIVE SECTION SPY ===== */
+function goTo(id, moveFocus) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+  if (moveFocus) target.focus({ preventScroll: true });
+}
+function initLinks() {
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (link) { e.preventDefault(); goTo(link.getAttribute('href').slice(1), e.detail === 0 || link.classList.contains('skip')); return; }
+    const project = e.target.closest('[data-project]');
+    if (project) { const p = C.projects.items.find((x) => x.id === project.dataset.project); openSheet('Case study', p.title, caseStudyHTML(p), project); return; }
+    const playbook = e.target.closest('[data-playbook]');
+    if (playbook) { const p = C.lab.playbooks.find((x) => x.id === playbook.dataset.playbook); openSheet(p.badge, p.title, playbookHTML(p), playbook); return; }
+    if (e.target.closest('#career-btn')) openSheet(fullName, C.career.title, careerHTML(), $('#career-btn'));
+  });
+  const links = $$('#nav a[href^="#"], #tabbar a');
+  const sections = C.nav.map((n) => document.getElementById(n.id)).filter(Boolean);
+  let waiting = false;
+  const mark = () => {
+    waiting = false;
+    const line = window.innerHeight * 0.42;
+    let current = sections[0];
+    sections.forEach((sec) => { if (line >= sec.getBoundingClientRect().top) current = sec; });
+    links.forEach((a) => { if (a.getAttribute('href') === '#' + current.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  };
+  window.addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(mark); } }, { passive: true });
+  window.addEventListener('resize', () => { mark(); moveThumb($('#seg')); moveThumb($('#lab-seg')); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { moveThumb($('#seg')); moveThumb($('#lab-seg')); });
+  mark();
+}
+
+/* ===== SCROLL REVEALS ===== */
+function initReveals() {
+  if (REDUCED) return;
+  const show = (el, delay) => { el.style.setProperty('--rd', delay + 's'); el.classList.add('in'); };
+  const watcher = new IntersectionObserver((entries) => {
+    entries.filter((en) => en.isIntersecting).forEach((en, i) => { show(en.target, i * 0.08); watcher.unobserve(en.target); });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  $$('[data-reveal]').forEach((el) => watcher.observe(el));
+  document.addEventListener('focusin', (e) => { const el = e.target.closest && e.target.closest('[data-reveal]:not(.in)'); if (el) show(el, 0); });
+}
+
+/* ===== MOUSE-ONLY EFFECTS ===== */
+function initTilt() {
+  if (!FINE) return;
+  $$('.tilt').forEach((card) => {
+    const max = Number(card.dataset.tilt) || 5;
+    card.insertAdjacentHTML('beforeend', '<i class="glare" aria-hidden="true"></i>');
+    const spring = makeSpring(270, 24, (v) => { card.style.transform = v.rx || v.ry ? `perspective(1000px) rotateX(${v.rx.toFixed(3)}deg) rotateY(${v.ry.toFixed(3)}deg)` : ''; });
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      spring.set({ rx: -(py - 0.5) * 2 * max, ry: (px - 0.5) * 2 * max });
+      card.style.setProperty('--gx', px * 100 + '%'); card.style.setProperty('--gy', py * 100 + '%'); card.style.setProperty('--go', 1);
+    });
+    card.addEventListener('pointerleave', () => { spring.set({ rx: 0, ry: 0 }); card.style.setProperty('--go', 0); });
+  });
+}
+function initMagnetic(scope) {
+  if (!FINE) return;
+  $$('.magnetic', scope).forEach((el) => {
+    if (el.dataset.ready) return;
+    el.dataset.ready = '1';
+    const spring = makeSpring(380, 23, (v) => { el.style.transform = `translate(${v.x.toFixed(2)}px, ${v.y.toFixed(2)}px)`; });
+    el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); spring.set({ x: (e.clientX - (r.left + r.width / 2)) * 0.28, y: (e.clientY - (r.top + r.height / 2)) * 0.28 }); });
+    el.addEventListener('pointerleave', () => spring.set({ x: 0, y: 0 }));
+  });
+}
+function initCursor() {
+  if (!FINE) return;
+  document.body.insertAdjacentHTML('beforeend', '<div class="cursor-ring" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>');
+  const ring = $('.cursor-ring'), dot = $('.cursor-dot');
+  let mode = 'hidden', down = false, started = false;
+  const follow = makeSpring(1040, 76, (v) => { ring.style.transform = `translate(${v.x.toFixed(1)}px, ${v.y.toFixed(1)}px) scale(${v.s.toFixed(3)})`; });
+  const paint = () => {
+    follow.set({ s: mode === 'active' ? (down ? 1.35 : 1.7) : down ? 0.8 : 1 });
+    ring.style.opacity = mode === 'hidden' ? 0 : mode === 'text' ? 0.25 : 1;
+    dot.style.opacity = mode === 'idle' ? 1 : 0;
+  };
+  window.addEventListener('pointermove', (e) => {
+    if ((e.pointerType && e.pointerType !== 'mouse') || (!e.clientX && !e.clientY)) return;
+    follow.set({ x: e.clientX, y: e.clientY, s: 1 }, !started); started = true;
+    dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    const t = e.target instanceof Element ? e.target : null;
+    mode = t && t.closest('input, textarea') ? 'text' : t && t.closest('a, button, [role="tab"]') ? 'active' : 'idle';
+    paint();
+  }, { passive: true });
+  window.addEventListener('pointerdown', () => { down = true; paint(); }, { passive: true });
+  window.addEventListener('pointerup', () => { down = false; paint(); }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { mode = 'hidden'; paint(); });
+}
+
+/* ===== START ===== */
+renderNav();
+renderHero();
+renderSkills();
+renderProjects();
+renderLab();
+renderTeam();
+renderAwards();
+renderConnect();
+$('#footer').textContent = '© ' + new Date().getFullYear() + ' ' + C.footer;
+initTheme();
+initLinks();
+initSheet();
+initSkills();
+initLab();
+initTeam();
+initAwards();
+initCopyEmail();
+initReveals();
+initTilt();
+initMagnetic(document);
+initCursor();
+requestAnimationFrame(() => activate($('#kpi')));
 </script>
 </body>
 </html>
