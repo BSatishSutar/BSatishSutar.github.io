@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Satish Sutar | AI-Focused B2B SaaS Customer Success">
 <meta property="og:description" content="AI-Focused B2B SaaS Customer Success Professional. Explore real metrics, CSM playbooks, interactive health models, and 9+ years across Fintech, Cloud, Telecom, and Digital Governance.">
-<meta property="og:image" content="./portrait.jpeg">
+<meta property="og:image" content="https://satishsutar.in/portrait.jpeg">
 <meta name="twitter:card" content="summary_large_image">
 
 <!-- Inter font (the only external asset; page works cleanly without it) -->
@@ -191,11 +191,53 @@ section:focus, main:focus { outline: none; }
 .tabbar a > * { position: relative; }
 @media (min-width: 768px) { .nav-top { top: 16px; } .nav-links { display: flex; } .tabbar { display: none; } }
 
+/* ===== INTRO OVERLAY (plays once per visit via sessionStorage) ===== */
+.intro { display: none; position: fixed; inset: 0; z-index: 150; place-items: center; background: var(--bg); overflow: hidden; text-align: center; padding: 24px; }
+html.intro-on .intro { display: grid; }
+.intro-name { font-size: clamp(2.75rem, 11vw, 7.5rem); line-height: 1; font-weight: 700; letter-spacing: -.045em; }
+.intro-name span { display: inline-block; overflow: hidden; padding: .06em .02em .14em; margin: -.06em -.02em -.14em; }
+.intro-name span.gap { width: .24em; }
+.intro-name b { display: inline-block; font-weight: inherit; transform: translateY(118%); }
+.intro-rule { display: block; width: 96px; height: 3px; margin: 24px auto 0; border-radius: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.intro-caption { margin-top: 20px; font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); opacity: 0; }
+
+/* Snappy (~1.2s) timing — active default */
+html.intro-go.intro-snappy .intro-name b { animation: rise .42s var(--ease-out) both; animation-delay: calc(20ms + var(--i) * 16ms); }
+html.intro-go.intro-snappy .intro-rule { animation: grow .36s cubic-bezier(.65, 0, .35, 1) .1s both; }
+html.intro-go.intro-snappy .intro-caption { animation: fade-up .3s var(--ease-out) .2s both; }
+html.intro-go.intro-snappy .intro-inner { animation: intro-out .26s ease-in .58s both; }
+html.intro-go.intro-snappy .intro { animation: curtain .48s cubic-bezier(.76, 0, .24, 1) .62s both; }
+html.intro-on [data-intro] { transform: translateY(56px); }
+html.intro-go.intro-snappy [data-intro] { animation: settle .65s var(--ease-out) both; animation-delay: calc(.72s + var(--i, 0) * 40ms); }
+html.intro-on .nav-top { transform: translateY(-160%); }
+html.intro-go.intro-snappy .nav-top { animation: drop-in .55s var(--ease-out) .78s both; }
+html.intro-on .tabbar { transform: translateY(160%); }
+html.intro-go.intro-snappy .tabbar { animation: rise-in .55s var(--ease-out) .78s both; }
+
+/* Original (~2.5s) timing — enabled when CONTENT.site.introTiming = 'original' */
+html.intro-go:not(.intro-snappy) .intro-name b { animation: rise .62s var(--ease-out) both; animation-delay: calc(50ms + var(--i) * 28ms); }
+html.intro-go:not(.intro-snappy) .intro-rule { animation: grow .55s cubic-bezier(.65, 0, .35, 1) .2s both; }
+html.intro-go:not(.intro-snappy) .intro-caption { animation: fade-up .45s var(--ease-out) .4s both; }
+html.intro-go:not(.intro-snappy) .intro-inner { animation: intro-out .4s ease-in .98s both; }
+html.intro-go:not(.intro-snappy) .intro { animation: curtain .7s cubic-bezier(.76, 0, .24, 1) 1.02s both; }
+html.intro-go:not(.intro-snappy) [data-intro] { animation: settle .95s var(--ease-out) both; animation-delay: calc(1.22s + var(--i, 0) * 60ms); }
+html.intro-go:not(.intro-snappy) .nav-top { animation: drop-in .8s var(--ease-out) 1.3s both; }
+html.intro-go:not(.intro-snappy) .tabbar { animation: rise-in .8s var(--ease-out) 1.3s both; }
+
+@keyframes rise { from { transform: translateY(118%); } to { transform: none; } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes intro-out { to { opacity: 0; transform: scale(1.06); } }
+@keyframes curtain { to { transform: translateY(-100%); } }
+@keyframes settle { from { transform: translateY(56px); } to { transform: none; } }
+@keyframes drop-in { from { transform: translateY(-160%); } to { transform: none; } }
+@keyframes rise-in { from { transform: translateY(160%); } to { transform: none; } }
+
 /* ===== SCROLL REVEALS ===== */
 html.motion [data-reveal] { opacity: 0; transform: translateY(36px) scale(.985); }
 html.motion [data-reveal].in { opacity: 1; transform: none; transition: opacity .8s var(--ease-out) var(--rd, 0s), transform .8s var(--ease-out) var(--rd, 0s); }
 
-/* ===== HERO (instant load, uncropped portrait + horizontal KPI bar) ===== */
+/* ===== HERO (uncropped portrait + horizontal KPI bar) ===== */
 .hero { display: flex; flex-direction: column; gap: 36px; padding-top: 96px; padding-bottom: 48px; }
 .hero-top { display: grid; align-items: center; gap: 36px; }
 .hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
@@ -320,9 +362,10 @@ html.motion [data-reveal].in { opacity: 1; transform: none; transition: opacity 
 @media (min-width: 1280px) { .ring1 { flex-direction: row; text-align: left; } }
 
 /* ===== PROJECTS & PLAYBOOK CARDS ===== */
-.cards2 { display: grid; gap: 20px; margin-top: 40px; }
-.cards3 { display: grid; gap: 20px; }
-.project { display: flex; flex-direction: column; height: 100%; }
+.cards2 { display: grid; gap: 20px; margin-top: 40px; align-items: stretch; }
+.cards3 { display: grid; gap: 20px; align-items: stretch; }
+.cards2 > li, .cards3 > li, .cards4 > li { display: flex; }
+.project { display: flex; flex-direction: column; width: 100%; height: 100%; }
 .project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .project-top span:last-child { font-size: 14px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .project .org { margin-top: 20px; font-size: 12.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
@@ -330,10 +373,10 @@ html.motion [data-reveal].in { opacity: 1; transform: none; transition: opacity 
 .project .summary { margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
 .project .tags { margin-top: 18px; }
 .project .foot { margin-top: auto; padding-top: 24px; }
-.card-link { display: inline-flex; align-items: center; gap: 4px; font-size: 15.5px; font-weight: 600; color: var(--accent-ink); }
+.card-link { display: inline-flex; align-items: center; gap: 5px; font-size: 15.5px; font-weight: 600; color: var(--accent-ink); }
 .card-link::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
 .card-link:focus-visible { outline: none; }
-.project:has(.card-link:focus-visible), .team-card:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.project:has(.card-link:focus-visible), .team-card:has(:focus-visible), .award-card:has(.card-link:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (min-width: 640px) { .project h3 { font-size: 1.6rem; } }
 @media (min-width: 768px) { .cards2 { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 960px) { .cards3 { grid-template-columns: repeat(3, 1fr); } }
@@ -362,8 +405,8 @@ html.motion [data-reveal].in { opacity: 1; transform: none; transition: opacity 
 .meter-fill { height: 100%; width: 0; border-radius: 999px; background: var(--status-good); transition: width .3s var(--ease-out), background-color .25s; }
 
 /* ===== TEAM ===== */
-.cards4 { display: grid; gap: 20px; margin-top: 40px; }
-.team-card { display: flex; flex-direction: column; height: 100%; min-height: 280px; overflow: hidden; border-radius: 26px; padding: 24px; }
+.cards4 { display: grid; gap: 20px; margin-top: 40px; align-items: stretch; }
+.team-card { display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 280px; overflow: hidden; border-radius: 26px; padding: 24px; }
 .team-card h3 { margin-top: 22px; font-size: 1.25rem; line-height: 1.22; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; }
 .team-card .where { margin-top: 8px; font-size: 14px; line-height: 1.35; color: var(--ink-3); }
 .team-card .foot { margin-top: auto; padding-top: 22px; }
@@ -379,14 +422,13 @@ html.motion [data-reveal].in { opacity: 1; transform: none; transition: opacity 
 @media (min-width: 640px) { .cards4 { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1024px) { .cards4 { grid-template-columns: repeat(4, 1fr); } }
 
-/* ===== AWARDS ===== */
-.award-card { display: flex; flex-direction: column; gap: 16px; }
-.award-thumb-btn { position: relative; display: block; width: 100%; border-radius: 18px; overflow: hidden; border: 1px solid var(--glass-border); background: var(--glass-strong); padding: 8px; text-align: left; }
-.award-thumb-btn img { width: 100%; max-height: 220px; object-fit: contain; display: block; border-radius: 12px; cursor: zoom-in; }
-.award-fallback { display: none; padding: 24px 16px; text-align: center; font-size: 13px; color: var(--ink-3); }
-.award-zoom-hint { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12.5px; font-weight: 600; color: var(--accent-ink); }
-.award-card h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -.02em; }
-.award-card p { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+/* ===== AWARDS (identical card dimensions side-by-side) ===== */
+.award-card { display: flex; flex-direction: column; width: 100%; height: 100%; }
+.award-card .kicker { margin-top: 20px; }
+.award-card h3 { margin-top: 8px; font-size: 1.4rem; line-height: 1.2; font-weight: 700; letter-spacing: -.022em; }
+.award-card p.award-desc { margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+.award-card .foot { margin-top: auto; padding-top: 22px; min-height: 46px; display: flex; align-items: flex-end; }
+.award-meta { font-size: 13.5px; font-weight: 500; color: var(--ink-3); }
 
 /* ===== COMPACT CONNECT STRIP (NO FORM / NO BACKEND) ===== */
 .connect-card { text-align: center; border-radius: 32px; padding: 40px 24px; }
@@ -419,6 +461,8 @@ html.is-locked .nav-top { right: var(--sbw, 0px); }
 .sheet-body .tags { margin-top: 14px; }
 .sheet-body .kicker { margin-top: 28px; }
 .sheet-body .text { margin-top: 10px; line-height: 1.6; color: var(--ink-2); }
+.career-tagline { margin: 0 0 8px; font-size: 1.25rem; line-height: 1.28; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.career-tagline span { color: var(--accent-ink); }
 .checks { display: grid; gap: 12px; margin-top: 12px; }
 .checks li { display: flex; align-items: flex-start; gap: 12px; line-height: 1.6; }
 .checks i { display: grid; place-items: center; flex: none; width: 24px; height: 24px; margin-top: 3px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-ink); }
@@ -451,6 +495,8 @@ html.is-locked .nav-top { right: var(--sbw, 0px); }
 .roles span { font-size: 13.5px; font-weight: 400; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .points { display: grid; gap: 6px; margin-top: 10px; padding-left: 20px; list-style: disc; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
 .points li::marker { color: var(--accent); }
+.career-note { margin-top: 10px; padding: 9px 13px; border-radius: 12px; background: var(--track); font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.career-note strong { color: var(--ink); font-weight: 600; }
 .facts { display: grid; gap: 28px; margin-top: 36px; }
 .facts .kicker { margin-top: 0; }
 .facts ul { display: grid; gap: 14px; margin-top: 14px; }
@@ -462,6 +508,7 @@ html.is-locked .nav-top { right: var(--sbw, 0px); }
 .modal { position: fixed; inset: 0; z-index: 180; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(0,0,0,.78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .modal.open { display: flex; }
 .modal img { max-width: min(900px, 94vw); max-height: 86vh; border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.modal-fallback { display: none; max-width: 420px; padding: 28px 24px; border-radius: 22px; text-align: center; background: var(--sheet); color: var(--ink); border: 1px solid var(--glass-border); font-size: 15px; line-height: 1.6; }
 .modal-close { position: absolute; top: 18px; right: 20px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.16); color: #fff; font-size: 22px; }
 
 /* ===== CUSTOM CURSOR (mouse/trackpad only) ===== */
@@ -473,17 +520,21 @@ html.is-locked .nav-top { right: var(--sbw, 0px); }
 .theme-anim, .theme-anim *, .theme-anim *::before, .theme-anim *::after { transition: background-color .45s ease, border-color .45s ease, color .45s ease, fill .45s ease, stroke .45s ease !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .intro { display: none !important; }
 }
 </style>
 
-<!-- Sets light or dark theme before paint (no flash) -->
+<!-- Sets light or dark theme before paint (no flash), and enables intro curtain once per session -->
 <script>
 (function () {
-  var root = document.documentElement, saved = null;
+  var root = document.documentElement, saved = null, seen = false;
   try { saved = localStorage.getItem('theme'); } catch (e) {}
+  try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
   var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
   root.setAttribute('data-theme', dark ? 'dark' : 'light');
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.className = 'motion';
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    root.className = seen ? 'motion' : 'motion intro-on';
+  }
 })();
 </script>
 </head>
@@ -491,6 +542,15 @@ html.is-locked .nav-top { right: var(--sbw, 0px); }
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<!-- ===== INTRO OVERLAY ===== -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-inner">
+    <p class="intro-name" id="intro-name"></p>
+    <span class="intro-rule"></span>
+    <p class="intro-caption" id="intro-caption"></p>
+  </div>
+</div>
 
 <div id="page">
   <header class="nav-top"><nav class="nav-pill glass" id="nav" aria-label="Main"></nav></header>
@@ -527,7 +587,8 @@ html.is-locked .nav-top { right: var(--sbw, 0px); }
 <!-- ===== AWARD CERTIFICATE LIGHTBOX ===== -->
 <div class="modal" id="award-modal" role="dialog" aria-modal="true" aria-label="Award certificate preview">
   <button class="modal-close" id="award-modal-close" type="button" aria-label="Close preview">&times;</button>
-  <img id="award-modal-img" src="" alt="Best Initiative Displayed certificate enlarged view">
+  <img id="award-modal-img" src="" alt="Award certificate enlarged view">
+  <div class="modal-fallback" id="award-modal-fallback">Upload <strong>award.jpg</strong> in the same folder as <code>index.html</code> to display the certificate preview here.</div>
 </div>
 
 <noscript>
@@ -551,9 +612,10 @@ const CONTENT = {
     location: 'Pune, India',
     email: 'connect@satishsutar.in',
     linkedin: 'https://www.linkedin.com/in/satish-sutar/',
-    portrait: './portrait.jpeg',
+    portrait: 'https://satishsutar.in/portrait.jpeg',
     resumeUrl: './resume.pdf',
     resumeFilename: 'Satish_Sutar_Resume.pdf',
+    introTiming: 'snappy', // 'snappy' (~1.2s) or 'original' (~2.5s) — plays once per visit
   },
 
   nav: [
@@ -569,7 +631,7 @@ const CONTENT = {
   hero: {
     eyebrow: 'AI-Focused B2B SaaS Customer Success Professional',
     line: "Customer success with a risk reviewer's judgment and a cloud engineer's fluency.",
-    sub: 'Onboarding, Implementation & Customer Protection across Fintech, Cloud, Telecom, and Digital Commerce. 9+ years of customer-facing experience. Based in Pune, India; open to relocation, Bengaluru preferred.',
+    sub: 'Onboarding, Implementation & Customer Protection across Fintech, Cloud, Telecom, and Digital Governance. 9+ years of customer-facing experience. Based in Pune, India; open to relocation, Bengaluru preferred.',
     resumeCta: 'Download Resume PDF',
     secondaryCta: { label: 'Explore CS Lab', target: 'lab' },
     careerCta: 'Career at a glance',
@@ -585,41 +647,42 @@ const CONTENT = {
         { value: 220, prefix: '~', suffix: '', label: 'Reviews a month', note: 'high-value transactions, $5K minimum' },
         { value: 9, prefix: '', suffix: '+', label: 'Years', note: 'of customer-facing experience' },
       ],
-      footnote: 'Figures from my current role at Full Potential Solutions (client: Remitly).',
-      chips: ['Salesforce · Siebel · Jira', 'AWS SAA-C02 · Jan 2022'],
+      footnote: 'Figures from my current role at Full Potential Solutions (Global Cross-Border Payments Fintech).',
+      chips: ['Salesforce · Siebel · Jira', 'AWS SAA-C02 · Jan 2022', 'MBA (IT) · Gainsight · HubSpot'],
     },
   },
 
   skills: {
     eyebrow: 'Skills',
     heading: 'Skills, measured in real work.',
-    intro: 'No self-rated percentages. Every figure below comes from a role I held, and every bar is years of hands-on use.',
+    intro: 'No self-rated percentages. Every figure below comes from a role I held, and every bar shows cumulative years of hands-on use per skill.',
     barMode: 'years',
-    barScaleYears: 6,
     barsTitle: 'Hands-on experience',
-    barCaption: 'Bars show years of hands-on use.',
+    barCaption: 'Bars show cumulative years of hands-on use per skill.',
     groups: [
       {
         id: 'cs',
         label: 'Customer Success',
+        scaleYears: 9,
         rings: [
           { value: 90, display: '~90%', label: 'CSAT', note: 'Across sensitive financial escalations · Full Potential Solutions' },
-          { value: 95, display: '95%+', label: 'Catalog accuracy', note: 'Team result I was part of · Capita (client: Next Plc)' },
+          { value: 95, display: '95%+', label: 'Catalog accuracy', note: 'Team result I was part of · Capita (Leading UK Omnichannel Retailer)' },
         ],
         counters: [
           { value: 9, prefix: '', suffix: '+', label: 'Years of customer-facing experience', note: 'Onboarding, migrations, escalations, and customer protection' },
-          { value: 10, prefix: '~', suffix: '', label: 'SMB customers guided a day', note: 'End-to-end ADSL to NBN migrations · TCS (client: Telstra)' },
+          { value: 10, prefix: '~', suffix: '', label: 'SMB customers guided a day', note: 'End-to-end ADSL to NBN migrations · TCS (Tier-1 Australian Telecom Provider)' },
         ],
         bars: [
-          { label: 'SMB onboarding & migrations', years: 3.4, where: 'TCS (Telstra)' },
-          { label: 'Customer escalations & communication', years: 3.0, where: 'Full Potential Solutions' },
-          { label: 'Digital & e-commerce content governance', years: 1.7, where: 'Capita (Next Plc)' },
-          { label: 'Stakeholder coordination', years: 5.9, where: 'TCS + Capita + VTech' },
+          { label: 'Stakeholder coordination', years: 8.9, where: 'TCS + Capita + VTech + Full Potential Solutions' },
+          { label: 'Customer escalations & communication', years: 6.4, where: 'TCS + Full Potential Solutions' },
+          { label: 'SMB onboarding & migrations', years: 3.4, where: 'TCS · Tier-1 Australian Telecom Provider' },
+          { label: 'Digital & e-commerce content governance', years: 1.7, where: 'Capita · Leading UK Omnichannel Retailer' },
         ],
       },
       {
         id: 'risk',
         label: 'Risk & Compliance',
+        scaleYears: 4,
         rings: [
           { value: 92, display: '91–93%', label: 'Approval rate', note: 'Share of the transactions I review that I approve · Full Potential Solutions' },
         ],
@@ -629,15 +692,16 @@ const CONTENT = {
           { value: 2, prefix: '', suffix: '', label: 'Role progressions', note: 'Into the High Value Send tier' },
         ],
         bars: [
-          { label: 'Fraud & transaction risk review', years: 1.8, where: 'Full Potential Solutions' },
-          { label: 'KYC/AML compliance', years: 1.8, where: 'Full Potential Solutions' },
-          { label: 'High-value payment approvals', years: 0.6, where: 'Full Potential Solutions' },
-          { label: 'Chargeback prevention', years: 1.8, where: 'Full Potential Solutions' },
+          { label: 'Chargeback prevention', years: 1.9, where: 'Full Potential Solutions · Global Cross-Border Payments Fintech (Feb 2025 – Present)' },
+          { label: 'Fraud & transaction risk review', years: 1.8, where: 'Full Potential Solutions · Global Cross-Border Payments Fintech' },
+          { label: 'KYC/AML compliance', years: 1.8, where: 'Full Potential Solutions · Global Cross-Border Payments Fintech' },
+          { label: 'High-value payment approvals', years: 0.6, where: 'Full Potential Solutions · Global Cross-Border Payments Fintech' },
         ],
       },
       {
         id: 'tools',
         label: 'Tools & Cloud',
+        scaleYears: 4,
         rings: [],
         counters: [],
         credentialsTitle: 'Credentials & coursework',
@@ -649,8 +713,8 @@ const CONTENT = {
         chipsTitle: 'Tools I work with',
         chips: ['Salesforce CRM', 'Siebel CRM', 'Google Workspace', 'Google Apps Script (AI-assisted workflow automation)', 'Jira', 'MS Excel', 'AWS cloud concepts', 'Agile/Scrum'],
         bars: [
-          { label: 'Siebel CRM', years: 3.4, where: 'TCS (Telstra)' },
-          { label: 'Salesforce CRM', years: 3.0, where: 'Full Potential Solutions' },
+          { label: 'Siebel CRM', years: 3.4, where: 'TCS · Tier-1 Australian Telecom Provider' },
+          { label: 'Salesforce CRM', years: 3.0, where: 'Full Potential Solutions · Global Cross-Border Payments Fintech' },
           { label: 'Google Workspace & AI-assisted Apps Script', years: null, status: 'In daily team use', where: 'Full Potential Solutions' },
           { label: 'AWS cloud', years: 1.3, where: 'VTech + consulting · SAA-C02 earned Jan 2022' },
         ],
@@ -669,7 +733,7 @@ const CONTENT = {
         id: 'high-value-send',
         icon: 'shield',
         title: 'High-Value Send reviews',
-        org: 'Full Potential Solutions · client: Remitly',
+        org: 'Full Potential Solutions · Global Cross-Border Payments Fintech',
         when: 'Current role',
         tags: ['Risk review', 'KYC/AML', 'Salesforce'],
         summary: 'Deciding on about 220 high-value cross-border transactions a month, keeping fraud and compliance tight while legitimate senders get a smooth experience.',
@@ -702,11 +766,11 @@ const CONTENT = {
         id: 'nbn-migrations',
         icon: 'swap',
         title: 'ADSL to NBN migrations for small businesses',
-        org: 'Tata Consultancy Services · client: Telstra',
+        org: 'Tata Consultancy Services · Tier-1 Australian Telecom Provider',
         when: 'Jun 2015 – Oct 2018',
         tags: ['Onboarding', 'Migration', 'Siebel CRM'],
         summary: 'Guiding small and mid-size businesses through end-to-end moves from legacy ADSL to NBN broadband.',
-        context: "Telstra's small and mid-size business customers were moving from legacy ADSL to NBN broadband. Each migration ran end to end and depended on coordinating provisioning timelines without disrupting daily operations.",
+        context: 'Small and mid-size business customers of a Tier-1 Australian telecom provider were moving from legacy ADSL to NBN broadband. Each migration ran end to end and depended on coordinating provisioning timelines without disrupting daily operations.',
         actions: [
           'Guided about 10 small and mid-size business customers a day through end-to-end migrations.',
           'Coordinated provisioning timelines across telecom orders for each migration.',
@@ -835,15 +899,15 @@ const CONTENT = {
     items: [
       {
         group: 'Risk & Compliance teams',
-        where: 'Full Potential Solutions · client: Remitly',
+        where: 'Full Potential Solutions · Global Cross-Border Payments Fintech',
         icon: 'shield',
         bio: 'I flag recurring verification bottlenecks that hold up legitimate high-value senders, so the teams who own the checks can see where the friction is.',
       },
       {
         group: 'Digital Governance',
-        where: 'Capita · client: Next Plc',
+        where: 'Capita · Leading UK Omnichannel Retailer',
         icon: 'grid',
-        bio: 'E-Commerce Content Governance & Revenue Protection: Audited and governed product catalog listings and web content for UK retail giant Next Plc, as part of a team that sustained 95%+ catalog accuracy prior to live publication to prevent checkout drop-offs and revenue loss.',
+        bio: 'E-Commerce Content Governance & Revenue Protection: Audited and governed product catalog listings and web content for a leading UK omnichannel retailer, as part of a team that sustained 95%+ catalog accuracy prior to live publication to prevent checkout drop-offs and revenue loss.',
       },
       {
         group: 'Network & cloud engineers',
@@ -853,7 +917,7 @@ const CONTENT = {
       },
       {
         group: 'Provisioning teams',
-        where: 'Tata Consultancy Services · client: Telstra',
+        where: 'Tata Consultancy Services · Tier-1 Australian Telecom Provider',
         icon: 'swap',
         bio: 'I coordinated provisioning timelines across telecom orders with them, so small and mid-size businesses could move from ADSL to NBN end to end.',
       },
@@ -869,13 +933,15 @@ const CONTENT = {
         title: 'Best Initiative Displayed Award',
         org: 'XDBS Corporation · Certificate of Appreciation',
         detail: 'Recognized for proactive B2B client outreach and ownership during demand generation execution.',
-        image: './award.jpg',
+        image: 'https://satishsutar.in/award.jpg',
+        meta: '',
       },
       {
         title: 'Service & Commitment Award',
         org: 'Tata Consultancy Services (TCS)',
-        detail: 'Recognized for safeguarding enterprise SMB customer relationships across nearly three and a half years of ADSL-to-NBN onboarding and migrations on the Telstra account.',
+        detail: 'Recognized for safeguarding enterprise SMB customer relationships across nearly three and a half years of ADSL-to-NBN onboarding and migrations for a Tier-1 Australian Telecom Provider.',
         image: '',
+        meta: 'Enterprise B2B Telecom · 2015–2018',
       },
     ],
   },
@@ -888,13 +954,15 @@ const CONTENT = {
 
   career: {
     title: 'Career at a glance',
+    taglineLead: 'Different industries. One constant: ',
+    taglineAccent: 'the customer.',
     intro: '9+ years of customer-facing experience, most recent first.',
     experienceTitle: 'Experience',
     educationTitle: 'Education',
     credentialsTitle: 'Training & credentials',
     experience: [
       {
-        employer: 'Full Potential Solutions', client: 'Client: Remitly', location: 'Pune',
+        employer: 'Full Potential Solutions', client: 'Global Cross-Border Payments Fintech', location: 'Pune',
         roles: [
           { title: 'Customer Protection Associate – High Value Send', dates: 'Jun 2026 – Present' },
           { title: 'Customer Protection Associate', dates: 'Mar 2025 – May 2026' },
@@ -906,11 +974,13 @@ const CONTENT = {
           'Guide customers through compliance and verification holds; about 90% CSAT across sensitive financial escalations.',
           'Built AI-assisted Google Apps Script dashboards, meeting trackers, and follow-up logs used daily by the team. CRM: Salesforce.',
         ],
+        transition: '',
       },
       {
         employer: 'Independent Consultant', client: '', location: 'Pune',
         roles: [{ title: 'Cloud & DevOps Consultant', dates: 'Jun 2023 – Dec 2023' }],
         points: ['Advised a small training business on moving from on-premise to AWS: service selection and a three-tier design.'],
+        transition: '',
       },
       {
         employer: 'VTech Solution Inc.', client: '', location: 'Pune / Remote',
@@ -920,35 +990,40 @@ const CONTENT = {
           'Collaborated on the Avocado and Splunk proofs of concept as the sole cloud engineer on the PoC team.',
           'Worked with IT delivery leads to recommend AWS solutions for US-based clients.',
         ],
+        transition: 'Role impacted by a company layoff.',
       },
       {
-        employer: 'Capita', client: 'Digital Governance · Client: Next Plc', location: 'Pune',
+        employer: 'Capita', client: 'Digital Governance · Leading UK Omnichannel Retailer', location: 'Pune',
         roles: [{ title: 'Associate', dates: 'Sep 2019 – May 2021' }],
         points: [
-          'E-Commerce Content Governance & Revenue Protection: Audited and governed product catalog listings and web content for UK retail giant Next Plc, as part of a team that sustained 95%+ catalog accuracy prior to live publication to prevent checkout drop-offs and revenue loss.',
+          'E-Commerce Content Governance & Revenue Protection: Audited and governed product catalog listings and web content for a leading UK omnichannel retailer, as part of a team that sustained 95%+ catalog accuracy prior to live publication to prevent checkout drop-offs and revenue loss.',
         ],
+        transition: 'Role impacted by COVID-19 operational disruption.',
       },
       {
-        employer: 'Tata Consultancy Services (TCS)', client: 'SMB Customer Onboarding & Migration · Client: Telstra', location: 'Pune',
+        employer: 'Tata Consultancy Services (TCS)', client: 'SMB Customer Onboarding & Migration · Tier-1 Australian Telecom Provider', location: 'Pune',
         roles: [{ title: 'Process Associate', dates: 'Jun 2015 – Oct 2018' }],
         points: [
           'Guided about 10 small and mid-size business customers a day through end-to-end migrations from legacy ADSL to NBN broadband, coordinating provisioning timelines.',
           'Earned the "Service & Commitment Award". CRM: Siebel.',
         ],
+        transition: 'Intentional pivot into cloud engineering—upskilled in Linux and AWS, earning the AWS SAA-C02 certification.',
       },
       {
         employer: 'XDBS Corporation', client: '', location: '',
         roles: [{ title: 'Demand Generation Executive', dates: 'Jun 2014 – Dec 2014' }],
         points: ['Awarded "Best Initiative Displayed" for B2B client outreach.'],
+        transition: '',
       },
       {
         employer: 'EXL Service', client: '', location: '',
         roles: [{ title: 'Customer Service Executive', dates: 'Jan 2011 – Dec 2011' }],
         points: [],
+        transition: 'Left to prepare for MBA entrance exams before completing a full-time MBA in Information Technology (2012–2014).',
       },
     ],
     education: [
-      { title: 'MBA, Information Technology (full-time)', note: 'University of Pune · 2014 · First Class Honours' },
+      { title: 'MBA, Information Technology (full-time)', note: 'University of Pune · 2014 · First Class Honours, Top 10' },
       { title: 'Bachelor of Computer Science', note: 'University of Pune · 2010' },
     ],
     credentials: [
@@ -1060,10 +1135,9 @@ function counterHTML(c) {
   const start = REDUCED ? final : (c.prefix || '') + '0' + (c.suffix || '');
   return `<span class="num" aria-hidden="true" data-count="${c.value}" data-prefix="${esc(c.prefix || '')}" data-suffix="${esc(c.suffix || '')}">${esc(start)}</span><span class="sr-only">${esc(final)}</span>`;
 }
-function barHTML(bar, i) {
-  const S = C.skills;
+function barHTML(bar, i, scaleYears) {
   const isStatus = bar.years == null;
-  const fraction = isStatus ? 1 : Math.min(bar.years / S.barScaleYears, 1);
+  const fraction = isStatus ? 1 : Math.min(bar.years / scaleYears, 1);
   const value = isStatus ? bar.status : bar.years.toFixed(1) + ' yrs';
   return `<li>
   <div class="bar-row"><span>${esc(bar.label)}</span><span>${isStatus ? '<i class="live-dot" aria-hidden="true"></i>' : ''}${esc(value)}</span></div>
@@ -1114,28 +1188,30 @@ function renderHero() {
   $('#top').innerHTML = `
   <div class="hero-top">
     <div class="hero-copy">
-      <p class="eyebrow">${esc(H.eyebrow)}</p>
-      <h1 class="hero-name" id="hero-name"><span>${esc(C.site.firstName)}</span> <span class="last">${esc(C.site.lastName)}</span></h1>
-      <p class="hero-line">${esc(H.line)}</p>
-      <p class="hero-sub">${esc(H.sub)}</p>
-      <div class="hero-ctas">
+      <p class="eyebrow" data-intro>${esc(H.eyebrow)}</p>
+      <h1 class="hero-name" id="hero-name" data-intro><span>${esc(C.site.firstName)}</span> <span class="last">${esc(C.site.lastName)}</span></h1>
+      <p class="hero-line" data-intro>${esc(H.line)}</p>
+      <p class="hero-sub" data-intro>${esc(H.sub)}</p>
+      <div class="hero-ctas" data-intro>
         <span class="magnetic"><a class="btn btn-primary btn-sheen" href="${esc(C.site.resumeUrl)}" download="${esc(C.site.resumeFilename)}">${icon('download', 18, 2.2)}${esc(H.resumeCta)}</a></span>
         <span class="magnetic"><a class="btn btn-glass" href="#${H.secondaryCta.target}">${esc(H.secondaryCta.label)}${icon('arrow', 18, 2.2, 'arrow')}</a></span>
       </div>
-      <div class="hero-ctas second">
+      <div class="hero-ctas second" data-intro>
         <button class="btn btn-quiet" type="button" id="career-btn" aria-haspopup="dialog">${icon('clock', 17)}${esc(H.careerCta)}</button>
         <button class="btn btn-quiet" type="button" data-copy-email>${icon('copy', 16)}<span>${esc(H.copyEmailCta)}</span></button>
       </div>
     </div>
 
-    <div class="portrait-card glass tilt" data-tilt="5">
-      <img class="portrait-img" src="${esc(C.site.portrait)}" alt="${esc(fullName)} — professional portrait" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-      <div class="portrait-fallback">Upload <strong>portrait.jpeg</strong> in the same folder as <code>index.html</code> to display your photo uncropped.</div>
-      <p class="portrait-status"><i class="live-dot" aria-hidden="true"></i><span>${esc(H.status)}</span></p>
+    <div data-intro>
+      <div class="portrait-card glass tilt" data-tilt="5">
+        <img class="portrait-img" src="${esc(C.site.portrait)}" alt="${esc(fullName)} — professional portrait" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+        <div class="portrait-fallback">Upload <strong>portrait.jpeg</strong> in the same folder as <code>index.html</code> to display your photo uncropped.</div>
+        <p class="portrait-status"><i class="live-dot" aria-hidden="true"></i><span>${esc(H.status)}</span></p>
+      </div>
     </div>
   </div>
 
-  <div class="kpi glass" id="kpi">
+  <div class="kpi glass" id="kpi" data-intro>
     <div class="kpi-head">
       <p class="kicker">${esc(P.title)}</p>
       <div class="kpi-chips">${P.chips.map((ch) => `<span class="kpi-chip">${esc(ch)}</span>`).join('')}</div>
@@ -1143,6 +1219,7 @@ function renderHero() {
     <ul class="kpi-grid">${tiles}</ul>
     <p class="note kpi-foot">${esc(P.footnote)}</p>
   </div>`;
+  $$('#top [data-intro]').forEach((el, i) => el.style.setProperty('--i', i));
 }
 
 /* ===== SKILLS ===== */
@@ -1157,6 +1234,7 @@ function renderSkills() {
 }
 function groupHTML(g) {
   const S = C.skills, rings = g.rings || [], counters = g.counters || [], creds = g.credentials || [], chips = g.chips || [];
+  const scale = g.scaleYears || 9;
   let top = '';
   if (rings.length > 1) top = `<ul class="rings2">${rings.map((r, i) => `<li>${ringHTML(r, 0.1 + i * 0.14)}<p class="label">${esc(r.label)}</p><p class="note">${esc(r.note)}</p></li>`).join('')}</ul>`;
   else if (rings.length === 1) top = `<div class="ring1">${ringHTML(rings[0], 0.1)}<div><p class="label">${esc(rings[0].label)}</p><p>${esc(rings[0].note)}</p></div></div>`;
@@ -1164,8 +1242,8 @@ function groupHTML(g) {
   return `<div class="dash">
   <div class="card glass">${top}</div>
   <div class="card glass">
-  <div class="bars-head"><h3 class="kicker">${esc(S.barsTitle)}</h3><p class="note num">Scale: 0 to ${S.barScaleYears} years</p></div>
-  <ul class="bars">${g.bars.map(barHTML).join('')}</ul>
+  <div class="bars-head"><h3 class="kicker">${esc(S.barsTitle)}</h3><p class="note num">Scale: 0 to ${scale} years</p></div>
+  <ul class="bars">${g.bars.map((b, i) => barHTML(b, i, scale)).join('')}</ul>
   <p class="note bars-foot">${esc(S.barCaption)}</p>
   </div>
   ${counters.length ? `<ul class="counters wide n${counters.length}">${counters.map((c) => `<li class="glass"><p class="big">${counterHTML(c)}</p><p class="label">${esc(c.label)}</p><p class="note">${esc(c.note)}</p></li>`).join('')}</ul>` : ''}
@@ -1434,13 +1512,15 @@ function initLab() {
 function careerHTML() {
   const K = C.career;
   const facts = (title, items) => `<section><h3 class="kicker">${esc(title)}</h3><ul>${items.map((f) => `<li><b>${esc(f.title)}</b><span>${esc(f.note)}</span></li>`).join('')}</ul></section>`;
-  return `<p class="text" style="margin-top:0">${esc(K.intro)}</p>
+  return `<p class="career-tagline">${esc(K.taglineLead)}<span>${esc(K.taglineAccent)}</span></p>
+  <p class="text" style="margin-top:0">${esc(K.intro)}</p>
   <h3 class="kicker">${esc(K.experienceTitle)}</h3>
   <ol class="timeline">${K.experience.map((job) => `<li>
   <h4>${esc(job.employer)}</h4>
   ${job.client || job.location ? `<p class="sub">${esc([job.client, job.location].filter(Boolean).join(' · '))}</p>` : ''}
   <ul class="roles">${job.roles.map((r) => `<li>${esc(r.title)} <span>${esc(r.dates)}</span></li>`).join('')}</ul>
   ${job.points.length ? `<ul class="points">${job.points.map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul>` : ''}
+  ${job.transition ? `<p class="career-note"><strong>Transition:</strong> ${esc(job.transition)}</p>` : ''}
   </li>`).join('')}</ol>
   <div class="facts">${facts(K.educationTitle, K.education)}${facts(K.credentialsTitle, K.credentials)}</div>`;
 }
@@ -1466,31 +1546,44 @@ function initTeam() {
   });
 }
 
-/* ===== AWARDS ===== */
+/* ===== AWARDS (matched dimensions + quiet popup certificate trigger) ===== */
 function renderAwards() {
   const A = C.awards;
   $('#awards').innerHTML = `<div class="narrow">${headingHTML(A, 'awards-h')}</div><ul class="cards2">` + A.items.map((a) => `
-  <li data-reveal><article class="card glass award-card">
-    ${a.image ? `<button class="award-thumb-btn" type="button" data-award-img="${esc(a.image)}" aria-label="View enlarged ${esc(a.title)} certificate">
-      <img src="${esc(a.image)}" alt="${esc(a.title)} certificate" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-      <span class="award-fallback">Upload <strong>award.jpg</strong> in the same folder as <code>index.html</code> to display the certificate here.</span>
-      <span class="award-zoom-hint">${icon('zoom', 15)}Tap to view certificate</span>
-    </button>` : `<span class="icon-tile">${icon('award', 25)}</span>`}
-    <div>
-      <p class="kicker">${esc(a.org)}</p>
-      <h3 style="margin-top:6px">${esc(a.title)}</h3>
-      <p style="margin-top:8px">${esc(a.detail)}</p>
+  <li data-reveal><article class="card glass tilt award-card" data-tilt="5">
+    <span class="icon-tile">${icon('award', 25)}</span>
+    <p class="kicker">${esc(a.org)}</p>
+    <h3>${esc(a.title)}</h3>
+    <p class="award-desc">${esc(a.detail)}</p>
+    <div class="foot">
+      ${a.image
+        ? `<button class="card-link" type="button" data-award-img="${esc(a.image)}" data-award-title="${esc(a.title)}" aria-haspopup="dialog">${icon('zoom', 16)}View certificate<span class="sr-only">: ${esc(a.title)}</span>${icon('chevron', 17, 2.4, 'arrow')}</button>`
+        : `<span class="award-meta">${esc(a.meta || '')}</span>`}
     </div>
   </article></li>`).join('') + '</ul>';
 }
 function initAwards() {
-  const modal = $('#award-modal'), modalImg = $('#award-modal-img'), closeBtn = $('#award-modal-close');
-  const close = () => modal.classList.remove('open');
+  const modal = $('#award-modal'), modalImg = $('#award-modal-img'), fallback = $('#award-modal-fallback'), closeBtn = $('#award-modal-close');
+  let opener = null;
+  const close = () => {
+    modal.classList.remove('open');
+    if (opener && opener.focus) opener.focus({ preventScroll: true });
+  };
+  modalImg.addEventListener('error', () => {
+    modalImg.style.display = 'none';
+    fallback.style.display = 'block';
+  });
+  modalImg.addEventListener('load', () => {
+    modalImg.style.display = 'block';
+    fallback.style.display = 'none';
+  });
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-award-img]');
     if (!btn) return;
-    const img = $('img', btn);
-    if (!img || img.style.display === 'none') return;
+    opener = btn;
+    modalImg.style.display = 'block';
+    fallback.style.display = 'none';
+    modalImg.alt = (btn.dataset.awardTitle || 'Award') + ' certificate enlarged view';
     modalImg.src = btn.dataset.awardImg;
     modal.classList.add('open');
     closeBtn.focus();
@@ -1508,7 +1601,7 @@ function renderConnect() {
     <h2 id="connect-h">${esc(K.heading)}</h2>
     <p class="lead">${esc(K.intro)}</p>
     <div class="connect-actions">
-      <span class="magnetic"><a class="btn btn-primary btn-sheen" href="mailto:${esc(S.email)}">${icon('mail', 18)}${esc(S.email)}</a></span>
+      <span class="magnetic"><a class="btn btn-primary btn-sheen" href="mailto:${esc(S.email)}" target="_top">${icon('mail', 18)}${esc(S.email)}</a></span>
       <span class="magnetic"><button class="btn btn-glass" type="button" data-copy-email>${icon('copy', 17)}<span>Copy Email</span></button></span>
       <span class="magnetic"><a class="btn btn-glass" href="${esc(S.linkedin)}" target="_blank" rel="noopener noreferrer">${icon('linkedin', 18)}LinkedIn</a></span>
       <span class="magnetic"><a class="btn btn-quiet" href="${esc(S.resumeUrl)}" download="${esc(S.resumeFilename)}">${icon('download', 17)}Download Resume PDF</a></span>
@@ -1671,6 +1764,28 @@ function initReveals() {
   document.addEventListener('focusin', (e) => { const el = e.target.closest && e.target.closest('[data-reveal]:not(.in)'); if (el) show(el, 0); });
 }
 
+/* ===== INTRO (once per visit via sessionStorage) ===== */
+function initIntro() {
+  const root = document.documentElement, kpi = $('#kpi'), introEl = $('#intro');
+  if (REDUCED || !root.classList.contains('intro-on')) {
+    root.classList.remove('intro-on');
+    if (introEl) introEl.remove();
+    requestAnimationFrame(() => activate(kpi));
+    return;
+  }
+  try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+  const snappy = C.site.introTiming !== 'original';
+  if (snappy) root.classList.add('intro-snappy');
+  $('#intro-name').innerHTML = fullName.split('').map((ch, i) => ch === ' ' ? '<span class="gap"></span>' : `<span><b style="--i:${i}">${esc(ch)}</b></span>`).join('');
+  $('#intro-caption').textContent = C.hero.eyebrow;
+  root.classList.add('intro-go');
+  setTimeout(() => activate(kpi), snappy ? 820 : 1350);
+  setTimeout(() => {
+    root.classList.remove('intro-on', 'intro-go', 'intro-snappy');
+    if (introEl) introEl.remove();
+  }, snappy ? 1500 : 2500);
+}
+
 /* ===== MOUSE-ONLY EFFECTS ===== */
 function initTilt() {
   if (!FINE) return;
@@ -1742,7 +1857,7 @@ initReveals();
 initTilt();
 initMagnetic(document);
 initCursor();
-requestAnimationFrame(() => activate($('#kpi')));
+initIntro();
 </script>
 </body>
 </html>
